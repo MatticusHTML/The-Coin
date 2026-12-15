@@ -6,9 +6,14 @@
   "scripts": {
     "dev": "node node_modules/vite/bin/vite.js",
     "build": "node node_modules/vite/bin/vite.js build",
-    "preview": "node node_modules/vite/bin/vite.js preview"
+    "preview": "node node_modules/vite/bin/vite.js preview",
+    "api": "node node_modules/wrangler/bin/wrangler.js dev --config worker/wrangler.toml",
+    "api:db-local": "node node_modules/wrangler/bin/wrangler.js d1 execute the-coin-db --local --file=worker/schema.sql --config worker/wrangler.toml",
+    "api:db-remote": "node node_modules/wrangler/bin/wrangler.js d1 execute the-coin-db --remote --file=worker/schema.sql --config worker/wrangler.toml",
+    "api:deploy": "node node_modules/wrangler/bin/wrangler.js deploy --config worker/wrangler.toml"
   },
   "devDependencies": {
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "wrangler": "^4.173.1"
   }
 }

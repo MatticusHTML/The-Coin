@@ -1,0 +1,12 @@
+# The Coin login API (Cloudflare Worker + D1 database).
+# Run from the project root with the npm scripts in package.json, for example: npm run api
+
+name = "the-coin-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "the-coin-db"
+# The database's id. Not a secret.
+database_id = "9e11d979-3635-470e-80f1-8ef33821cb14"

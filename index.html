@@ -25,10 +25,10 @@
     </div>
   </div>
   <div class="deck-actions">
-    <span class="guest-note">Guest</span>
+    <span class="guest-note" id="who">Guest</span>
     <button class="btn" id="login" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-      Log in
+      <span id="loginLabel">Log in</span>
     </button>
   </div>
 </header>
@@ -55,10 +55,45 @@
 
 <footer class="foot">// g1 is the first coin. more drop in soon.</footer>
 
-<dialog id="loginDialog" aria-labelledby="loginTitle">
-  <h2 id="loginTitle">Log in</h2>
-  <p>One login for the whole arcade is coming. Until then every game here is free to play as a guest.</p>
-  <button class="btn" id="loginClose" type="button">Close</button>
+<dialog id="accountDialog" aria-labelledby="accTitle">
+  <div id="accForm">
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tabLogin" role="tab" type="button" aria-selected="true">Log in</button>
+      <button class="tab" id="tabSignup" role="tab" type="button" aria-selected="false">Create account</button>
+    </div>
+    <h2 id="accTitle">Log in</h2>
+    <p id="accNote"></p>
+    <form id="accFormEl">
+      <label class="field">Username
+        <input id="accUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>
+      </label>
+      <label class="field">Password
+        <input id="accPass" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+      </label>
+      <p class="form-error" id="accError" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="btn btn--primary" id="accSubmit" type="submit">Log in</button>
+        <button class="btn" id="accCancel" type="button">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="accSaved" hidden>
+    <h2>Account created</h2>
+    <p>Want a text file of your login to keep somewhere safe? There is no email on file, so if the password is lost we cannot recover your account.</p>
+    <div class="dialog-actions">
+      <button class="btn btn--primary" id="accDownload" type="button">Download login file</button>
+      <button class="btn" id="accSkip" type="button">No thanks</button>
+    </div>
+  </div>
+
+  <div id="accOff" hidden>
+    <h2>Log in</h2>
+    <p>Accounts are not switched on yet. Every game here is free to play as a guest.</p>
+    <div class="dialog-actions">
+      <button class="btn" id="accOffClose" type="button">Close</button>
+    </div>
+  </div>
 </dialog>
 
 <script type="module" src="./assets/home.js"></script>

@@ -4,6 +4,7 @@ import { SITE_NAME, TAGLINE } from './config.js';
 import { GAMES } from './games.js';
 import { coinURL } from './coin.js';
 import { mountJar } from './jar.js';
+import { initAccount } from './account.js';
 
 const ICONS = {
   free: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.5"/></svg>',
@@ -82,8 +83,6 @@ $('shake').addEventListener('click', async () => {
   jar.shake();
 });
 
-// ---------- login (placeholder until the Worker exists) ----------
+// ---------- accounts (login and create account) ----------
 
-const dialog = $('loginDialog');
-$('login').addEventListener('click', () => dialog.showModal());
-$('loginClose').addEventListener('click', () => dialog.close());
+initAccount();

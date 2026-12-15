@@ -353,7 +353,70 @@ a.tile:hover .coin, a.tile:focus-visible .coin { animation: spin .9s var(--ease)
 
 /* ---------- login dialog and footer ---------- */
 
+.tabs {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+}
+.tab {
+  flex: 1;
+  font: inherit;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  padding: var(--space-3);
+  cursor: pointer;
+}
+.tab + .tab { border-left: 1px solid var(--border); }
+.tab[aria-selected="true"] {
+  color: var(--text);
+  background: var(--surface-raised);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.tab:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
+
+.field {
+  display: block;
+  margin-bottom: var(--space-3);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.field input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.field input:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; border-color: var(--accent); }
+
+.form-error {
+  min-height: 1.4em;
+  margin: 0 0 var(--space-3);
+  font-size: .82rem;
+  color: #FF8A8A;
+}
+.dialog-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+.btn--primary { background: var(--accent); border-color: var(--accent); color: #1a1205; font-weight: 700; }
+.btn--primary:hover { background: #ffca66; border-color: #ffca66; }
+.btn--primary:disabled { opacity: .6; cursor: wait; }
+
 dialog {
+  width: calc(100% - 32px);
   max-width: 380px;
   padding: var(--space-5);
   background: var(--surface);
