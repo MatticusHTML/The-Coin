@@ -34,14 +34,10 @@ export function initAccount() {
     $('tabSignup').setAttribute('aria-selected', String(signup));
     $('accTitle').textContent = signup ? 'Create account' : 'Log in';
     $('accNote').textContent = signup
-      ? 'Pick a username and a password. There is no email, so a lost password cannot be reset.'
+      ? 'Username: 3 to 20 letters, numbers, spaces or underscores. Password: 8 or more characters. There is no email, so a lost password cannot be reset.'
       : '';
     submit.textContent = signup ? 'Create account' : 'Log in';
     passInput.autocomplete = signup ? 'new-password' : 'current-password';
-    // Only check the rules when making an account. Logging in just sends what was typed.
-    userInput.minLength = signup ? 3 : 0;
-    userInput.pattern = signup ? '[A-Za-z0-9_]+' : '.*';
-    passInput.minLength = signup ? 8 : 0;
     errorBox.textContent = '';
   }
 
@@ -104,6 +100,12 @@ export function initAccount() {
     submit.textContent = 'One moment...';
     const username = userInput.value.trim();
     const password = passInput.value;
+    if (!username || !password) {
+      errorBox.textContent = 'Enter a username and a password.';
+      submit.disabled = false;
+      submit.textContent = label;
+      return;
+    }
     try {
       if (mode === 'signup') {
         await register(username, password);

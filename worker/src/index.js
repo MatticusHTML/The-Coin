@@ -16,7 +16,7 @@
 const RULES = {
   usernameMin: 3,
   usernameMax: 20,
-  usernamePattern: /^[A-Za-z0-9_]+$/,
+  usernamePattern: /^[A-Za-z0-9_]+(?: [A-Za-z0-9_]+)*$/,   // letters, numbers, underscores, and single spaces between words
   passwordMin: 8,
   passwordMax: 128,
   sessionDays: 30,
@@ -211,7 +211,7 @@ async function clearAttempts(db, key) {
 function cleanUsername(value) {
   const name = typeof value === 'string' ? value.trim() : '';
   if (name.length < RULES.usernameMin || name.length > RULES.usernameMax || !RULES.usernamePattern.test(name)) {
-    throw new HttpError(400, `Username must be ${RULES.usernameMin} to ${RULES.usernameMax} letters, numbers or underscores.`);
+    throw new HttpError(400, `Username must be ${RULES.usernameMin} to ${RULES.usernameMax} characters: letters, numbers, underscores and single spaces.`);
   }
   return name;
 }
