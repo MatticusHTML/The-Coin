@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Fallback only. assets/home.js sets the real title from SITE_NAME in assets/config.js -->
+<title>The Coin</title>
+<meta name="description" content="A personal arcade. Pick a coin and play.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" id="favicon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="deck">
+  <div class="brand-block">
+    <img class="site-coin" id="siteCoin" alt="" width="64" height="64">
+    <div>
+      <p class="kicker" id="kicker"></p>
+      <h1 class="wordmark" id="siteName"></h1>
+    </div>
+  </div>
+  <div class="deck-actions">
+    <span class="guest-note">Guest</span>
+    <button class="btn" id="login" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Log in
+    </button>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="rack" aria-labelledby="rackLabel">
+    <div class="rack-head">
+      <h2 class="rack-label" id="rackLabel">$ pick a coin</h2>
+      <span class="rack-count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <noscript><p class="rack-label">Turn on JavaScript to see the games.</p></noscript>
+  </section>
+
+  <aside class="jar-panel" aria-labelledby="jarLabel">
+    <div class="rack-head">
+      <h2 class="rack-label" id="jarLabel">$ shake the jar</h2>
+      <span class="rack-count" id="jarCount"></span>
+    </div>
+    <canvas id="jar" role="img" aria-label="A glass jar of coins, one for each game. Drag inside it to stir the coins. Tap a coin to open its game."></canvas>
+    <button class="btn" id="shake" type="button">Shake</button>
+  </aside>
+</main>
+
+<footer class="foot">// g1 is the first coin. more drop in soon.</footer>
+
+<dialog id="loginDialog" aria-labelledby="loginTitle">
+  <h2 id="loginTitle">Log in</h2>
+  <p>One login for the whole arcade is coming. Until then every game here is free to play as a guest.</p>
+  <button class="btn" id="loginClose" type="button">Close</button>
+</dialog>
+
+<script type="module" src="./assets/home.js"></script>
+</body>
+</html>

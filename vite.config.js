@@ -6,7 +6,6 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   appType: 'mpa',
   server: {
-    // No home screen yet, so open the arena directly.
-    open: '/games/gladiator-arena/',
+    open: true,
   },
 });
