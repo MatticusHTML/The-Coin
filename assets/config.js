@@ -15,6 +15,11 @@ export const API_URL = onLocalhost ? 'http://localhost:8787' : LIVE_API_URL;
 // so renaming the site renames this too.
 export const PLUS_NAME = SITE_NAME + ' +';
 
+// The picture on the big home page button for it. Leave empty to use the coin drawn in
+// code (assets/coin.js). `python tools/gen_plus_button.py` makes a generated picture and
+// fills this in for you, with a path like 'assets/plus/button.webp'.
+export const PLUS_BUTTON_IMAGE = 'assets/plus/button.webp';
+
 // Where the downloadable files and audio samples on The Coin + are hosted: the public
 // address of the Cloudflare R2 bucket "the-coin", with no slash at the end. Each entry in
 // assets/downloads.js has paths that are added to this. If this ever contains

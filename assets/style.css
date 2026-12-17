@@ -447,5 +447,56 @@ dialog p { font-size: .9rem; line-height: 1.55; color: var(--text-muted); margin
 /* ---------- The Coin + button in the header ---------- */
 
 a.btn { text-decoration: none; }
-.btn--plus { border-color: var(--accent); color: var(--text); font-weight: 700; }
-.btn--plus .plus-sign { color: var(--accent); margin-left: 3px; }
+.plus-sign { color: var(--accent); }
+
+.plus-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 22px 8px 10px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2b2142 0%, #171426 65%);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 0 0 1px rgba(242, 184, 75, .25), 0 12px 30px -10px var(--glow), 0 0 26px -8px var(--glow);
+  animation: plusGlow 2.8s ease-in-out infinite;
+  transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.plus-btn:hover { transform: translateY(-2px) scale(1.02); border-color: #ffca66; }
+.plus-btn:active { transform: translateY(0) scale(1); }
+.plus-btn:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 4px; }
+
+.plus-btn-img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .55));
+}
+.plus-btn:hover .plus-btn-img, .plus-btn:focus-visible .plus-btn-img { animation: spin .9s var(--ease); }
+
+.plus-btn-text { display: flex; flex-direction: column; gap: 5px; }
+.plus-btn-name { font-size: clamp(1.6rem, 5.4vw, 2.3rem); font-weight: 700; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+.plus-btn-sub { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2); }
+.plus-btn-go { font-size: 1.7rem; line-height: 1; color: var(--accent); margin-left: 2px; }
+
+@keyframes plusGlow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(242, 184, 75, .25), 0 12px 30px -10px var(--glow), 0 0 22px -10px var(--glow); }
+  50% { box-shadow: 0 0 0 1px rgba(242, 184, 75, .5), 0 12px 34px -8px rgba(242, 184, 75, .5), 0 0 34px -4px rgba(242, 184, 75, .45); }
+}
+
+/* On phones the button gets its own full-width row above the login button. */
+@media (max-width: 640px) {
+  .deck-actions { width: 100%; flex-wrap: wrap; }
+  .plus-btn { width: 100%; order: -1; }
+  .plus-btn-go { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plus-btn { animation: none; }
+  .plus-btn:hover { transform: none; }
+  .plus-btn:hover .plus-btn-img, .plus-btn:focus-visible .plus-btn-img { animation: none; }
+}
