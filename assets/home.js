@@ -1,6 +1,6 @@
 // Builds the home screen from config.js and games.js.
 
-import { SITE_NAME, TAGLINE } from './config.js';
+import { SITE_NAME, TAGLINE, PLUS_NAME } from './config.js';
 import { GAMES } from './games.js';
 import { coinURL } from './coin.js';
 import { mountJar } from './jar.js';
@@ -33,6 +33,9 @@ $('siteName').textContent = SITE_NAME;
 $('kicker').textContent = '// ' + TAGLINE;
 $('siteCoin').src = coinURL({ emblem: 'site' });
 $('favicon').href = coinURL({ emblem: 'site' });
+
+// The button to the downloadable-games section. Its text comes from config.js.
+$('plusLink').innerHTML = PLUS_NAME.replace(/\+$/, '<span class="plus-sign">+</span>');
 
 // ---------- tiles ----------
 

@@ -443,3 +443,9 @@ dialog p { font-size: .9rem; line-height: 1.55; color: var(--text-muted); margin
   a.tile:hover, a.tile:focus-visible { transform: none; }
   a.tile:hover .coin, a.tile:focus-visible .coin { animation: none; }
 }
+
+/* ---------- The Coin + button in the header ---------- */
+
+a.btn { text-decoration: none; }
+.btn--plus { border-color: var(--accent); color: var(--text); font-weight: 700; }
+.btn--plus .plus-sign { color: var(--accent); margin-left: 3px; }

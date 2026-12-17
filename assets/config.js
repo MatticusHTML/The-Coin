@@ -10,3 +10,14 @@ export const TAGLINE = 'insert coin';
 const LIVE_API_URL = 'https://the-coin-api.matticus-ai.workers.dev';
 const onLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 export const API_URL = onLocalhost ? 'http://localhost:8787' : LIVE_API_URL;
+
+// The downloadable-games section ("The Coin +"). Its name is built from SITE_NAME,
+// so renaming the site renames this too.
+export const PLUS_NAME = SITE_NAME + ' +';
+
+// Where the downloadable files and audio samples on The Coin + are hosted: the public
+// address of the Cloudflare R2 bucket "the-coin", with no slash at the end. Each entry in
+// assets/downloads.js has paths that are added to this. If this ever contains
+// REPLACE-ME again, download buttons and audio players show as "not live yet"
+// instead of leading to a broken link.
+export const DOWNLOAD_BASE_URL = 'https://pub-2caeeac27e8d473d963fe758c3948aaf.r2.dev';
