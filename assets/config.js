@@ -20,6 +20,12 @@ export const PLUS_NAME = SITE_NAME + ' +';
 // fills this in for you, with a path like 'assets/plus/button.webp'.
 export const PLUS_BUTTON_IMAGE = 'assets/plus/button.webp';
 
+// The banner picture at the top of every Coin + page (it has the title lettering drawn into
+// it, so remaking it is needed if SITE_NAME changes). Leave empty, or let the file go
+// missing, and the pages show the coin and title drawn in code instead.
+// `python tools/gen_plus_banner.py` makes the picture and fills this in.
+export const PLUS_BANNER_IMAGE = 'assets/plus/banner.webp';
+
 // Where the downloadable files and audio samples on The Coin + are hosted: the public
 // address of the Cloudflare R2 bucket "the-coin", with no slash at the end. Each entry in
 // assets/downloads.js has paths that are added to this. If this ever contains

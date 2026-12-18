@@ -6,7 +6,6 @@ import { DOWNLOADS } from './downloads.js';
 import { $, esc, fromRoot, initHeader, setTitle, fileURL, isPlaceholder, listURL } from './plus-common.js';
 
 initHeader();
-$('kicker').textContent = '// games and good reads';
 
 const id = new URLSearchParams(window.location.search).get('i');
 const page = DOWNLOADS.find((d) => d.id === id && !d.soon && d.category === 'info');

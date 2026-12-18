@@ -1,6 +1,6 @@
 // Shared bits for the two Coin + pages (the list and a game page).
 
-import { SITE_NAME, PLUS_NAME, DOWNLOAD_BASE_URL } from './config.js';
+import { SITE_NAME, PLUS_NAME, DOWNLOAD_BASE_URL, PLUS_BANNER_IMAGE } from './config.js';
 import { coinURL } from './coin.js';
 
 // The site root, worked out from where this script was loaded. That keeps every
@@ -20,9 +20,28 @@ export function plusNameHTML() {
 }
 
 export function initHeader() {
-  $('siteCoin').src = coinURL({ emblem: 'site' });
-  $('favicon').href = coinURL({ emblem: 'site' });
-  $('siteName').innerHTML = plusNameHTML();
+  const coin = coinURL({ emblem: 'site' });
+  $('favicon').href = coin;
+
+  // The page heading: the banner picture (its alt text is the heading's name), or, if there
+  // is no picture or it fails to load, the coin and title drawn in code.
+  const title = $('siteName');
+  const fallback = () => {
+    title.innerHTML = `<span class="plus-fallback"><img class="site-coin" src="${coin}" alt="" width="64" height="64"><span class="wordmark">${plusNameHTML()}</span></span>`;
+  };
+  if (!PLUS_BANNER_IMAGE) {
+    fallback();
+  } else {
+    const img = new Image();
+    img.className = 'plus-banner';
+    img.width = 1280;
+    img.height = 320;
+    img.alt = PLUS_NAME;
+    img.addEventListener('error', fallback);
+    img.src = fromRoot(PLUS_BANNER_IMAGE);
+    title.replaceChildren(img);
+  }
+
   $('backLink').href = fromRoot('');
   $('backLabel').textContent = SITE_NAME;
 }

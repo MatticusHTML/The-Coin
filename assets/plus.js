@@ -5,7 +5,6 @@ import { $, esc, fromRoot, initHeader, setTitle } from './plus-common.js';
 
 initHeader();
 setTitle('');
-$('kicker').textContent = '// games and good reads';
 
 // A game goes to its game page, everything else to an informational page.
 function pageURL(item) {

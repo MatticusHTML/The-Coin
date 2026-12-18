@@ -5,7 +5,6 @@ import { DOWNLOADS } from './downloads.js';
 import { $, esc, fromRoot, initHeader, setTitle, downloadURL, isPlaceholder, listURL } from './plus-common.js';
 
 initHeader();
-$('kicker').textContent = '// downloadable games';
 
 const id = new URLSearchParams(window.location.search).get('g');
 const game = DOWNLOADS.find((g) => g.id === id && !g.soon && g.category !== 'info');

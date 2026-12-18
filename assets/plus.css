@@ -4,6 +4,15 @@
 a.btn { text-decoration: none; }
 .plus-sign { color: var(--accent); }
 
+/* ---------- page heading: banner picture, or the coin and text if there is no picture ---------- */
+
+.plus-title { margin: 0; font-size: inherit; line-height: 0; }
+/* The picture has a near-black background. "lighten" lets the page color show through it,
+   so the banner melts into the page instead of sitting in a black box. */
+.plus-banner { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 4 / 1; mix-blend-mode: lighten; }
+.plus-fallback { display: flex; align-items: center; gap: var(--space-4); line-height: 1; }
+.brand-block { min-width: 0; flex: 1 1 280px; max-width: 100%; }
+
 /* the one-column layout these pages use */
 .stage--single { grid-template-columns: minmax(0, 1fr); }
 
@@ -193,3 +202,6 @@ a.dl-link:hover, a.dl-link:focus-visible { border-color: var(--accent); }
 
 .plain-list { margin: 0; padding-left: 1.2em; max-width: 78ch; line-height: 1.7; }
 .plain-list li + li { margin-top: var(--space-3); }
+
+/* the back button sits level with the middle of the banner */
+.deck { align-items: center; }
