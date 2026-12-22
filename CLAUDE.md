@@ -22,6 +22,8 @@ The Coin is Matticus's personal arcade website: a home screen of game tiles (eac
 - `assets/config.js` holds the name, logo, coin, the password notice words, and `SHOW_JAR` (the coin jar is hidden, not deleted).
 - Neon Racers and Grid Defenders are "Coming soon" pages (tag `soon`, `status`). Matticus said no exe, zip or download of either one anywhere: not on the site, in the repo or in the bucket. No Wishlist button either.
 - Never show a working download button for a file that is not uploaded: keep `ready: false` until it is.
+- PC games over 100 MB cannot go in this repo (GitHub limit). Zips go in the R2 bucket `the-coin` under `games/<id>/<version>/`. A new version gets a new folder, never overwrite an old zip. The upload key is outside the repo, read it at run time and never print it.
+- The Marble Hunter 0.2.0 was exported from GODOT-AI-Experiments, commit 7d98a35.
 - Admin: `users.role` in the database, checked by `requireAdmin()` in the Worker. The page only shows a badge. `worker/migrations/` has the change for the live database, run it before deploying the Worker.
 - Passwords are stored only as salted hashes. Never store or log readable ones, whatever the pop-up says.
 
