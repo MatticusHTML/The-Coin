@@ -259,16 +259,38 @@ button { font: inherit; color: inherit; }
 .store { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 940px) { .store { grid-template-columns: minmax(0, 1fr) 350px; } }
 
-.stage { border-radius: var(--radius); overflow: hidden; background: #000; }
+.stage { position: relative; touch-action: pan-y pinch-zoom; border-radius: var(--radius); overflow: hidden; background: #000; }
 .stage img, .stage video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
 .stage-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .stage-zoom:focus-visible { outline-offset: -4px; }
 
-.strip { display: flex; gap: 10px; margin-top: 6px; padding: 6px 4px 10px; overflow-x: auto; scrollbar-color: var(--ink-line) transparent; }
+.strip { position: relative; display: flex; gap: 10px; margin-top: 6px; padding: 6px 4px 10px; overflow-x: auto; scrollbar-color: var(--ink-line) transparent; }
 .thumb { position: relative; flex: 0 0 132px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--ink-2); cursor: pointer; opacity: .65; }
 .thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .thumb:hover { opacity: 1; }
 .thumb[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 3px var(--gold); }
+
+/* previous, next and close: on the pictures and in the large view */
+.nav {
+  position: absolute; top: 50%; z-index: 1;
+  display: grid; place-items: center;
+  width: 48px; height: 48px; margin-top: -24px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgba(23, 19, 10, .78); color: var(--light);
+  cursor: pointer; transition: background .15s, color .15s;
+}
+.nav:hover { background: var(--gold); color: var(--ink); }
+.nav svg { width: 24px; height: 24px; }
+.nav--prev { left: 12px; }
+.nav--next { right: 12px; }
+.nav--next svg { transform: scaleX(-1); }
+.nav--close { top: 12px; right: 12px; margin-top: 0; }
+.count { color: var(--light); font-weight: 700; font-variant-numeric: tabular-nums; }
+.under { display: flex; justify-content: space-between; gap: 16px; padding-inline: 4px; }
+.keys { display: none; }
+.keys kbd { padding: 1px 7px; border-radius: 5px; background: var(--ink-2); color: var(--light); font: inherit; font-weight: 700; }
+@media (hover: hover) and (pointer: fine) { .keys { display: inline; } }
+
 .thumb-play { position: absolute; inset: 0; margin: auto; width: 34px; height: 34px; border-radius: 50%; background: var(--red-deep); }
 .thumb-play::after { content: ''; position: absolute; left: 13px; top: 10px; border-left: 11px solid #fff; border-block: 7px solid transparent; }
 
@@ -360,8 +382,13 @@ dialog::backdrop { background: rgba(23, 19, 10, .78); }
 .form-error { min-height: 1.5em; margin: 8px 0; color: #FF9C85; font-weight: 600; }
 .dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-.lightbox { max-width: min(1280px, 96vw); background: #000; }
-.lightbox img { max-height: 90vh; margin: 0 auto; cursor: zoom-out; }
+.lightbox { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border-radius: 0; background: rgba(8, 7, 4, .96); overflow: hidden; touch-action: pan-y pinch-zoom; }
+.lb-fig { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 100%; margin: 0; padding: 14px; }
+.lightbox img { flex: 0 1 auto; min-height: 0; max-width: 100%; border-radius: 8px; object-fit: contain; cursor: zoom-out; }
+.lightbox:focus { outline: none; }
+.lb-cap .count { margin-right: 10px; }
+.lb-cap { flex: none; max-width: 60em; text-align: center; color: var(--dim); }
+@media (max-aspect-ratio: 1/1) { .lightbox .nav--prev, .lightbox .nav--next { top: auto; bottom: 28px; width: 60px; height: 60px; } .lightbox .nav--prev { left: calc(50% - 76px); } .lightbox .nav--next { right: calc(50% - 76px); } }
 
 /* ---------- phones and calm mode ---------- */
 

@@ -5,6 +5,14 @@ import { $, esc, fromRoot, initSite, setTitle, fileURL, isPlaceholder, homeURL, 
 
 initSite();
 
+// Pictures for the gallery buttons. These stay up here: the page is built right below.
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+
+const navButtons = (what) => `
+  <button class="nav nav--prev" type="button" aria-label="Previous ${what}">${ARROW}</button>
+  <button class="nav nav--next" type="button" aria-label="Next ${what}">${ARROW}</button>`;
+
 const id = new URLSearchParams(window.location.search).get('g');
 const game = LIBRARY.find((g) => g.id === id && g.about && !g.tags.includes('read'));
 const root = $('game');
@@ -50,35 +58,137 @@ function media(g) {
   return list;
 }
 
+// Calls go(-1) or go(1) on a sideways swipe. Up and down still scrolls the page.
+// Returns a function that says if a swipe just happened, so it does not also count as a tap.
+function onSwipe(el, go) {
+  let from = null;
+  let last = 0;
+  el.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    const zoomed = window.visualViewport && window.visualViewport.scale > 1.05;
+    from = e.touches.length === 1 && !zoomed ? { x: t.clientX, y: t.clientY } : null;
+    // The bottom of the video is its own play bar. Leave that alone.
+    const video = e.target.closest('video');
+    if (from && video && t.clientY > video.getBoundingClientRect().bottom - 70) from = null;
+  }, { passive: true });
+  el.addEventListener('touchend', (e) => {
+    if (!from) return;
+    const dx = e.changedTouches[0].clientX - from.x;
+    const dy = e.changedTouches[0].clientY - from.y;
+    from = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    last = Date.now();
+    go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  el.addEventListener('touchcancel', () => { from = null; });
+  return () => Date.now() - last < 250;
+}
+
 function mountGallery(list) {
   const stage = $('stage');
   const strip = $('strip');
+  const box = $('lightbox');
+  const many = list.length > 1;
+  const pictures = list.map((m, i) => i).filter((i) => list[i].type === 'image');   // the large view skips the video
+  let now = 0;
 
-  strip.innerHTML = list.length < 2 ? '' : list.map((m, i) => `
+  strip.innerHTML = !many ? '' : list.map((m, i) => `
     <button class="thumb" type="button" data-i="${i}" aria-label="Show ${esc(m.alt)}">
       <img src="${esc(m.thumb)}" alt="" width="1280" height="720">
       ${m.type === 'video' || m.moving ? '<span class="thumb-play" aria-hidden="true"></span>' : ''}
     </button>`).join('');
 
+  stage.innerHTML = `<div class="stage-view"></div>${many ? navButtons('picture') : ''}`;
+  const view = stage.querySelector('.stage-view');
+  if (many) strip.insertAdjacentHTML('afterend', '<p class="under small"><span class="count" id="galleryCount" aria-live="polite"></span><span class="keys">Use the <kbd>&larr;</kbd> <kbd>&rarr;</kbd> arrow keys to browse</span></p>');
+
+  box.innerHTML = `
+    <figure class="lb-fig"><img id="lightboxImg" alt=""><figcaption class="lb-cap" aria-live="polite"><span class="count"></span> <span class="lb-text"></span></figcaption></figure>
+    ${pictures.length > 1 ? navButtons('screenshot') : ''}
+    <button class="nav nav--close" type="button" aria-label="Close the large view">${CROSS}</button>`;
+
+  box.tabIndex = -1;
+
+  const preload = (i) => { if (list[i].type === 'image') new Image().src = list[i].src; };
+
   function show(i) {
+    now = i;
     const m = list[i];
+    const hadFocus = view.contains(document.activeElement);
+
     strip.querySelectorAll('.thumb').forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+    const thumb = strip.children[i];
+    if (thumb) strip.scrollTo({ left: thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2, behavior: 'smooth' });
+    if (many) $('galleryCount').textContent = `${i + 1} / ${list.length}`;
+
     if (m.type === 'video') {
-      stage.innerHTML = `<video src="${esc(m.src)}" poster="${esc(m.thumb)}" controls playsinline preload="metadata" aria-label="${esc(m.alt)}"></video>`;
-      return;
+      view.innerHTML = `<video src="${esc(m.src)}" poster="${esc(m.thumb)}" controls playsinline preload="metadata" aria-label="${esc(m.alt)}"></video>`;
+    } else {
+      view.innerHTML = `<button class="stage-zoom" type="button" aria-label="Enlarge: ${esc(m.alt)}"><img src="${esc(m.src)}" alt="${esc(m.alt)}" width="1280" height="720"></button>`;
+      view.firstElementChild.addEventListener('click', () => { if (!swiped()) openBox(); });
     }
-    stage.innerHTML = `<button class="stage-zoom" type="button" aria-label="Enlarge: ${esc(m.alt)}"><img src="${esc(m.src)}" alt="${esc(m.alt)}" width="1280" height="720"></button>`;
-    stage.firstElementChild.addEventListener('click', () => {
-      $('lightboxImg').src = m.src;
-      $('lightboxImg').alt = m.alt;
-      $('lightbox').showModal();
-    });
+    if (hadFocus) (view.querySelector('.stage-zoom') || stage.querySelector('.nav--next')).focus({ preventScroll: true });
   }
+  function step(d) {
+    if (!many) return;
+    show((now + d + list.length) % list.length);
+    preload((now + d + list.length) % list.length);   // the next one is ready before it is asked for
+  }
+
+  // ----- the large view -----
+
+  function fillBox() {
+    const at = pictures.indexOf(now);
+    $('lightboxImg').src = list[now].src;
+    $('lightboxImg').alt = list[now].alt;
+    box.querySelector('.lb-text').textContent = list[now].alt;
+    if (pictures.length > 1) box.querySelector('.count').textContent = `${at + 1} / ${pictures.length}`;
+  }
+  function openBox() {
+    fillBox();
+    box.showModal();
+    box.focus();     // so no button looks picked before you press anything
+  }
+  function stepBox(d) {
+    if (pictures.length < 2) return;
+    const at = (pictures.indexOf(now) + d + pictures.length) % pictures.length;
+    show(pictures[at]);     // the page behind follows along, so closing leaves you on the same picture
+    fillBox();
+    preload(pictures[(at + d + pictures.length) % pictures.length]);
+  }
+
+  // ----- mouse, touch and keyboard -----
+
+  const swiped = onSwipe(stage, step);
+  const swipedBox = onSwipe(box, stepBox);
+
   strip.addEventListener('click', (e) => {
     const b = e.target.closest('.thumb');
     if (b) show(Number(b.dataset.i));
   });
-  $('lightbox').addEventListener('click', () => $('lightbox').close());
+  stage.addEventListener('click', (e) => {
+    const b = e.target.closest('.nav');
+    if (b) step(b.classList.contains('nav--next') ? 1 : -1);
+  });
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('.nav');
+    if (b && !b.classList.contains('nav--close')) stepBox(b.classList.contains('nav--next') ? 1 : -1);
+    else if (!swipedBox()) box.close();
+  });
+  document.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!d || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    // Leave typing and the video's own keys alone, and stay out of the login window.
+    if (e.target.closest && e.target.closest('input, textarea, select, video, [contenteditable]')) return;
+    const open = document.querySelector('dialog[open]');
+    if (open && open !== box) return;
+    e.preventDefault();
+    if (open) { stepBox(d); return; }
+    const onThumb = strip.contains(document.activeElement);
+    step(d);
+    if (onThumb) strip.children[now].focus({ preventScroll: true });
+  });
+
   show(0);
 }
 
