@@ -16,9 +16,10 @@ The Coin is Matticus's personal arcade website: a home screen of game tiles (eac
 
 ## How the site is laid out (since the 2026-12-21 redesign)
 - There is one site, The Coin. "The Coin +" is gone. The pages in `plus/` only forward old links, so keep them.
-- Every game and read is one entry in `assets/library.js`. Its `tags` (browser, pc, mobile, read) decide the colored tag and the filter buttons. Most entries will be downloads, not browser games.
+- Every game and read is one entry in `assets/library.js`. Its `tags` (browser, pc, mobile, soon, read) decide the colored tag and the filter buttons. Most entries will be downloads, not browser games.
 - `index.html` is the home page, `game/?g=<id>` is a game's page (trailer, screenshots, downloads, versions), `read/?i=<id>` is a read.
 - `assets/config.js` holds the name, logo, coin, the password notice words, and `SHOW_JAR` (the coin jar is hidden, not deleted).
+- Neon Racers and Grid Defenders are "Coming soon" pages (tag `soon`, `status`). Matticus said no exe, zip or download of either one anywhere: not on the site, in the repo or in the bucket. No Wishlist button either.
 - Never show a working download button for a file that is not uploaded: keep `ready: false` until it is.
 - Admin: `users.role` in the database, checked by `requireAdmin()` in the Worker. The page only shows a badge. `worker/migrations/` has the change for the live database, run it before deploying the Worker.
 - Passwords are stored only as salted hashes. Never store or log readable ones, whatever the pop-up says.

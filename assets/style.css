@@ -215,6 +215,11 @@ button { font: inherit; color: inherit; }
 .tag--browser { background: var(--green); }
 .tag--pc { background: var(--blue); }
 .tag--mobile { background: var(--pink); }
+.tag--soon { background: var(--gold); }
+
+/* a game that is not out: this sits where the download button would be */
+.soon { width: 100%; padding: 12px 16px; border: 2px dashed var(--gold); border-radius: var(--radius); }
+.soon strong { display: block; color: var(--gold); font-size: 1.15rem; }
 
 .jar-panel { margin-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 #jar { max-width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }

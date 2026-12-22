@@ -22,6 +22,9 @@ if (game) {
 // ---------- the buttons: play, download, phone ----------
 
 function actions(g) {
+  if (g.tags.includes('soon')) {
+    return `<p class="soon"><strong>Coming soon</strong><span>${esc(g.status || 'Work in progress')}. There is nothing to download yet.</span></p>`;
+  }
   const out = [];
   if (g.play) out.push(`<a class="btn btn--red btn--big" href="${esc(fromRoot(g.play))}">Play in your browser</a>`);
   if (g.file) {
@@ -99,6 +102,7 @@ function render(g) {
   setTitle(g.title);
   const facts = [
     ['Type', g.kind],
+    ['Status', g.status],
     ['Version', g.version && 'v' + g.version],
     ['Released', g.released],
     ['Runs on', g.platform],
@@ -117,7 +121,7 @@ function render(g) {
       <aside class="buy">
         <img class="buy-art" src="${esc(fromRoot(g.tile))}" alt="" width="1280" height="720">
         <p class="lead">${esc(g.tagline)}</p>
-        <p class="tags">${tagsHTML(g)}</p>
+        ${g.tags.includes('soon') ? '' : `<p class="tags">${tagsHTML(g)}</p>`}
         <div class="buy-actions">${actions(g)}</div>
         <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       </aside>

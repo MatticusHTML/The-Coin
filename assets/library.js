@@ -5,7 +5,7 @@
 // EVERY ENTRY
 //   id        the link name, lowercase with dashes
 //   tags      what it is, one or more of the TAGS below: ['browser'], ['pc'], ['mobile'],
-//             ['read'], or a mix like ['pc', 'mobile']
+//             ['read'], ['soon'], or a mix like ['pc', 'mobile']
 //   title, kind, tagline, tile (a 16:9 picture)
 //
 // A GAME PEOPLE PLAY IN THE BROWSER
@@ -21,6 +21,9 @@
 //   gif, shots [{ src, alt }]                   gameplay gif and screenshots
 //   file      where the PC zip lives INSIDE the download bucket (added to DOWNLOAD_BASE_URL)
 //   ready     true once the zip is really uploaded. Until then the button stays switched off.
+//   status    for a game that is not out: a line like 'Work in progress'. Use it with the
+//             tag 'soon' and leave out file, play and mobile. The page then has no download at
+//             all, just a "Coming soon" box.
 //   mobile    phone downloads: [{ label: 'Get it on Android', href: 'https://...' }]
 //   controls  rows of [action, keyboard, gamepad]. Leave [] to hide the table.
 //   install   short steps (an array of strings)
@@ -38,6 +41,7 @@ export const TAGS = [
   { id: 'browser', label: 'Browser', filter: 'Browser games' },
   { id: 'pc', label: 'PC download', filter: 'PC downloads' },
   { id: 'mobile', label: 'Mobile', filter: 'Mobile games' },
+  { id: 'soon', label: 'Coming soon', filter: 'Coming soon' },
   { id: 'read', label: 'Read', filter: 'Reads' },
 ];
 
@@ -51,6 +55,80 @@ export const LIBRARY = [
     tile: 'assets/media/gladiator-arena/tile.jpg',
     play: 'games/gladiator-arena/',
     emblem: 'arena',
+  },
+  {
+    id: 'neon-racers',
+    tags: ['soon'],
+    status: 'Work in progress',
+    title: 'Neon Racers',
+    kind: 'Arcade racing',
+    tagline: 'A retro neon night racer. 24 drivers, 3 worlds, one very smug frog.',
+    about: [
+      'Drop a coin and hit the road. Pick one of 24 drivers, each with their own car, and race three rivals through the city lights of Neon Harbor, the glowing mushrooms of Ribbit Bayou and the rainbow road of Frogstar Highway. Your rivals change every race.',
+      'Hit the boost, paint the road with your light trail and listen to the other drivers brag, complain and make excuses over the radio while you pass them.',
+      'In the Garage you can change the paint, underglow, boost flame, plates and wheels. And when you just want to cruise, Free Drive has a village, a big oval and a crowd of other drivers.',
+    ],
+    platform: 'Windows PC',
+    engine: 'Godot 4.8',
+    tile: 'assets/media/neon-racers/tile.webp',
+    video: { src: 'assets/media/neon-racers/teaser.mp4', poster: 'assets/media/neon-racers/tile.webp' },
+    shots: [
+      { src: 'assets/media/neon-racers/shot-1.webp', alt: 'Dan and Jax side by side on the rainbow road of Frogstar Highway' },
+      { src: 'assets/media/neon-racers/shot-2.webp', alt: 'Three cars fighting for second place in Neon Harbor' },
+      { src: 'assets/media/neon-racers/shot-3.webp', alt: 'Dan and Rocco door to door on a bend in Ribbit Bayou, between giant glowing mushrooms' },
+      { src: 'assets/media/neon-racers/shot-4.webp', alt: 'The pack racing past neon planets on Frogstar Highway' },
+      { src: 'assets/media/neon-racers/shot-5.webp', alt: 'An orange car squeezing past Dan in Ribbit Bayou' },
+      { src: 'assets/media/neon-racers/shot-6.webp', alt: 'The driver select screen with all 24 drivers' },
+      { src: 'assets/media/neon-racers/shot-7.webp', alt: 'The Garage, with paint, underglow and boost flame colors' },
+      { src: 'assets/media/neon-racers/shot-8.webp', alt: 'Light trails under a neon gate in Neon Harbor' },
+      { src: 'assets/media/neon-racers/shot-9.webp', alt: 'Cruising past Frog Plaza in Free Drive' },
+    ],
+    // Never add a download here until Matticus says so: this game is still a work in progress.
+    controls: [
+      ['Accelerate', 'W or Up arrow', 'Right trigger'],
+      ['Brake and reverse', 'S or Down arrow', 'Left trigger'],
+      ['Steer', 'A D or Left Right arrows', 'Left stick'],
+      ['Boost', 'Space or Shift', 'A'],
+      ['Back on the track', 'R', 'Y'],
+      ['Pause', 'Esc', 'Start'],
+    ],
+  },
+  {
+    id: 'grid-defenders',
+    tags: ['soon'],
+    status: 'Work in progress',
+    title: 'Grid Defenders',
+    kind: 'Space shooter',
+    tagline: 'Lead a squad of misfits against two alien armies. One of your wingmen is a goldfish.',
+    about: [
+      'You fly for the Grid, the squadron that stands between Earth and everything that wants to eat it. Dive off the Grid Defenders tower, race down the avenue and shoot your way through.',
+      'Fly with Redline, the ace who has never been shot down and will not stop saying so. Zuzu, a grumpy goldfish in a fishbowl with cannons. And Byte, a very excited robot who is just happy to be here. They talk to you the whole way, and when something is on their tail they expect you to deal with it.',
+      'On Earth you face the Vhorr Brood, a swarm of living ships led by the Hive Tyrant. On the Moon it is the Null Concord, black machines with red eyes that answer to the Arbiter. Buildings break when you shoot them, fly into them, or drop an enemy on them.',
+    ],
+    platform: 'Windows PC',
+    engine: 'Godot 4.8',
+    tile: 'assets/media/grid-defenders/tile.webp',
+    video: { src: 'assets/media/grid-defenders/teaser.mp4', poster: 'assets/media/grid-defenders/tile.webp' },
+    shots: [
+      { src: 'assets/media/grid-defenders/shot-1.webp', alt: 'Redline blowing up a wave of Null Concord ships over the Moon, with Earth behind' },
+      { src: 'assets/media/grid-defenders/shot-2.webp', alt: 'The Hive Tyrant, a giant winged alien queen, diving down a city street' },
+      { src: 'assets/media/grid-defenders/shot-3.webp', alt: 'The squad fighting the Vhorr Brood between the skyscrapers' },
+      { src: 'assets/media/grid-defenders/shot-4.webp', alt: 'Redline launching from the Grid Defenders tower' },
+      { src: 'assets/media/grid-defenders/shot-5.webp', alt: 'A three-legged walker blocking the way across the craters' },
+      { src: 'assets/media/grid-defenders/shot-6.webp', alt: 'The Arbiter boss waiting over a Moon base' },
+      { src: 'assets/media/grid-defenders/shot-7.webp', alt: 'Redline shooting chunks out of a building' },
+      { src: 'assets/media/grid-defenders/shot-8.webp', alt: 'The fight with the Hive Tyrant over the avenue' },
+      { src: 'assets/media/grid-defenders/shot-9.webp', alt: 'Byte flying past a Moon base' },
+    ],
+    // Never add a download here until Matticus says so: this game is still a work in progress.
+    controls: [
+      ['Steer', 'W A S D or arrows', 'Left stick'],
+      ['Fire', 'Space or J', 'A'],
+      ['Boost', 'Shift or K', 'RB'],
+      ['Brake', 'Ctrl or L', 'LB'],
+      ['Barrel roll', 'Q and E', ''],
+      ['Pause', 'Esc or P', 'Start'],
+    ],
   },
   {
     id: 'the-marble-hunter',

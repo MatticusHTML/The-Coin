@@ -78,6 +78,7 @@ const TAG_ICONS = {
   browser: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9.5h18"/>',
   pc: '<path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/>',
   mobile: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  soon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2.5"/>',
   read: '<path d="M5 4h14v16H5zM8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>',
 };
 
