@@ -1,10 +1,10 @@
-"""Makes the ad-friendly tile picture for a game on The Coin +.
+"""Makes the ad-friendly tile picture for a game on The Coin.
 
   python tools/gen_tile.py the-marble-hunter
 
 Needs: pip install pillow. The key is read at run time from outside the repo (see keys.py).
 It asks for ONE image (this spends credits), shrinks it to 1280x720 and saves it as
-assets/plus/<game id>/tile.jpg. If that file exists it stops, so re-running costs nothing.
+assets/media/<game id>/tile.jpg. If that file exists it stops, so re-running costs nothing.
 Delete the file first if you want a new one. There is no automatic retry.
 
 Add a prompt for each new game in PROMPTS below. Say what is in the picture, not
@@ -43,14 +43,14 @@ STYLE = (
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("game", help="game id from assets/downloads.js")
+    ap.add_argument("game", help="game id from assets/library.js")
     ap.add_argument("--model", default="gpt-image-2.6-sunburst")
     ap.add_argument("--quality", default="medium", choices=["low", "medium", "high"])
     args = ap.parse_args()
 
     if args.game not in PROMPTS:
         raise SystemExit(f"No prompt for '{args.game}'. Add one to PROMPTS in this file.")
-    out = ROOT / "assets" / "plus" / args.game / "tile.jpg"
+    out = ROOT / "assets" / "media" / args.game / "tile.jpg"
     if out.exists():
         raise SystemExit(f"{out} already exists. Delete it first if you want a new one.")
 

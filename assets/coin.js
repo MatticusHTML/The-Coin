@@ -3,7 +3,7 @@
 // be used in an <img>, in the canvas jar, or as the favicon.
 //
 // To make a coin for a new game: add an entry to EMBLEMS and ENAMEL below,
-// then use the same name as `emblem` in games.js.
+// then use the same name as `emblem` in library.js.
 
 const INK = '#1a0f0a';
 const CREAM = '#f1e6d2';
@@ -25,17 +25,13 @@ const EMBLEMS = {
   site: `
     <text x="50" y="63" text-anchor="middle" font-family="'Space Mono', monospace"
       font-size="44" font-weight="700" fill="${GOLD}">C</text>`,
-  // The Coin + button: a bold gold plus sign on the dark site enamel
-  plus: `
-    <path d="M50 24v52M24 50h52" stroke="${GOLD}" stroke-width="13" stroke-linecap="round"/>
-    <path d="M50 27v46M27 50h46" stroke="#FFE29A" stroke-width="3" stroke-linecap="round" stroke-opacity=".7"/>`,
   // Empty slot
   locked: `
     <text x="50" y="62" text-anchor="middle" font-family="'Space Mono', monospace"
       font-size="40" font-weight="700" fill="#9089B3">?</text>`,
 };
 
-const ENAMEL = { arena: '#c8662c', site: '#171426', plus: '#171426', locked: '#1F1B33' };
+const ENAMEL = { arena: '#c8662c', site: '#171426', locked: '#1F1B33' };
 
 export function coinSVG({ emblem = 'locked', label = '' } = {}) {
   const locked = emblem === 'locked';

@@ -2,6 +2,8 @@
 
 Written 2026-12-15 from a long chat and voice-call session between Matticus and Claude (web chat app). Read this whole file first. It covers the vision, what already exists, the architecture we talked through, the game ideas, and a technical reference for the first game (Gladiator Arena). Anything marked **(unverified)** came from a quick lookup or from memory and should be checked before you rely on it.
 
+> Update 2026-12-21: the home screen was fully redesigned (gold, a coin you can flip, one list for every game) and The Coin + was folded in. Section 2 below is history. CLAUDE.md describes the site as it is now.
+
 ## 0. TL;DR
 
 - Matticus is building **The Coin**, a personal arcade website: a home screen of game tiles, one login for the whole site, shared leaderboards, and later live multiplayer rooms.

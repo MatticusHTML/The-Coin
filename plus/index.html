@@ -2,45 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Fallback only. assets/plus.js sets the real title from assets/config.js -->
-<title>The Coin +</title>
-<meta name="description" content="Downloadable games and informational pages.">
-<meta name="color-scheme" content="dark">
-<link rel="icon" id="favicon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/plus.css">
+<title>The Coin</title>
+<meta name="robots" content="noindex">
+<!-- This page moved. Old links land here and get sent on. -->
+<script>location.replace('../' + (location.hash === '#info' ? '#read' : location.hash === '#games' ? '#pc' : ''));</script>
+<meta http-equiv="refresh" content="1;url=../">
 </head>
-<body>
-<div class="scanlines" aria-hidden="true"></div>
-
-<header class="deck">
-  <div class="brand-block">
-    <!-- assets/plus-common.js fills this: the banner picture, or the coin and text drawn in code -->
-    <h1 class="plus-title" id="siteName"></h1>
-  </div>
-  <div class="deck-actions">
-    <a class="btn" id="backLink" href="../">&larr; <span id="backLabel"></span></a>
-  </div>
-</header>
-
-<main class="stage stage--single">
-  <section class="rack" aria-labelledby="rackLabel">
-    <div class="tabs tabs--plus" id="tabs" role="tablist" aria-label="Sections"></div>
-    <div class="rack-head">
-      <h2 class="rack-label" id="rackLabel"></h2>
-      <span class="rack-count" id="count"></span>
-    </div>
-    <div class="grid grid--plus" id="grid" role="tabpanel"></div>
-    <noscript><p class="rack-label">Turn on JavaScript to see the games.</p></noscript>
-  </section>
-</main>
-
-<footer class="foot">// games are free to download and play on your own computer. the reads are right here.</footer>
-
-<script type="module" src="../assets/plus.js"></script>
-</body>
+<body><p>This page moved. <a href="../">Go to The Coin</a></p></body>
 </html>

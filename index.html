@@ -3,106 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Fallback only. assets/home.js sets the real title from SITE_NAME in assets/config.js -->
+<!-- Fallback only. The real title comes from SITE_NAME in assets/config.js -->
 <title>The Coin</title>
-<meta name="description" content="A personal arcade. Pick a coin and play.">
-<meta name="color-scheme" content="dark">
-<link rel="icon" id="favicon" href="data:,">
+<meta name="description" content="Browser games, PC downloads and mobile games, all in one place.">
+<meta name="theme-color" content="#F5B521">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/style.css">
 </head>
-<body>
-<div class="scanlines" aria-hidden="true"></div>
+<body class="home">
 
-<header class="deck">
-  <div class="brand-block">
-    <img class="site-coin" id="siteCoin" alt="" width="64" height="64">
-    <div>
-      <p class="kicker" id="kicker"></p>
-      <h1 class="wordmark" id="siteName"></h1>
-    </div>
+<header class="hero">
+  <div class="wrap bar bar--home">
+    <span class="who" id="who" hidden></span>
+    <button class="btn btn--ink" id="login" type="button">Log in</button>
   </div>
-  <div class="deck-actions">
-    <a class="plus-btn" id="plusLink" href="./plus/">
-      <img class="plus-btn-img" id="plusImg" alt="" width="72" height="72">
-      <span class="plus-btn-text">
-        <span class="plus-btn-name" id="plusName"></span>
-        <span class="plus-btn-sub">downloads and reads</span>
-      </span>
-      <span class="plus-btn-go" aria-hidden="true">&rarr;</span>
-    </a>
-    <span class="guest-note" id="who">Guest</span>
-    <button class="btn" id="login" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-      <span id="loginLabel">Log in</span>
-    </button>
+  <div class="wrap hero-in">
+    <div class="hero-words">
+      <h1 class="logo logo--big" data-logo></h1>
+      <p class="tagline" id="tagline"></p>
+    </div>
+    <div class="flip">
+      <button class="coin" id="coin" type="button" aria-label="Flip the coin to pick a game">
+        <span class="coin-toss"><span class="coin-turn">
+          <img class="coin-face" id="coinFront" alt="" width="900" height="900">
+          <span class="coin-face coin-back"><span class="coin-pic" id="coinBack"></span></span>
+        </span></span>
+      </button>
+      <p class="flip-note" id="flipIdle">Can't pick? Flip the coin.</p>
+      <p class="flip-note" id="flipResult" aria-live="polite" hidden>
+        <a class="btn btn--red" id="flipGo" href="#"></a>
+        <button class="link" id="flipAgain" type="button">Flip again</button>
+      </p>
+    </div>
   </div>
 </header>
+<div class="reeds" aria-hidden="true"></div>
 
-<main class="stage">
-  <section class="rack" aria-labelledby="rackLabel">
-    <div class="rack-head">
-      <h2 class="rack-label" id="rackLabel">$ pick a coin</h2>
-      <span class="rack-count" id="count"></span>
-    </div>
-    <div class="grid" id="grid"></div>
-    <noscript><p class="rack-label">Turn on JavaScript to see the games.</p></noscript>
-  </section>
+<main class="wrap shelf">
+  <nav class="filters" id="filters" aria-label="Show"></nav>
+  <div class="grid" id="grid"></div>
+  <noscript><p>Turn on JavaScript to see the games.</p></noscript>
 
-  <aside class="jar-panel" aria-labelledby="jarLabel">
-    <div class="rack-head">
-      <h2 class="rack-label" id="jarLabel">$ shake the jar</h2>
-      <span class="rack-count" id="jarCount"></span>
-    </div>
+  <!-- The coin jar. Hidden for now: set SHOW_JAR to true in assets/config.js to bring it back. -->
+  <section class="jar-panel" id="jarPanel" aria-label="Coin jar" hidden>
     <canvas id="jar" role="img" aria-label="A glass jar of coins, one for each game. Drag inside it to stir the coins. Tap a coin to open its game."></canvas>
-    <button class="btn" id="shake" type="button">Shake</button>
-  </aside>
+    <button class="btn" id="shake" type="button">Shake the jar</button>
+  </section>
 </main>
-
-<footer class="foot">// g1 is the first coin. more drop in soon.</footer>
-
-<dialog id="accountDialog" aria-labelledby="accTitle">
-  <div id="accForm">
-    <div class="tabs" role="tablist">
-      <button class="tab" id="tabLogin" role="tab" type="button" aria-selected="true">Log in</button>
-      <button class="tab" id="tabSignup" role="tab" type="button" aria-selected="false">Create account</button>
-    </div>
-    <h2 id="accTitle">Log in</h2>
-    <p id="accNote"></p>
-    <form id="accFormEl" novalidate>
-      <label class="field">Username
-        <input id="accUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>
-      </label>
-      <label class="field">Password
-        <input id="accPass" name="password" type="password" autocomplete="current-password" maxlength="128" required>
-      </label>
-      <p class="form-error" id="accError" role="alert"></p>
-      <div class="dialog-actions">
-        <button class="btn btn--primary" id="accSubmit" type="submit">Log in</button>
-        <button class="btn" id="accCancel" type="button">Cancel</button>
-      </div>
-    </form>
-  </div>
-
-  <div id="accSaved" hidden>
-    <h2>Account created</h2>
-    <p>Want a text file of your login to keep somewhere safe? There is no email on file, so if the password is lost we cannot recover your account.</p>
-    <div class="dialog-actions">
-      <button class="btn btn--primary" id="accDownload" type="button">Download login file</button>
-      <button class="btn" id="accSkip" type="button">No thanks</button>
-    </div>
-  </div>
-
-  <div id="accOff" hidden>
-    <h2>Log in</h2>
-    <p>Accounts are not switched on yet. Every game here is free to play as a guest.</p>
-    <div class="dialog-actions">
-      <button class="btn" id="accOffClose" type="button">Close</button>
-    </div>
-  </div>
-</dialog>
 
 <script type="module" src="./assets/home.js"></script>
 </body>

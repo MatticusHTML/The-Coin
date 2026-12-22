@@ -1,92 +1,106 @@
-// Builds the home screen from config.js and games.js.
+// Builds the home page from config.js and library.js.
 
-import { SITE_NAME, TAGLINE, PLUS_NAME, PLUS_BUTTON_IMAGE } from './config.js';
-import { GAMES } from './games.js';
-import { coinURL } from './coin.js';
-import { mountJar } from './jar.js';
-import { initAccount } from './account.js';
+import { TAGLINE, SITE_COIN, SHOW_JAR } from './config.js';
+import { TAGS, LIBRARY } from './library.js';
+import { $, esc, fromRoot, initSite, setTitle, pageURL, actionText, tagsHTML } from './site.js';
 
-const ICONS = {
-  free: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.5"/></svg>',
-  account: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
-  locked: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
-};
+initSite();
+setTitle('');
+$('tagline').textContent = TAGLINE;
 
-const ACCESS_TEXT = {
-  free: 'Free play',
-  account: 'Account',
-  locked: 'Locked',
-};
+// ---------- the list, with filter buttons ----------
 
-const ACCESS_HINT = {
-  free: 'Free play, no login needed',
-  account: 'Needs an account',
-  locked: 'Not released yet',
-};
-
-const $ = (id) => document.getElementById(id);
-
-// ---------- site name, header, favicon ----------
-
-document.title = SITE_NAME;
-$('siteName').textContent = SITE_NAME;
-$('kicker').textContent = '// ' + TAGLINE;
-$('siteCoin').src = coinURL({ emblem: 'site' });
-$('favicon').href = coinURL({ emblem: 'site' });
-
-// The button to the downloadable-games section. Its text comes from config.js.
-$('plusName').innerHTML = PLUS_NAME.replace(/\+$/, '<span class="plus-sign">+</span>');
-$('plusImg').src = PLUS_BUTTON_IMAGE || coinURL({ emblem: 'plus' });
-
-// ---------- tiles ----------
-
-function tile(game, index) {
-  const live = !game.soon;
-  const el = document.createElement(live ? 'a' : 'div');
-  el.className = live ? 'tile' : 'tile tile--soon';
-  el.id = game.id.toLowerCase();
-  el.style.setProperty('--stagger', index * 0.06 + 's');
-  if (live) el.href = game.href;
-
-  const access = live ? game.access : 'locked';
-  const kind = live ? game.kind : 'Empty slot';
-  const title = live ? game.title : 'Coming soon';
-  const blurb = live ? game.blurb : 'A new coin drops here.';
-  const coin = coinURL({ emblem: live ? game.emblem : 'locked', label: live ? game.id : '' });
-
+function card(item) {
+  const el = document.createElement('a');
+  el.className = 'card';
+  el.href = pageURL(item);
   el.innerHTML = `
-    <div class="tile-top">
-      <span class="slot-chip">[${game.id}]</span>
-      <span class="access access--${access}" role="img" aria-label="${ACCESS_HINT[access]}" title="${ACCESS_HINT[access]}">${ICONS[access]}</span>
-    </div>
-    <div class="coin-stage"><img class="coin" src="${coin}" alt="" width="104" height="104"></div>
-    <div class="tile-tag">${kind}<span class="sep">/</span>${ACCESS_TEXT[access]}</div>
-    <h2 class="tile-title">${title}</h2>
-    <p class="tile-desc">${blurb}</p>
-    <div class="tile-meta"><span>${live ? game.meta : 'Locked'}</span>${live ? '<span class="go">Play &rarr;</span>' : ''}</div>`;
+    <span class="card-art"><img src="${esc(fromRoot(item.tile))}" alt="" width="1280" height="720" loading="lazy"></span>
+    <span class="tags">${tagsHTML(item)}</span>
+    <h3 class="card-title">${esc(item.title)}</h3>
+    <p class="card-line">${esc(item.tagline)}</p>
+    <p class="card-foot"><span>${esc(item.kind)}${item.version ? ', v' + esc(item.version) : ''}</span><span class="card-go">${esc(actionText(item))}</span></p>`;
+  el.querySelector('img').addEventListener('error', (e) => { e.target.style.visibility = 'hidden'; });
   return el;
 }
 
-const grid = $('grid');
-GAMES.forEach((game, i) => grid.appendChild(tile(game, i)));
+const count = (id) => LIBRARY.filter((item) => item.tags.includes(id)).length;
+const filters = [{ id: '', filter: 'Everything' }, ...TAGS.filter((t) => count(t.id))];
 
-const live = GAMES.filter((g) => !g.soon);
-$('count').textContent = `${live.length} ${live.length === 1 ? 'coin' : 'coins'} loaded`;
-$('jarCount').textContent = `${live.length} in the jar`;
+function currentFilter() {
+  const id = window.location.hash.slice(1);
+  return filters.some((f) => f.id === id) ? id : '';
+}
 
-// ---------- the jar ----------
+$('filters').innerHTML = filters.map((f) => `
+  <a class="filter" href="#${f.id || 'all'}" data-id="${f.id}">${esc(f.filter)} <span class="filter-n">${f.id ? count(f.id) : LIBRARY.length}</span></a>`).join('');
 
-const jar = mountJar(
-  $('jar'),
-  live.map((g) => ({ id: g.id, href: g.href, img: coinURL({ emblem: g.emblem, label: g.id }) })),
-  (coin) => { window.location.href = coin.href; },
-);
+function render() {
+  const id = currentFilter();
+  $('filters').querySelectorAll('.filter').forEach((a) => {
+    if (a.dataset.id === id) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  });
+  $('grid').replaceChildren(...LIBRARY.filter((item) => !id || item.tags.includes(id)).map(card));
+}
+render();
+window.addEventListener('hashchange', render);
 
-$('shake').addEventListener('click', async () => {
-  await jar.enableTilt();
-  jar.shake();
-});
+// ---------- flip the coin: it lands on a random game ----------
 
-// ---------- accounts (login and create account) ----------
+const games = LIBRARY.filter((item) => !item.tags.includes('read'));
+const coin = $('coin');
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+let turns = 0;      // half turns so far. Odd = the game side is showing.
+let lastPick = null;
 
-initAccount();
+$('coinFront').src = fromRoot(SITE_COIN);
+games.forEach((g) => { new Image().src = fromRoot(g.tile); });   // ready before the first flip
+
+function flip() {
+  if (coin.classList.contains('is-flying')) return;
+  const others = games.filter((g) => g !== lastPick);
+  const pool = others.length ? others : games;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  lastPick = pick;
+
+  // From the front: 5 half turns. From a game: 6, so a game side always lands up.
+  turns += turns % 2 ? 6 : 5;
+  const settle = () => {
+    coin.classList.remove('is-flying');
+    const go = $('flipGo');
+    go.href = pageURL(pick);
+    go.textContent = `${pick.about ? 'See' : 'Play'} ${pick.title}`;
+    $('flipIdle').hidden = true;
+    $('flipResult').hidden = false;
+  };
+  const showPick = () => { $('coinBack').style.backgroundImage = `url("${fromRoot(pick.tile)}")`; };
+
+  coin.style.setProperty('--turn', turns * 180 + 'deg');
+  if (calm.matches) {
+    showPick();
+    settle();
+    return;
+  }
+  coin.classList.add('is-flying');
+  setTimeout(showPick, 350);     // swap the picture while the coin is a blur
+  setTimeout(settle, 1300);
+}
+coin.addEventListener('click', flip);
+$('flipAgain').addEventListener('click', flip);
+
+// ---------- the coin jar (hidden for now, see SHOW_JAR in config.js) ----------
+
+if (SHOW_JAR) {
+  const [{ mountJar }, { coinURL }] = await Promise.all([import('./jar.js'), import('./coin.js')]);
+  $('jarPanel').hidden = false;
+  const jar = mountJar(
+    $('jar'),
+    games.map((g) => ({ id: g.id, href: pageURL(g), img: coinURL({ emblem: g.emblem || 'site' }) })),
+    (c) => { window.location.href = c.href; },
+  );
+  $('shake').addEventListener('click', async () => {
+    await jar.enableTilt();
+    jar.shake();
+  });
+}

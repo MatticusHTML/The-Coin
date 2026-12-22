@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS users (
   pass_hash     TEXT    NOT NULL,            -- PBKDF2 result, base64. The password itself is never stored.
   pass_salt     TEXT    NOT NULL,            -- random per user, base64
   pass_iter     INTEGER NOT NULL,            -- iteration count used, so it can be raised later
-  created_at    INTEGER NOT NULL             -- unix seconds
+  created_at    INTEGER NOT NULL,            -- unix seconds
+  role          TEXT    NOT NULL DEFAULT 'player'   -- 'player' or 'admin'. Only ever changed by hand in the database.
 );
 
 CREATE TABLE IF NOT EXISTS sessions (

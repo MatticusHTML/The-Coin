@@ -1,11 +1,59 @@
-// The login and create-account pop-up on the home page.
+// The login and create-account pop-up. Every page gets it through initSite() in site.js.
 
-import { SITE_NAME } from './config.js';
+import { SITE_NAME, PASSWORD_NOTICE, PASSWORD_NOTICE_IMAGE } from './config.js';
 import { accountsLive, currentUser, checkSession, register, login, logout } from './api.js';
 
 const $ = (id) => document.getElementById(id);
+const ROOT = new URL('../', import.meta.url).href;
+
+const POPUP = `
+<dialog id="accountDialog" class="account" aria-labelledby="accTitle">
+  <div id="accForm" class="acc-form">
+    <div class="notice" id="accNotice" hidden>
+      <img id="accNoticeImg" alt="Byte the robot and Dan the Frog hiding their passwords from each other" width="1200" height="625">
+      <p id="accNoticeText"></p>
+    </div>
+    <div class="acc-main">
+      <h2 id="accTitle">Log in</h2>
+      <form id="accFormEl" novalidate>
+        <label class="field">Username
+          <input id="accUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>
+        </label>
+        <label class="field">Password
+          <input id="accPass" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+        </label>
+        <p class="small" id="accNote"></p>
+        <p class="form-error" id="accError" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="btn btn--red" id="accSubmit" type="submit">Log in</button>
+          <button class="btn" id="accCancel" type="button">Cancel</button>
+        </div>
+      </form>
+      <p class="acc-switch"><span id="accSwitchText"></span> <button class="link" id="accSwitch" type="button"></button></p>
+    </div>
+  </div>
+
+  <div id="accSaved" class="acc-main" hidden>
+    <h2>Account created</h2>
+    <p>Want a text file of your login to keep somewhere safe? There is no email on file, so if the password is lost we cannot recover your account.</p>
+    <div class="dialog-actions">
+      <button class="btn btn--red" id="accDownload" type="button">Download login file</button>
+      <button class="btn" id="accSkip" type="button">No thanks</button>
+    </div>
+  </div>
+
+  <div id="accOff" class="acc-main" hidden>
+    <h2>Log in</h2>
+    <p>Accounts are not switched on yet. Everything here is free to play without one.</p>
+    <div class="dialog-actions">
+      <button class="btn" id="accOffClose" type="button">Close</button>
+    </div>
+  </div>
+</dialog>`;
 
 export function initAccount() {
+  document.body.insertAdjacentHTML('beforeend', POPUP);
+  $('accNoticeText').textContent = PASSWORD_NOTICE;
   const dialog = $('accountDialog');
   const views = { form: $('accForm'), saved: $('accSaved'), off: $('accOff') };
   const form = $('accFormEl');
@@ -23,15 +71,25 @@ export function initAccount() {
 
   function renderHeader() {
     const user = currentUser();
-    $('who').textContent = user ? user.username : 'Guest';
-    $('loginLabel').textContent = user ? 'Log out' : 'Log in';
+    $('who').hidden = !user;
+    $('who').textContent = user ? user.username : '';
+    if (user && user.role === 'admin') {
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = 'Admin';
+      $('who').append(' ', badge);
+    }
+    $('login').textContent = user ? 'Log out' : 'Log in';
   }
 
   function setMode(next) {
     mode = next;
     const signup = mode === 'signup';
-    $('tabLogin').setAttribute('aria-selected', String(!signup));
-    $('tabSignup').setAttribute('aria-selected', String(signup));
+    dialog.classList.toggle('account--signup', signup);
+    $('accNotice').hidden = !signup;
+    if (signup && !$('accNoticeImg').src) $('accNoticeImg').src = new URL(PASSWORD_NOTICE_IMAGE, ROOT).href;
+    $('accSwitchText').textContent = signup ? 'Already have an account?' : 'New here?';
+    $('accSwitch').textContent = signup ? 'Log in' : 'Create an account';
     $('accTitle').textContent = signup ? 'Create account' : 'Log in';
     $('accNote').textContent = signup
       ? 'Username: 3 to 20 letters, numbers, spaces or underscores. Password: 8 or more characters. There is no email, so a lost password cannot be reset.'
@@ -54,7 +112,7 @@ export function initAccount() {
   function downloadLoginFile(info) {
     const lines = [
       `${SITE_NAME} login`,
-      `Site: ${window.location.origin}${window.location.pathname}`,
+      `Site: ${ROOT}`,
       `Username: ${info.username}`,
       `Password: ${info.password}`,
       '',
@@ -81,8 +139,10 @@ export function initAccount() {
     }
   });
 
-  $('tabLogin').addEventListener('click', () => setMode('login'));
-  $('tabSignup').addEventListener('click', () => setMode('signup'));
+  $('accSwitch').addEventListener('click', () => {
+    setMode(mode === 'signup' ? 'login' : 'signup');
+    userInput.focus();
+  });
   $('accCancel').addEventListener('click', () => dialog.close());
   $('accOffClose').addEventListener('click', () => dialog.close());
   $('accSkip').addEventListener('click', () => dialog.close());

@@ -1,45 +1,60 @@
-// Everything on The Coin + lives here. Add an entry and it shows up as a tile on /plus/,
-// under the tab for its `category`, with its own page.
-//
-// TABS (CATEGORIES below). The list page shows one tab per category. To add the planned
-// "AI Games" tab, add one line to CATEGORIES and give entries `category: 'ai-games'`.
+// Everything on the site lives in this one list: browser games, PC downloads, mobile games
+// and reads. Add an entry to LIBRARY and it shows up on the home page, in this order, with
+// its tag. The first entry is the one you want people to see first.
 //
 // EVERY ENTRY
 //   id        the link name, lowercase with dashes
-//   category  which tab it belongs to (an id from CATEGORIES)
-//   slot      label on the tile, like D1 or I1
-//   soon      true = empty slot: no link, nothing else needed
-//   title, kind, tagline, tile (the picture), about (an array of paragraphs)
-//   chip      small label top right of the tile. Games default to their version, like v0.1.0
-//   tag2      second word after `kind` on the tile
-//   foot      small text bottom left of the tile
-//   cta       the words after the arrow on the tile
+//   tags      what it is, one or more of the TAGS below: ['browser'], ['pc'], ['mobile'],
+//             ['read'], or a mix like ['pc', 'mobile']
+//   title, kind, tagline, tile (a 16:9 picture)
 //
-// A GAME (category 'games'; its page is plus/game/?g=<id>)
+// A GAME PEOPLE PLAY IN THE BROWSER
+//   play      the game's own folder, like 'games/gladiator-arena/'. With no `about`, the
+//             tile goes straight to the game.
+//   emblem    which coin it gets in the coin jar (see EMBLEMS in coin.js)
+//
+// A GAME WITH ITS OWN PAGE (the page is game/?g=<id>; it needs `about`)
+//   about     an array of paragraphs
 //   version, released, platform, engine, size   facts shown on the page
+//   video     { src, poster } a trailer. src is a path in the download bucket or in the site
+//             (site paths start with 'assets/')
 //   gif, shots [{ src, alt }]                   gameplay gif and screenshots
-//   file      where the zip lives INSIDE the download bucket (added to DOWNLOAD_BASE_URL)
+//   file      where the PC zip lives INSIDE the download bucket (added to DOWNLOAD_BASE_URL)
 //   ready     true once the zip is really uploaded. Until then the button stays switched off.
+//   mobile    phone downloads: [{ label: 'Get it on Android', href: 'https://...' }]
 //   controls  rows of [action, keyboard, gamepad]. Leave [] to hide the table.
 //   install   short steps (an array of strings)
-//   notes     version history, newest first: [{ version, date, items: [] }]
+//   notes     versions, newest first: [{ version, date, items: [], file, size }]. Give an
+//             older version a `file` (a path in the bucket) and it gets its own download link.
 //
-// AN INFORMATIONAL PAGE (category 'info'; its page is plus/info/?i=<id>)
-//   updated, intro, method, takeaways, and `pairs` (see the Suno vs ElevenLabs entry)
+// A READ (tags ['read']; its page is read/?i=<id>)
+//   updated, about, intro, method, takeaways, and `pairs` (see Suno vs ElevenLabs)
 //
-// All picture and file paths are from the site root or the bucket root. Keep them
-// relative (no leading slash).
-export const CATEGORIES = [
-  { id: 'games', label: 'Games', heading: '$ pick a game to download', noun: ['game', 'games'], empty: 'No games here yet.' },
-  { id: 'info', label: 'Informational', heading: '$ pick something to read', noun: ['page', 'pages'], empty: 'Nothing here yet.' },
-  // { id: 'ai-games', label: 'AI Games', heading: '$ games made with AI', noun: ['game', 'games'], empty: 'No games here yet.' },
+// Picture and file paths are from the site root or the bucket root. Keep them relative
+// (no leading slash).
+
+// The tags, in the order the filter buttons show. A button only appears once something uses it.
+export const TAGS = [
+  { id: 'browser', label: 'Browser', filter: 'Browser games' },
+  { id: 'pc', label: 'PC download', filter: 'PC downloads' },
+  { id: 'mobile', label: 'Mobile', filter: 'Mobile games' },
+  { id: 'read', label: 'Read', filter: 'Reads' },
 ];
 
-export const DOWNLOADS = [
+export const LIBRARY = [
+  {
+    id: 'gladiator-arena',
+    tags: ['browser'],
+    title: 'Gladiator Arena',
+    kind: 'Battle sandbox',
+    tagline: 'Drag fighters onto the field, press Fight, and watch who is left standing.',
+    tile: 'assets/media/gladiator-arena/tile.jpg',
+    play: 'games/gladiator-arena/',
+    emblem: 'arena',
+  },
   {
     id: 'the-marble-hunter',
-    category: 'games',
-    slot: 'D1',
+    tags: ['pc'],
     title: 'The Marble Hunter',
     kind: 'Survival horror',
     tagline: 'You are a glass marble. Something huge is hunting you.',
@@ -52,14 +67,14 @@ export const DOWNLOADS = [
     platform: 'Windows 64-bit',
     engine: 'Godot 4.8',
     size: '',
-    tile: 'assets/plus/the-marble-hunter/tile.jpg',
-    gif: 'assets/plus/the-marble-hunter/demo.gif',
+    tile: 'assets/media/the-marble-hunter/tile.jpg',
+    gif: 'assets/media/the-marble-hunter/demo.gif',
     shots: [
-      { src: 'assets/plus/the-marble-hunter/shot-1.jpg', alt: 'The marble on a night street, with the giant toddler far down the road' },
-      { src: 'assets/plus/the-marble-hunter/shot-2.jpg', alt: 'The toddler smashing through the houses behind the marble' },
-      { src: 'assets/plus/the-marble-hunter/shot-3.jpg', alt: 'The toddler reaching down to grab the marble' },
-      { src: 'assets/plus/the-marble-hunter/shot-4.jpg', alt: 'The toddler up close, standing in the rubble' },
-      { src: 'assets/plus/the-marble-hunter/shot-5.jpg', alt: 'The toddler laughing after catching a marble' },
+      { src: 'assets/media/the-marble-hunter/shot-1.jpg', alt: 'The marble on a night street, with the giant toddler far down the road' },
+      { src: 'assets/media/the-marble-hunter/shot-2.jpg', alt: 'The toddler smashing through the houses behind the marble' },
+      { src: 'assets/media/the-marble-hunter/shot-3.jpg', alt: 'The toddler reaching down to grab the marble' },
+      { src: 'assets/media/the-marble-hunter/shot-4.jpg', alt: 'The toddler up close, standing in the rubble' },
+      { src: 'assets/media/the-marble-hunter/shot-5.jpg', alt: 'The toddler laughing after catching a marble' },
     ],
     file: 'games/the-marble-hunter/0.1.0/The-Marble-Hunter-0.1.0-win64.zip',
     ready: false,   // set to true after the zip is uploaded to the bucket at the path above
@@ -81,16 +96,11 @@ export const DOWNLOADS = [
   },
   {
     id: 'suno-vs-elevenlabs',
-    category: 'info',
-    slot: 'I1',
+    tags: ['read'],
     title: 'Suno vs ElevenLabs',
-    kind: 'Comparison',
-    chip: 'Audio',
-    tag2: 'Music',
-    foot: 'Updated 2026-12-17',
-    cta: 'Listen',
+    kind: 'Music comparison',
     tagline: 'Two AI music tools, the same three game soundtrack jobs. Press play and read the numbers.',
-    tile: 'assets/plus/suno-vs-elevenlabs/tile.jpg',
+    tile: 'assets/media/suno-vs-elevenlabs/tile.jpg',
     updated: '2026-12-17',
     about: [
       'Three jobs a game needs music for: a tavern, a fighting game stage and a menu. Each one was made in Suno and in ElevenLabs. Listen to each pair, then check the measured facts under it.',
@@ -228,6 +238,4 @@ export const DOWNLOADS = [
       'Tempo: for the tavern, and for the ElevenLabs fighting track, from an earlier check of the master files with beat tracking software. Where it says "Not measured", nobody checked.',
     ],
   },
-  { id: 'next-game', category: 'games', slot: 'D2', soon: true },
-  { id: 'next-info', category: 'info', slot: 'I2', soon: true },
 ];

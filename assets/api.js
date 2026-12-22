@@ -31,9 +31,11 @@ function clear() {
   }
 }
 
+// The role here only decides what the page shows. Anything an admin can do must be checked
+// again in the Worker, because anyone can edit what is stored in their own browser.
 export function currentUser() {
   const session = read();
-  return session && session.username ? { username: session.username } : null;
+  return session && session.username ? { username: session.username, role: session.role || 'player' } : null;
 }
 
 export function authToken() {
@@ -67,13 +69,13 @@ async function call(path, { method = 'GET', body, token } = {}) {
 
 export async function register(username, password) {
   const data = await call('/api/register', { method: 'POST', body: { username, password } });
-  write({ token: data.token, username: data.user.username });
+  write({ token: data.token, username: data.user.username, role: data.user.role });
   return data.user;
 }
 
 export async function login(username, password) {
   const data = await call('/api/login', { method: 'POST', body: { username, password } });
-  write({ token: data.token, username: data.user.username });
+  write({ token: data.token, username: data.user.username, role: data.user.role });
   return data.user;
 }
 
@@ -95,7 +97,7 @@ export async function checkSession() {
   if (!token) return null;
   try {
     const data = await call('/api/me', { token });
-    write({ token, username: data.user.username });
+    write({ token, username: data.user.username, role: data.user.role });
     return data.user;
   } catch (error) {
     if (error.status === 401) {

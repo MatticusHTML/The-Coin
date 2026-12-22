@@ -100,7 +100,7 @@ async function register(request, env) {
     throw err;
   }
   const token = await startSession(env.DB, userId);
-  return json({ token, user: { id: userId, username } }, 201);
+  return json({ token, user: { id: userId, username, role: 'player' } }, 201);
 }
 
 async function login(request, env) {
@@ -118,7 +118,7 @@ async function login(request, env) {
   }
 
   const row = await env.DB
-    .prepare('SELECT id, username, pass_hash, pass_salt, pass_iter FROM users WHERE username_key = ?')
+    .prepare('SELECT id, username, role, pass_hash, pass_salt, pass_iter FROM users WHERE username_key = ?')
     .bind(key)
     .first();
 
@@ -136,7 +136,7 @@ async function login(request, env) {
 
   await clearAttempts(env.DB, 'user:' + key);
   const token = await startSession(env.DB, row.id);
-  return json({ token, user: { id: row.id, username: row.username } });
+  return json({ token, user: { id: row.id, username: row.username, role: row.role } });
 }
 
 async function logout(request, env) {
@@ -175,10 +175,18 @@ async function userFromRequest(request, env) {
   const token = bearer(request);
   if (!token) return null;
   const row = await env.DB
-    .prepare('SELECT u.id AS id, u.username AS username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ?')
+    .prepare('SELECT u.id AS id, u.username AS username, u.role AS role FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ?')
     .bind(await sha256Hex(token), now())
     .first();
   return row || null;
+}
+
+// Start any admin-only route with this. The role comes from the database, never from the browser.
+// There are no admin routes yet.
+async function requireAdmin(request, env) {
+  const user = await userFromRequest(request, env);
+  if (!user || user.role !== 'admin') throw new HttpError(403, 'Admins only.');
+  return user;
 }
 
 // ---------- slowing down guessing ----------
