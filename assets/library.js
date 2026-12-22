@@ -17,7 +17,8 @@
 //   about     an array of paragraphs
 //   version, released, platform, engine, size   facts shown on the page
 //   video     { src, poster } a trailer. src is a path in the download bucket or in the site
-//             (site paths start with 'assets/')
+//             (site paths start with 'assets/'). Add mini: a small silent copy (640x360) and the
+//             home page plays it over the picture when the mouse rests on the game
 //   gif, shots [{ src, alt }]                   gameplay gif and screenshots
 //   file      where the PC zip lives INSIDE the download bucket (added to DOWNLOAD_BASE_URL)
 //   ready     true once the zip is really uploaded. Until then the button stays switched off.
@@ -71,7 +72,7 @@ export const LIBRARY = [
     platform: 'Windows PC',
     engine: 'Godot 4.8',
     tile: 'assets/media/neon-racers/tile.webp',
-    video: { src: 'assets/media/neon-racers/teaser.mp4', poster: 'assets/media/neon-racers/tile.webp' },
+    video: { src: 'assets/media/neon-racers/teaser.mp4', mini: 'assets/media/neon-racers/teaser-mini.mp4', poster: 'assets/media/neon-racers/tile.webp' },
     shots: [
       { src: 'assets/media/neon-racers/shot-1.webp', alt: 'Dan and Jax side by side on the rainbow road of Frogstar Highway' },
       { src: 'assets/media/neon-racers/shot-2.webp', alt: 'Three cars fighting for second place in Neon Harbor' },
@@ -108,7 +109,7 @@ export const LIBRARY = [
     platform: 'Windows PC',
     engine: 'Godot 4.8',
     tile: 'assets/media/grid-defenders/tile.webp',
-    video: { src: 'assets/media/grid-defenders/teaser.mp4', poster: 'assets/media/grid-defenders/tile.webp' },
+    video: { src: 'assets/media/grid-defenders/teaser.mp4', mini: 'assets/media/grid-defenders/teaser-mini.mp4', poster: 'assets/media/grid-defenders/tile.webp' },
     shots: [
       { src: 'assets/media/grid-defenders/shot-1.webp', alt: 'Redline blowing up a wave of Null Concord ships over the Moon, with Earth behind' },
       { src: 'assets/media/grid-defenders/shot-2.webp', alt: 'The Hive Tyrant, a giant winged alien queen, diving down a city street' },

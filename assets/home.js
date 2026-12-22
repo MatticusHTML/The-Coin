@@ -2,11 +2,54 @@
 
 import { TAGLINE, SITE_COIN, SHOW_JAR } from './config.js';
 import { TAGS, LIBRARY } from './library.js';
-import { $, esc, fromRoot, initSite, setTitle, pageURL, actionText, tagsHTML } from './site.js';
+import { $, esc, fromRoot, fileURL, initSite, setTitle, pageURL, actionText, tagsHTML } from './site.js';
 
 initSite();
 setTitle('');
 $('tagline').textContent = TAGLINE;
+
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---------- mini teaser: rest the mouse on a game and it plays over the picture ----------
+
+const PREVIEW_DELAY = 1000;   // how long the mouse has to rest, in milliseconds
+
+function addPreview(el, src) {
+  const art = el.querySelector('.card-art');
+  let timer = 0;
+  let box = null;
+
+  function start() {
+    box = document.createElement('span');
+    box.className = 'preview';
+    box.innerHTML = '<video muted loop playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video><span class="preview-note">Click for the full 1080p teaser</span>';
+    const mine = box;
+    const video = box.firstElementChild;
+    video.muted = true;       // browsers only let silent videos start by themselves
+    video.addEventListener('playing', () => mine.classList.add('is-on'), { once: true });
+    video.src = src;          // nothing is downloaded before this point
+    art.append(box);
+    video.play().catch(() => {});
+  }
+  function stop() {
+    clearTimeout(timer);
+    if (!box) return;
+    const video = box.firstElementChild;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();             // stops the download too
+    box.remove();
+    box = null;
+  }
+
+  el.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse' || calm.matches) return;   // a finger just opens the page
+    stop();
+    timer = setTimeout(start, PREVIEW_DELAY);
+  });
+  el.addEventListener('pointerleave', stop);
+  window.addEventListener('pagehide', stop);
+}
 
 // ---------- the list, with filter buttons ----------
 
@@ -21,6 +64,7 @@ function card(item) {
     <p class="card-line">${esc(item.tagline)}</p>
     <p class="card-foot"><span>${esc(item.kind)}${item.version ? ', v' + esc(item.version) : ''}</span><span class="card-go">${esc(actionText(item))}</span></p>`;
   el.querySelector('img').addEventListener('error', (e) => { e.target.style.visibility = 'hidden'; });
+  if (item.video && item.video.mini) addPreview(el, fileURL(item.video.mini));
   return el;
 }
 
@@ -50,7 +94,6 @@ window.addEventListener('hashchange', render);
 
 const games = LIBRARY.filter((item) => !item.tags.includes('read'));
 const coin = $('coin');
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 let turns = 0;      // half turns so far. Odd = the game side is showing.
 let lastPick = null;
 
