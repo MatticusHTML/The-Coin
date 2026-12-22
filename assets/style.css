@@ -189,7 +189,7 @@ button { font: inherit; color: inherit; }
 .card-art img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s var(--ease); }
 .card:hover .card-art, .card:focus-visible .card-art { box-shadow: 0 0 0 4px var(--gold); }
 .card:hover .card-art img { transform: scale(1.04); }
-.card > .tags { margin: -15px 0 0 12px; position: relative; }
+.card > .tags { margin: -6px 0 0 12px; position: relative; }
 .card-title { margin-top: 14px; font-size: 1.5rem; font-weight: 850; line-height: 1.15; font-stretch: 112%; }
 .card-line { margin-top: 6px; color: var(--dim); }
 .card-foot { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; gap: 12px; font-size: .9rem; color: var(--dim); }
