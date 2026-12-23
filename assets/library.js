@@ -204,6 +204,189 @@ export const LIBRARY = [
     ],
   },
   {
+    id: 'unreal-vs-godot',
+    tags: ['read'],
+    title: 'Unreal or Godot?',
+    kind: 'Game engine comparison',
+    tagline: 'Is Unreal worth switching to when an AI writes most of the code? A real test room, the numbers, and what Unreal 6 changes.',
+    tile: 'assets/media/unreal-vs-godot/tile.webp',
+    updated: '2026-12-23',
+    topLinks: [
+      {
+        title: 'The engines',
+        items: [
+          { label: 'Godot', href: 'https://godotengine.org/' },
+          { label: 'Unreal Engine', href: 'https://www.unrealengine.com/' },
+          { label: 'MetaHuman', href: 'https://www.metahuman.com/' },
+        ],
+      },
+      {
+        title: 'The big news',
+        items: [
+          { label: 'Epic on Unreal 6 and Blueprints', href: 'https://www.unrealengine.com/news/an-update-on-blueprints-and-the-path-to-ue6' },
+          { label: 'Unreal 5.9 release notes', href: 'https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes' },
+          { label: 'Godot 4.8 release', href: 'https://godotengine.org/releases/4.8/' },
+        ],
+      },
+    ],
+    about: [
+      'Short version: stay on Godot. Unreal looks better when you want real life, and an AI can now work inside it. But Godot fits the way the games here get made, and Epic has said Blueprints, the part of Unreal most beginners learn, will not be in Unreal 6.',
+    ],
+    intro: [
+      'This is not a general "which engine is best" page. It is about one way of working: a person directs, Claude writes the code, builds models in Blender with scripts, puts them in the engine, tests them and saves everything to GitHub.',
+      'Godot 4.8 was really run for this page. Unreal 5.9 was not. The Unreal side comes from Epic\'s own pages and from people who tested it, linked at the bottom.',
+    ],
+    sections: [
+      {
+        id: 'test',
+        title: 'The test: one creepy bedroom in Godot',
+        text: 'Claude wrote a script that built this room in Blender, then wrote the Godot scene as a text file. No downloaded models, no AI pictures, and neither program\'s window was ever opened. This is a real Godot 4.8 screenshot.',
+        pics: [
+          { src: 'assets/media/unreal-vs-godot/room.webp', alt: 'A dark bedroom with peeling striped wallpaper, an iron bed, a glowing lamp, a crooked portrait and an open door to a blue hallway' },
+        ],
+      },
+      {
+        id: 'oneline',
+        title: 'Two changes, one line each',
+        text: 'This is the reason Godot suits an AI so well. The whole scene is 76 lines of readable text, so a change is a small edit you can see, check and undo.',
+        pics: [
+          { who: 'Make the lamp red', src: 'assets/media/unreal-vs-godot/room-red.webp', alt: 'The same bedroom with red light spilling over the wall and ceiling', note: 'light_color = Color(1, 0.62, 0.3, 1) became Color(1, 0.08, 0.04, 1)' },
+          { who: 'Someone is in the hallway', src: 'assets/media/unreal-vs-godot/room-visitor.webp', alt: 'The same bedroom, now with a tall thin figure with small bright eyes standing in the doorway', note: 'visible = false became visible = true' },
+        ],
+      },
+      {
+        id: 'workflow',
+        title: 'The same job in both engines',
+        caption: 'Step by step, for a person working with Claude.',
+        cols: ['Godot 4.8', 'Unreal 5.9'],
+        rows: [
+          ['Game code', 'GDScript. Plain text, and short', 'C++ is plain text but much harder to learn. Blueprints are drawn as boxes and wires'],
+          ['Scenes and levels', 'Text files. Claude can read and edit them directly', 'Binary files. Claude has to go through the Unreal editor or a Python script'],
+          ['Claude\'s way in', 'It just edits files and runs Godot', 'Epic\'s own Claude connection, which Epic labels experimental'],
+          ['Working in the background', 'Yes. That is how this page was made', 'Partly. Scripts, tests and video renders can run by command. The Claude connection needs the editor open'],
+          ['Models from Blender', '.glb drops straight in. Tested', '.glb and FBX both import. Characters can need one import setting changed'],
+          ['Quaternius models and moves', 'Work', 'Work, says the maker'],
+          ['Saving to GitHub', 'You can see which lines changed', 'Saves fine, but GitHub cannot show what changed inside a level or a Blueprint. Big files need Git LFS'],
+        ],
+      },
+      {
+        id: 'new',
+        title: 'What is new in Unreal for AI',
+        text: 'Unreal 5.8 added an official way for an AI to work in the editor, and 5.9 (December 10, 2026) went further. It closes part of the gap, and older comparisons miss it.',
+        points: [
+          'Claude can work inside the Unreal editor. It can place objects, build Blueprints and materials, take screenshots and run tests. It is free and made by Epic.',
+          'It works, but it is young. In one outside test on 5.8, Claude blocked out a courtyard in about two minutes. In the same tests, saving a new level failed both times, and an open Save window froze the connection until the editor was closed.',
+          'Epic says to be careful using it on a game you plan to release, because it can still change at any time.',
+        ],
+      },
+      {
+        id: 'six',
+        title: 'The catch: Unreal 6 drops Blueprints',
+        text: 'Blueprints are how most beginners make things happen in Unreal without writing code. In November 2026 Epic said Unreal 6 will not include them, not even in early access.',
+        points: [
+          'Unreal 6 games will be made in Verse, a different programming language, with a new way of building scenes. Early access was planned for the end of 2027.',
+          'Unreal 5 is not going away. Epic says it will keep getting fixes and support, and that AI should be able to convert old projects.',
+          'For someone starting today, it means learning a system that is already on its way out. That is a bad time to jump in, unless a game really needs it.',
+        ],
+      },
+      {
+        id: 'numbers',
+        title: 'The numbers',
+        caption: 'Checked on 2026-12-23.',
+        cols: ['Godot 4.8', 'Unreal 5.9'],
+        rows: [
+          ['Price', 'Free, forever. No cut of your sales', 'Free to start. 5% of what a game earns after its first $1 million, or 3.5% if it launches on the Epic store at the same time as everywhere else'],
+          ['Download', '70 MB', 'One user reported 39 GB, and 70 GB once unpacked (version 5.8.1)'],
+          ['PC it wants', 'Runs on modest PCs. Fancy lighting needs a real graphics card', 'Epic recommends 32 GB of memory and a graphics card with 8 GB'],
+          ['Size of a small game', 'The bedroom above as a Windows game: 121 MB, or 54 MB zipped', 'An empty project is about 321 MB. Experts can trim it under 80 MB'],
+          ['Games in a browser', 'Yes, with simpler graphics', 'New and experimental. Code projects only'],
+          ['Horror games made with it', 'Buckshot Roulette', 'Silent Hill 2 remake, Still Wakes the Deep'],
+        ],
+      },
+      {
+        id: 'wins',
+        title: 'Where Unreal really is better',
+        points: [
+          'Light. Unreal\'s Lumen makes light bounce around a room by itself, and it runs on an RTX 2000 card or newer. In the bedroom test, the warm bounce around the lamp was faked with a second weak light.',
+          'Godot can do bounced light too. Its own guide rates the automatic kinds as average and the pre-baked kind as excellent, but baked light cannot change while you play.',
+          'Realistic people. MetaHuman is made inside Unreal and works best there. Epic does let you use them in other engines, so wanting one is not a reason to switch by itself.',
+          'Huge detailed worlds. Unreal has tools for showing millions of tiny details without building simpler copies of every model.',
+        ],
+      },
+      {
+        id: 'already',
+        title: 'What Godot already does here',
+        text: 'Both of these were made in Godot with this same way of working. Moving them to Unreal would mean rebuilding them, not converting them.',
+        pics: [
+          { who: 'Neon Racers', src: 'assets/media/neon-racers/shot-4.webp', alt: 'Neon cars racing down a glowing rainbow road in space' },
+          { who: 'Grid Defenders', src: 'assets/media/grid-defenders/shot-2.webp', alt: 'A giant insect boss flying between city buildings' },
+        ],
+      },
+      {
+        id: 'which',
+        title: 'Which one for which game',
+        caption: 'The pick for each kind of game.',
+        cols: ['Pick', 'Why'],
+        rows: [
+          ['Neon, cartoon or low-poly', 'Godot', 'You would pay for Unreal\'s realism in size and speed and never see it'],
+          ['Small or browser game', 'Godot', 'Small files, and it runs in a browser today'],
+          ['Moody or retro horror', 'Godot', 'Darkness, fog and one good lamp go a long way. See the bedroom'],
+          ['Horror that looks like real life', 'Try Unreal first', 'Light and faces are the whole point of that game'],
+          ['Learning to make games', 'Godot', 'Less to learn, and you can read everything Claude wrote'],
+        ],
+      },
+    ],
+    takeawaysTitle: 'If you still want to try Unreal',
+    takeaways: [
+      'Do not move a game. Build this same bedroom in Unreal as a test, and nothing else.',
+      'Have about 150 GB free before you install it.',
+      'Switch for that one game only if the room looks clearly better to you, and Claude can change it without you fixing things by hand.',
+      'If it is a tie, stay on Godot. A finished game in the engine you know beats a prettier one that never ships.',
+    ],
+    methodTitle: 'How this was checked',
+    method: [
+      'The bedroom was built with Blender 5.3.1 and Godot 4.8 on a cloud computer. Building the room, loading it into Godot and taking two pictures took about 25 seconds.',
+      'That computer has no graphics card, so there are no frame rates here. Godot\'s automatic bounced light was too slow to use on it, which is why the lamp glow is faked.',
+      'There is no matching Unreal picture, because Unreal was not installed. So this page cannot show you how much better the same room would look there.',
+      'Unreal\'s download size and empty project size come from a forum user and a game studio\'s blog. Epic does not list either.',
+      'Prices and rules change. Read Epic\'s license yourself before you sell a game made with it.',
+    ],
+    links: [
+      {
+        title: 'Claude and Unreal',
+        items: [
+          { label: 'Epic\'s guide to the connection', href: 'https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor' },
+          { label: 'Outside test with Claude', href: 'https://voyager.so/blog/unreal-engine-mcp' },
+          { label: 'What an AI can and cannot do in Unreal', href: 'https://voyager.so/resources/apps/unreal-engine' },
+        ],
+      },
+      {
+        title: 'Rules and prices',
+        items: [
+          { label: 'Unreal license', href: 'https://www.unrealengine.com/license' },
+          { label: 'What changed in the 5.9 license', href: 'https://www.gamingonlinux.com/2026/12/epic-games-get-more-generous-with-the-new-unreal-engine-5-9-eula/' },
+          { label: 'Godot license', href: 'https://godotengine.org/license/' },
+          { label: 'MetaHuman license', href: 'https://www.metahuman.com/license' },
+        ],
+      },
+      {
+        title: 'PC and file sizes',
+        items: [
+          { label: 'PC Epic recommends', href: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-and-software-specifications-for-unreal-engine' },
+          { label: 'Unreal install size', href: 'https://forums.unrealengine.com/t/storage-required-to-install-unreal-engine-5-8-1/2740177' },
+          { label: 'Unreal game size', href: 'https://www.strayspark.studio/blog/ue5-packaging-shipping-build-size-optimization' },
+        ],
+      },
+      {
+        title: 'Light',
+        items: [
+          { label: 'Bounced light in Godot', href: 'https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/introduction_to_global_illumination.html' },
+          { label: 'Lumen speed guide', href: 'https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-performance-guide-for-unreal-engine' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'human-makers',
     tags: ['read'],
     title: 'The 3D toolbox',
