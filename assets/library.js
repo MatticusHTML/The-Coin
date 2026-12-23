@@ -35,7 +35,7 @@
 //   updated, about, intro, method, takeaways, and `pairs` (see Suno vs ElevenLabs)
 //   For a picture comparison use these instead of pairs (see Human Generator vs MPFB):
 //   looks     picture groups: [{ id, title, text, small, pics: [{ who, src, alt, note, link }] }]
-//             small: true puts four in a row instead of two
+//             small: true puts four in a row instead of two, narrow: true on a picture keeps it smaller
 //   facts     { title, caption, cols: [two names], rows: [[label, left, right]] }
 //   links     [{ title, items: [{ label, href, note }] }]
 //   takeawaysTitle, methodTitle   change those two headings
@@ -248,7 +248,7 @@ export const LIBRARY = [
         title: 'The same guy inside Godot 4.8',
         text: 'This is a real Godot 4.8 screenshot, not a Blender picture. He came in as one .glb file with his clothes, textures and skeleton, and his arms and legs were posed by moving the bones in Godot.',
         pics: [
-          { src: 'assets/media/human-makers/mpfb-godot.webp', alt: 'The MPFB man in a blue shirt and jeans, arms out, casting a shadow on the floor in Godot', tall: true },
+          { src: 'assets/media/human-makers/mpfb-godot.webp', alt: 'The MPFB man in a blue shirt and jeans, arms out, casting a shadow on the floor in Godot', narrow: true },
         ],
       },
     ],

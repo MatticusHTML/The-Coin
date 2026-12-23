@@ -68,7 +68,7 @@ function pairBlock(pair) {
 
 function picture(pic) {
   return `
-    <figure class="look${pic.tall ? ' look--tall' : ''}">
+    <figure class="look${pic.narrow ? ' look--narrow' : ''}">
       ${pic.who ? `<h3 class="track-who">${esc(pic.who)}</h3>` : ''}
       <a href="${esc(fromRoot(pic.src))}" target="_blank" rel="noopener"><img src="${esc(fromRoot(pic.src))}" alt="${esc(pic.alt)}" loading="lazy"></a>
       ${pic.note || pic.link ? `<figcaption class="small">${esc(pic.note || '')}${pic.link ? ` <a href="${esc(pic.link.href)}" target="_blank" rel="noopener">${esc(pic.link.label)}</a>` : ''}</figcaption>` : ''}

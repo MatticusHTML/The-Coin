@@ -354,7 +354,7 @@ a.chip:hover { background: #54492B; }
 .look .track-who { margin-bottom: 10px; }
 .look a { display: block; border-radius: var(--radius); }
 .look img { width: 100%; border-radius: var(--radius); background: var(--ink-2); }
-.look--tall { max-width: 460px; }
+.look--narrow { max-width: 560px; }
 .look figcaption { margin-top: 10px; max-width: 60ch; }
 .look figcaption a { display: inline; color: var(--gold); }
 .link-groups { gap: 28px 56px; }
