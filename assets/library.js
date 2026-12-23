@@ -400,7 +400,7 @@ export const LIBRARY = [
     tags: ['read'],
     title: 'The 3D toolbox',
     kind: '3D tools, compared',
-    tagline: '3D people, faces, moves and props, compared: what an AI can do with each tool, how much freedom you get, and how well it moves.',
+    tagline: '3D people, moves, creatures, props and textures, sorted by free and paid: what an AI can do with each tool, how much freedom you get, and how well it moves.',
     tile: 'assets/media/human-makers/tile.webp',
     updated: '2026-12-23',
     jump: true,
@@ -432,15 +432,29 @@ export const LIBRARY = [
             title: 'Moves',
             items: [
               { label: 'Mixamo', href: 'https://www.mixamo.com/', note: 'needs a free Adobe account' },
-              { label: 'Mesh2Motion', href: 'https://mesh2motion.org/', note: 'animals too' },
+              { label: 'Mesh2Motion', href: 'https://mesh2motion.org/', note: 'dragons, spiders, sharks and people' },
               { label: 'Kimodo', href: 'https://github.com/nv-tlabs/kimodo', note: 'runs on your own PC' },
               { label: 'AccuRIG 2', href: 'https://actorcore.reallusion.com/auto-rig', note: 'adds a skeleton' },
             ],
           },
           {
-            title: 'Props and lighting',
+            title: 'Textures and lighting',
             items: [
-              { label: 'Poly Haven', href: 'https://polyhaven.com/', note: 'only its Blender add-on costs money' },
+              { label: 'Poly Haven', href: 'https://polyhaven.com/', note: 'props too, only its Blender add-on costs money' },
+              { label: 'ambientCG', href: 'https://ambientcg.com/', note: '2,000+ materials' },
+              { label: 'cgbookcase', href: 'https://www.cgbookcase.com/', note: 'about 580 textures' },
+              { label: '3D Textures', href: 'https://3dtextures.me/' },
+              { label: 'ShareTextures', href: 'https://www.sharetextures.com/' },
+              { label: 'Screaming Brain Studios', href: 'https://screamingbrainstudios.itch.io/', note: 'retro and tiny textures' },
+            ],
+          },
+          {
+            title: 'Props and models',
+            items: [
+              { label: 'Kenney', href: 'https://kenney.nl/', note: 'simple and clean, no credit needed' },
+              { label: 'Poly Pizza', href: 'https://poly.pizza/', note: '10,800+ simple models, many need a credit line' },
+              { label: 'NASA 3D Resources', href: 'https://science.nasa.gov/3d-resources/', note: 'real spacecraft and landing sites' },
+              { label: 'OpenGameArt', href: 'https://opengameart.org/', note: 'rules differ per item' },
             ],
           },
           {
@@ -476,6 +490,13 @@ export const LIBRARY = [
               { label: 'Cascadeur', href: 'https://cascadeur.com/', note: 'free to learn, from $8 a month for a game' },
               { label: 'Rokoko Vision', href: 'https://www.rokoko.com/products/vision', note: '30 seconds a month free, then $12 a month' },
               { label: 'DeepMotion', href: 'https://www.deepmotion.com/', note: 'free to try, from $9 a month for a game' },
+            ],
+          },
+          {
+            title: 'Props and models',
+            items: [
+              { label: 'KayKit', href: 'https://kaylousberg.itch.io/', note: 'most packs free, extras paid' },
+              { label: 'Sketchfab', href: 'https://sketchfab.com/', note: 'free and paid mixed, rules differ per model' },
             ],
           },
           {
@@ -522,8 +543,8 @@ export const LIBRARY = [
       },
     ],
     prices: {
-      free: ['Blender', 'Blender + Human Base Meshes', 'Blender Human Base Meshes', 'MPFB', 'Rocketbox', 'VRoid Studio', 'MetaHuman', 'CharMorph', 'Mixamo', 'Mesh2Motion', 'Kimodo', 'AccuRIG 2', 'TRELLIS.2'],
-      half: ['Quaternius', 'Quaternius base characters', 'Tripo and Meshy', 'Tripo', 'Meshy', 'Hunyuan 3D', 'KinemIQ', 'Cascadeur', 'Rokoko Vision', 'DeepMotion'],
+      free: ['Blender', 'Blender + Human Base Meshes', 'Blender Human Base Meshes', 'MPFB', 'Rocketbox', 'VRoid Studio', 'MetaHuman', 'CharMorph', 'Mixamo', 'Mesh2Motion', 'Kimodo', 'AccuRIG 2', 'TRELLIS.2', 'Poly Haven', 'ambientCG', 'cgbookcase', '3D Textures', 'ShareTextures', 'Screaming Brain Studios', 'Kenney', 'Poly Pizza', 'NASA 3D Resources', 'OpenGameArt'],
+      half: ['Quaternius', 'Quaternius base characters', 'Tripo and Meshy', 'Tripo', 'Meshy', 'Hunyuan 3D', 'KinemIQ', 'Cascadeur', 'Rokoko Vision', 'DeepMotion', 'KayKit', 'Sketchfab'],
       paid: ['Human Generator', 'Easy Characters', 'Eden', 'Stylized Male or Female Creator', 'Realistic Male & Female Bundle', 'Character Creator 5', 'Daz', 'Daz Studio', 'Faceit', 'KeenTools FaceBuilder', 'Rodin'],
     },
     about: [
@@ -547,7 +568,9 @@ export const LIBRARY = [
           ['Most realistic', 'MetaHuman', 'Made for film-like close-ups.', 'Human Generator, which stays inside Blender'],
           ['Runs lightest in a game', 'Rocketbox', 'Under 10,000 triangles each, clothes and hair included.', 'Quaternius'],
           ['Anime', 'VRoid Studio', 'Free, and the face shapes are already in the file.', 'Sculpt it in Blender'],
-          ['Props and creatures', 'Poly Haven, then Tripo or Meshy', 'Look for a free one first. Generate only what you cannot find.', 'Build it in Blender'],
+          ['Surfaces and lighting', 'Poly Haven', 'Free, top quality and no credit needed.', 'ambientCG, for whatever Poly Haven does not have'],
+          ['Creatures', 'Mesh2Motion for the moves', 'Free dragon, spider, shark, snake and kaiju moves that work in Godot.', 'Sculpt the body in Blender, or generate it with Tripo or Meshy'],
+          ['Props', 'Kenney, KayKit or Poly Haven', 'Look for a free one first. Generate only what you cannot find.', 'Tripo or Meshy'],
         ],
       },
       {
@@ -792,12 +815,12 @@ export const LIBRARY = [
       {
         id: 'motion-tools',
         title: 'Where to get moves',
-        caption: 'Checked on 2026-12-23. Rocketbox and Quaternius were tested, the rest were read about.',
+        caption: 'Checked on 2026-12-23. Rocketbox, Quaternius and Mesh2Motion were tested, the rest were read about.',
         cols: ['Price', 'What you get', 'Good for', 'Watch out'],
         rows: [
           ['Rocketbox', 'Free, MIT', 'Over 400 natural moves', 'Everyday life', 'Bones must be matched to your character first'],
           ['Mixamo', 'Free with an Adobe account', 'A huge set of moves, plus automatic skeletons', 'Filling gaps fast', 'Humans only. You may not share the raw files, so keep them out of a public repo'],
-          ['Mesh2Motion', 'Free, open source', 'Skeletons and moves in the browser, including dragons, birds, foxes and spiders', 'Creatures', 'Smaller library'],
+          ['Mesh2Motion', 'Free, open source', 'Puts a skeleton and moves into your model, in the browser. Humans, birds, dragons, spiders, kaiju, foxes, horses, fish and snakes', 'Creatures', 'Your creature needs roughly the same body shape as one of theirs'],
           ['Kimodo', 'Free, from NVIDIA', 'Type a sentence, get a move', 'An AI helper making new moves by script', 'Wants a 17 GB NVIDIA card, but has a slower setting that needs under 3 GB. Check the license of the model you pick'],
           ['AccuRIG 2', 'Free, Windows', 'Puts a skeleton with fingers into your model', 'Your own sculpt or an AI model', 'Skeleton only, no face'],
           ['Quaternius', 'Free, CC0. Paid versions have more', 'Game moves on one shared skeleton', 'Action and stylized games', 'The free pack is the smaller one'],
@@ -805,6 +828,20 @@ export const LIBRARY = [
           ['Cascadeur', 'Free to learn, from $8 a month paid yearly for games', 'You pose, its AI fills in believable movement and weight', 'Your own fights, falls and signature moves', 'The free one is non-commercial and has no FBX export'],
           ['Rokoko Vision', '30 seconds of video a month free. Then $12 a month, or $10 paid yearly', 'Turns a video of you into moves', 'Acting out a scene yourself', 'One camera guesses at depth. Expect cleanup'],
           ['DeepMotion', 'From $9 a month paid yearly', 'Video into moves', 'The same job, more options', 'The free plan is non-commercial'],
+        ],
+      },
+      {
+        id: 'creatures',
+        title: 'Free creatures that already move: Mesh2Motion',
+        text: 'Five models and their moves from Mesh2Motion, running in Godot 4.8. Every bone matched. Models and moves are public domain, so you can sell a game with them and no credit is needed.',
+        pics: [
+          { src: 'assets/media/human-makers/creatures.webp', video: 'assets/media/human-makers/creatures.mp4', alt: 'A roaring black dragon, a blue legged spider, a teal kaiju, a striped snake and a grinning shark, all moving', note: 'Their own simple models, straight from the project. Only the placing and the light were done here.' },
+        ],
+        points: [
+          'The real trick: upload your own monster, and the site puts a matching skeleton inside and plays these moves on it. That part was not tried here.',
+          'They are light, from 1,210 triangles for the snake to 6,656 for the shark, so a swarm is no problem.',
+          'The dragon has 11 moves: attack, breathe fire, roar, flap, glide, land, take off, walk, idle, get hurt and die.',
+          'The files on their GitHub are squeezed in a way Blender could not open here. The website gives you normal .glb or .fbx files.',
         ],
       },
       {
@@ -838,6 +875,71 @@ export const LIBRARY = [
           ['VRoid sample people, dressed', '25,000 to 28,000', '101 to 125', 'About 40 on the one tested'],
           ['MPFB man, dressed', '32,966', '53', 'As many as you add'],
           ['MetaHuman, best quality', '24,000 points in the head alone', '713 in the face rig', '669'],
+        ],
+      },
+      {
+        id: 'libraries',
+        title: 'Free libraries: surfaces, props and models',
+        text: 'Look here before you build it, buy it or generate it.',
+        caption: 'Checked on 2026-12-23. Poly Haven, KayKit and Kenney files were tested. The rest were read about.',
+        cols: ['What is in it', 'Credit needed', 'Best for', 'Watch out'],
+        rows: [
+          ['Poly Haven', 'About 2,500 skies, textures and models', 'No', 'The best quality. Start here', 'No people and no space skies'],
+          ['ambientCG', 'Over 2,000 materials, plus skies, decals and some models', 'No', 'Filling the gaps: metal, ice, rock, ground, fabric, tiles', 'So much that it is easy to grab too many'],
+          ['cgbookcase', 'About 580 textures, most up to 4K', 'No', 'Extra walls, floors and rocks', 'Much smaller than the two above'],
+          ['3D Textures', 'Textures with all their maps', 'No', 'Stylized and sci-fi looks', 'The biggest sizes are for Patreon supporters'],
+          ['ShareTextures', 'Over 1,000 textures', 'No', 'Wood, stone and floors', 'You may not pass the files on, so keep them out of a public GitHub repo'],
+          ['Screaming Brain Studios', 'Packs of small, retro textures', 'No', 'Nintendo 64 and PlayStation 1 looks', 'Too chunky for a realistic game'],
+          ['Kenney', 'Over 200 packs, 3D and 2D', 'No', 'Clean toy-like towns, cars, space and menus', 'Many small games use it, so people may recognize it'],
+          ['Poly Pizza', 'Over 10,800 simple models from many makers', 'Often. Each page says so', 'One odd prop you need right now', 'Styles vary a lot. Keep a list of who to credit'],
+          ['NASA 3D Resources', 'Real spacecraft, asteroids and landing sites', 'Read their media rules', 'Space games', 'Some are heavy. Do not use the NASA logo or hint that NASA backs your game'],
+          ['OpenGameArt', 'Thousands of 2D, 3D and sound files', 'Depends on the item', 'Small finds', 'Some licenses force you to share your own work. Pick CC0 ones'],
+          ['KayKit', 'About 25 packs with matching characters', 'No, for the free packs', 'Dungeons, towns and cute heroes', 'One strong style. It clashes with realistic things'],
+          ['Sketchfab', 'Millions of models, free and paid', 'Depends on the model', 'Finding one exact thing', 'Skip anything marked NC. That means not in a game you sell'],
+        ],
+        points: [
+          'Take a small set and use it everywhere. Twenty materials you know well look better than five hundred that do not match.',
+          'An AI helper shines here: Poly Haven, ambientCG and Poly Pizza can be reached by code, so it can find, download, shrink and set up a material for Godot. You pick the look.',
+          'Write down where each file came from and its license on the day you download it.',
+        ],
+      },
+      {
+        id: 'materials',
+        title: 'What a material does to a plain ball',
+        text: 'Same ball, same light, four Poly Haven materials. A material is more than a picture: extra maps tell the light where it is bumpy, shiny or dull. ambientCG and cgbookcase work the same way.',
+        small: true,
+        pics: [
+          { who: 'Brick', src: 'assets/media/human-makers/material-brick.webp', alt: 'A ball covered in rough red brick' },
+          { who: 'Wood floor', src: 'assets/media/human-makers/material-wood.webp', alt: 'A shiny ball with a zigzag wood floor pattern' },
+          { who: 'Leather', src: 'assets/media/human-makers/material-leather.webp', alt: 'A ball covered in soft brown leather' },
+          { who: 'Marble tiles', src: 'assets/media/human-makers/material-marble.webp', alt: 'A ball covered in small grey marble tiles' },
+        ],
+      },
+      {
+        id: 'props',
+        title: 'Free props, two styles',
+        text: 'Both scenes are Godot 4.8 screenshots, put together by a script from finished pieces.',
+        pics: [
+          { who: 'KayKit', src: 'assets/media/human-makers/props-kaykit.webp', alt: 'A toy-like dungeon room with a wooden door, a treasure chest, gold coins, barrels and a laid table', note: 'From the free Dungeon Remastered pack. The whole room is 12,954 triangles.' },
+          { who: 'Kenney', src: 'assets/media/human-makers/props-kenney.webp', alt: 'A small bright town with colored houses, trees, a road and a fountain', note: 'From his free city starter kit. The whole block is 4,736 triangles.' },
+        ],
+      },
+      {
+        id: 'polyhaven',
+        title: 'Poly Haven: free lighting, surfaces and props',
+        text: 'The same MPFB man and the same camera four times. Only the Poly Haven sky changed. One HDRI (a photo of a whole place, all the way around) does the background, the light and the reflections at once.',
+        small: true,
+        pics: [
+          { who: 'Forest', src: 'assets/media/human-makers/light-forest.webp', alt: 'A man in a blue shirt in soft green forest light' },
+          { who: 'Sunset', src: 'assets/media/human-makers/light-sunset.webp', alt: 'The same man in cool dusk light with a pink sky' },
+          { who: 'Warehouse', src: 'assets/media/human-makers/light-warehouse.webp', alt: 'The same man in flat grey indoor light' },
+          { who: 'Photo studio', src: 'assets/media/human-makers/light-studio.webp', alt: 'The same man against black with one strong light from the side' },
+        ],
+        points: [
+          'About 2,500 HDRIs, textures and 3D models. Everything is CC0: use it in games you sell, change it, no credit needed, and it can sit in a public GitHub repo.',
+          'Great for ground, walls, metal, rocks and lighting. It has no people, and no space skies.',
+          'For a retro look, shrink the textures to 64 to 256 pixels.',
+          'Everything on the website is free by hand. The full Blender add-on costs $49 once or $5 a month. There is also a free Poly Haven Lite library on the Blender extensions site. Its limits were not checked.',
         ],
       },
       {
@@ -919,24 +1021,6 @@ export const LIBRARY = [
         ],
       },
       {
-        id: 'polyhaven',
-        title: 'Poly Haven: free lighting, surfaces and props',
-        text: 'The same MPFB man and the same camera four times. Only the Poly Haven sky changed. One HDRI (a photo of a whole place, all the way around) does the background, the light and the reflections at once.',
-        small: true,
-        pics: [
-          { who: 'Forest', src: 'assets/media/human-makers/light-forest.webp', alt: 'A man in a blue shirt in soft green forest light' },
-          { who: 'Sunset', src: 'assets/media/human-makers/light-sunset.webp', alt: 'The same man in cool dusk light with a pink sky' },
-          { who: 'Warehouse', src: 'assets/media/human-makers/light-warehouse.webp', alt: 'The same man in flat grey indoor light' },
-          { who: 'Photo studio', src: 'assets/media/human-makers/light-studio.webp', alt: 'The same man against black with one strong light from the side' },
-        ],
-        points: [
-          'About 2,500 HDRIs, textures and 3D models. Everything is CC0: use it in games you sell, change it, no credit needed, and it can sit in a public GitHub repo.',
-          'Great for ground, walls, metal, rocks and lighting. It has no people, and no space skies.',
-          'For a retro look, shrink the textures to 64 to 256 pixels.',
-          'Everything on the website is free by hand. The full Blender add-on costs $49 once or $5 a month. There is also a free Poly Haven Lite library on the Blender extensions site. Its limits were not checked.',
-        ],
-      },
-      {
         id: 'apps',
         title: 'Blender and Blockbench: the ones you build in',
         points: [
@@ -999,13 +1083,16 @@ export const LIBRARY = [
       'A hangout where characters walk, drink, eat and sit: your own heroes with the Rocketbox moves matched to them.',
       'A street full of different people: Rocketbox first, MPFB when you need somebody who is not in the pack.',
       'An anime hero: VRoid Studio.',
-      'Creatures: sculpt or generate the body, then try Mesh2Motion for the moves.',
+      'Creatures: sculpt or generate the body, then use Mesh2Motion for the moves.',
+      'Walls, floors, metal and rock: Poly Haven first, ambientCG second.',
       'Skip for now: Daz (a license per item), CharMorph (no code update since 2024) and MB-Lab (abandoned).',
     ],
     methodTitle: 'How this was tested',
     method: [
       'The moves were matched bone by bone with a Blender script, then exported as .glb and played in Godot 4.8. Four Rocketbox people, one MPFB man and one VRoid sample were tried. The clips are straight from Godot, with no retouching.',
       'The grey heads and hands were made in Blender with one camera and one light. Quaternius and Blender\'s pack were not tried with face movement.',
+      'The creatures are Mesh2Motion\'s own models with their own moves, joined in Blender and played in Godot. The website itself was not used.',
+      'The material balls were made in Blender with 512 pixel copies of the textures. The real files are much sharper.',
       'The scores are opinions from an AI assistant. They come from running the tested tools and from reading about the others.',
       'MPFB was run from its public source code (version 2.0.18) in Blender 5.3.1. The version on the Blender extensions site may be a little older.',
       'The clothes, hair and skins are the MakeHuman starter assets, which are CC0. The copies used here have smaller textures than the official download, so the real ones can look a bit sharper up close.',
@@ -1019,6 +1106,8 @@ export const LIBRARY = [
         title: 'Rules and licenses',
         items: [
           { label: 'Poly Haven', href: 'https://polyhaven.com/license' },
+          { label: 'ambientCG', href: 'https://docs.ambientcg.com/license/' },
+          { label: 'ShareTextures', href: 'https://www.sharetextures.com/p/license' },
           { label: 'Human Generator', href: 'https://humgen3d.com/docs/faq/license-faq' },
           { label: 'MPFB', href: 'https://static.makehumancommunity.org/about/license.html' },
           { label: 'Rocketbox', href: 'https://github.com/microsoft/Microsoft-Rocketbox/blob/master/LICENSE.md' },

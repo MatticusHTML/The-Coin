@@ -175,9 +175,13 @@ function priceLinksBlock(columns) {
     <nav class="top-links price-links" aria-label="Every tool, sorted by price">${columns.map((c) => `
       <div>
         <h2>${priceTag(c.price)}</h2>
-        <p class="small">${esc(c.text)}</p>${c.groups.map((g) => `
-        <h3>${esc(g.title)}</h3>
-        <ul>${g.items.map((l) => `<li><a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>${l.note ? ` <span class="small">${esc(l.note)}</span>` : ''}</li>`).join('')}</ul>`).join('')}
+        <p class="small">${esc(c.text)}</p>
+        <div class="price-groups">${c.groups.map((g) => `
+          <section>
+            <h3>${esc(g.title)}</h3>
+            <ul>${g.items.map((l) => `<li><a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>${l.note ? ` <span class="small">${esc(l.note)}</span>` : ''}</li>`).join('')}</ul>
+          </section>`).join('')}
+        </div>
       </div>`).join('')}
     </nav>`;
 }
