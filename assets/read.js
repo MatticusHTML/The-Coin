@@ -80,13 +80,14 @@ function pairBlock(pair) {
 // A picture, or a silent looping clip when it has `video` (src is then the still shown first).
 function picture(pic) {
   const media = pic.video
-    ? `<video src="${esc(fromRoot(pic.video))}" poster="${esc(fromRoot(pic.src))}" aria-label="${esc(pic.alt)}" muted loop playsinline controls preload="none"></video>`
+    ? `<video src="${esc(fromRoot(pic.video))}" poster="${esc(fromRoot(pic.src))}" aria-label="${esc(pic.alt)}"${pic.shape ? ` style="aspect-ratio: ${esc(pic.shape)}"` : ''} muted loop playsinline controls preload="none"></video>`
     : `<a href="${esc(fromRoot(pic.src))}" target="_blank" rel="noopener"><img src="${esc(fromRoot(pic.src))}" alt="${esc(pic.alt)}" loading="lazy"></a>`;
   return `
     <figure class="look${pic.narrow ? ' look--narrow' : ''}">
       ${pic.who ? `<h3 class="track-who">${esc(pic.who)}</h3>` : ''}
       ${media}
       ${pic.note || pic.link ? `<figcaption class="small">${esc(pic.note || '')}${pic.link ? ` <a href="${esc(pic.link.href)}" target="_blank" rel="noopener">${esc(pic.link.label)}</a>` : ''}</figcaption>` : ''}
+      ${pic.file ? `<div class="chips look-file"><a class="chip" href="${esc(fromRoot(pic.file.src))}" download>${esc(pic.file.label)} <span>${esc(pic.file.size)}</span></a></div>` : ''}
     </figure>`;
 }
 

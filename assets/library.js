@@ -44,6 +44,8 @@
 //             pics      [{ who, src, alt, note, link }]. small: true on the section puts four in a
 //                       row instead of two, narrow: true on a picture keeps it smaller. Add
 //                       video: 'assets/....mp4' for a silent looping clip (src is its still)
+//                       and shape: '4 / 3' if the clip is not 2 to 1. file: { src, label, size }
+//                       adds a download button for a small file kept in the site
 //             scores    { cols, rows } dots out of 5. Each row is [name, 'Tested' or 'Read',
 //                       then one number from 1 to 5 per column]. Uses the section's caption
 //             cards     [{ who, how, facts: [[label, text]] }] one box per tool
@@ -210,6 +212,284 @@ export const LIBRARY = [
         ],
       },
       { version: '0.1.0', date: '2026-12-17', items: ['First playable version.'] },
+    ],
+  },
+  {
+    id: 'stl-files',
+    tags: ['read'],
+    title: 'STL files and 3D printing',
+    kind: 'Beginner guide',
+    tagline: 'What an STL file is, how it turns into a real object, and what it takes to print our own characters and ships.',
+    tile: 'assets/media/stl-files/tile.webp',
+    updated: '2026-12-23',
+    jump: true,
+    topLinks: [
+      {
+        title: 'Slicers for filament printers (free)',
+        items: [
+          { label: 'Bambu Studio', href: 'https://bambulab.com/en/download/studio' },
+          { label: 'OrcaSlicer', href: 'https://github.com/OrcaSlicer/OrcaSlicer' },
+          { label: 'PrusaSlicer', href: 'https://www.prusa3d.com/page/prusaslicer_424/' },
+          { label: 'Cura', href: 'https://ultimaker.com/software/ultimaker-cura/' },
+        ],
+      },
+      {
+        title: 'Slicers for resin printers (free versions)',
+        items: [
+          { label: 'Lychee', href: 'https://lychee.co/' },
+          { label: 'Chitubox', href: 'https://www.chitubox.com/' },
+        ],
+      },
+      {
+        title: 'Models to download',
+        items: [
+          { label: 'Printables', href: 'https://www.printables.com/' },
+          { label: 'MakerWorld', href: 'https://makerworld.com/' },
+          { label: 'Thingiverse', href: 'https://www.thingiverse.com/' },
+          { label: 'MyMiniFactory', href: 'https://www.myminifactory.com/' },
+        ],
+      },
+      {
+        title: 'Print without a printer',
+        items: [
+          { label: 'JLC3DP', href: 'https://jlc3dp.com/' },
+          { label: 'Craftcloud', href: 'https://craftcloud3d.com/' },
+          { label: 'Treatstock', href: 'https://www.treatstock.com/' },
+        ],
+      },
+    ],
+    about: [
+      'Short version: an STL file is only the shape of an object, saved as a pile of triangles. No color, no size unit, no skeleton. A free program called a slicer turns it into instructions, and the printer follows them one thin layer at a time.',
+    ],
+    intro: [
+      'Yes, our own game models can be printed, but not straight out of the game. A game model only has to look right on a screen. A print has to be one solid thing that holds together.',
+      'To prove it, Zuzu\'s fishbowl ship from Grid Defenders was turned into a print-ready STL for this page and run through a real slicer. Nothing has been printed yet, so the last step is still untested.',
+    ],
+    sections: [
+      {
+        id: 'what',
+        title: 'What is inside an STL file',
+        text: 'Triangles, and nothing else. Every surface is covered in flat triangles, and small ones look round from a distance. The format goes back to the 1980s and the first 3D printers, which is why nearly every 3D program and printer can read it.',
+        pics: [
+          { src: 'assets/media/stl-files/triangles.webp', alt: 'Close-up of an orange goldfish in a bowl-shaped ship, with white lines showing the triangles that cover every surface', note: 'Zuzu up close. The flat plate only needs a couple of triangles, his face needs hundreds. This picture uses about 1 in 8 of the real triangles so you can see them.' },
+        ],
+      },
+      {
+        id: 'lost',
+        title: 'What an STL leaves behind',
+        text: 'Saving as STL throws away the paint, the glass, the glow and the moving parts. Only the shape is left.',
+        pics: [
+          { who: 'In the game', src: 'assets/media/stl-files/game.webp', alt: 'Zuzu the goldfish in his glass fishbowl ship with striped orange and purple tentacles and glowing engine flames', note: 'Colors, clear glass, flames, bubbles, and a fish floating in mid-air.' },
+          { who: 'As a print-ready STL', src: 'assets/media/stl-files/stl.webp', alt: 'The same ship in plain grey, with the bowl half full of solid water and a round stand underneath', note: 'Plain grey shape. The glass is gone, the water is now solid so the fish has something to sit in, and it got a stand.' },
+        ],
+      },
+      {
+        id: 'path',
+        title: 'From file to real object',
+        steps: true,
+        points: [
+          'Make or download a model, and save it as an STL.',
+          'Open the STL in a slicer. Pick your printer and your material. Get the slicer from the links at the top, because copycat download sites exist.',
+          'Set the size, turn it so it stands well, and switch on supports if parts hang in the air.',
+          'Press Slice. The slicer cuts the model into hundreds of thin layers and shows how long it takes and how much plastic it uses.',
+          'Look through the layers. This is where you spot a missing wall or a part that starts in mid-air.',
+          'Send it to the printer. What gets sent is the slicer\'s instructions (called G-code), not the STL.',
+        ],
+      },
+      {
+        id: 'layers',
+        title: 'Zuzu\'s ship, layer by layer',
+        text: 'This is not a drawing of how it might look. It is every line of plastic the slicer planned, 392 layers of them. Orange is the ship. The grey trees are supports: a printer cannot print on thin air, so it grows them under the tentacles and you snap them off afterwards.',
+        pics: [
+          { who: 'Building up', video: 'assets/media/stl-files/layers.mp4', shape: '4 / 3', src: 'assets/media/stl-files/layers.webp', alt: 'The ship and its grey tree supports growing upward from the print bed, one layer at a time', note: 'Watch the middle as it fills: the inside is mostly hollow, held up by a honeycomb called infill. That saves plastic and hours.' },
+          { who: 'Finished, supports still on', src: 'assets/media/stl-files/printed.webp', alt: 'The finished orange ship standing in a forest of grey tree-shaped supports', note: 'PrusaSlicer\'s estimate at 13 cm long: about 6 hours and 65 grams of plastic, supports included. That is around $1.30 of plastic at $20 a kilo.' },
+        ],
+      },
+      {
+        id: 'size',
+        title: 'The size trap',
+        text: 'An STL holds numbers but does not say if they are millimeters, inches or meters. Slicers read them as millimeters. Blender works in meters, so a ship that is 4.39 meters long in Blender comes out 4.39 millimeters long.',
+        pics: [
+          { src: 'assets/media/stl-files/size.webp', alt: 'A large orange ship on a print bed, with a gold coin and a tiny teal copy of the ship the size of a small bug', note: 'The teal bug is the real first export, untouched. The orange one is the same ship at the size we wanted. The coin is 4 cm wide.' },
+        ],
+        points: [
+          'In Blender, shrink the model to the size you want to hold (10 cm is 0.1 m). Then set Scale to 1000 in the STL export window, which turns meters into millimeters.',
+          'Check the size the slicer shows, every time. Some slicers notice a tiny model and offer to fix it.',
+          'You can also just type the size you want in the slicer. Making it bigger or smaller loses nothing.',
+        ],
+      },
+      {
+        id: 'fixes',
+        title: 'What had to be fixed on the ship',
+        text: 'The same kinds of problems will show up on every model we made for a game.',
+        caption: 'The first export compared with the print-ready one, measured by PrusaSlicer.',
+        cols: ['Straight from the game', 'Print-ready'],
+        rows: [
+          ['Length', '4.39 mm', '133.7 mm'],
+          ['Separate pieces', '251', '1'],
+          ['Open edges (holes)', '184', '0'],
+          ['Glass bowl', 'Would print as a solid ball, hiding the fish', 'Removed. The lower half became solid water'],
+          ['Flames, glow and bubbles', 'Loose bits floating in the air', 'Removed'],
+          ['Badge on the side', 'A flat picture with no thickness', 'Removed. Paint it on or use a sticker'],
+          ['Four guns and four tail jets', 'Not really attached to the tentacles', 'Joined with a hidden plug'],
+          ['Way to stand up', 'None, it flies', 'A round stand'],
+        ],
+      },
+      {
+        id: 'ours',
+        title: 'How to print one of our characters or ships',
+        text: 'Steps 2 to 6 are Blender work Claude can do with a script, which is how the ship was done. You pick the model, the pose and the size.',
+        steps: true,
+        points: [
+          'Pick the pose. A print is a statue, so choose a pose that stands well, with both feet or one solid base on the ground.',
+          'Freeze it. Lock the pose in and drop the skeleton, the face controls and the effects.',
+          'Close it up. Clothes, hair and eyes are often thin open shells in a game model. They need thickness, and they need to touch the body.',
+          'Fuse it. Blender\'s Voxel Remesh melts all the overlapping parts into one solid skin. Smaller voxels keep more detail.',
+          'Check that it is still one piece. On the ship, a finer setting quietly cut off all four guns and tail jets, and only counting the pieces caught it.',
+          'Add a base, shrink it to print size, and export the STL with Scale at 1000.',
+          'Slice it and look through the layers before you print.',
+          'Paint it, or print it in color. An STL has no color, so color printing needs a 3MF file instead.',
+        ],
+      },
+      {
+        id: 'who',
+        title: 'Who would print well',
+        text: 'Only Zuzu\'s ship was tested. The others are a judgment from how they are built.',
+        cards: [
+          { who: 'Zuzu\'s ship', how: 'Tested in a slicer', facts: [['Good', 'Chunky tentacles and a big solid middle'], ['Tricky', 'Needs a lot of supports'], ['Try', '13 cm long, filament']] },
+          { who: 'Byte', how: 'Best first print', facts: [['Good', 'Boxy shapes, small and sturdy'], ['Tricky', 'The antenna is thin and will snap. Make it thicker, or use a piece of wire'], ['Try', '8 to 10 cm tall, filament']] },
+          { who: 'Redline', how: 'Harder', facts: [['Good', 'Would make a great desk figure'], ['Tricky', 'Fingers, hair and loose clothing. At 10 cm tall, a finger is about 1 mm thick'], ['Try', '15 cm or taller in filament, or resin']] },
+          { who: 'Fighter ships with thin wings', how: 'In between', facts: [['Good', 'Simple shapes, few small parts'], ['Tricky', 'Flat wings can bend or snap, and need more thickness'], ['Try', 'Print it standing on its tail or in two halves, then glue it']] },
+        ],
+      },
+      {
+        id: 'printers',
+        title: 'Filament or resin',
+        caption: 'The two kinds of printer people have at home.',
+        cols: ['Filament (FDM)', 'Resin (SLA)'],
+        rows: [
+          ['How it works', 'Melts a plastic string and draws each layer', 'Hardens liquid resin with light, one layer at a time'],
+          ['Best for', 'Ships, props, bigger figures, everyday things', 'Small figures with fine faces and fingers'],
+          ['Thinnest wall to aim for', '1 mm', '0.2 mm, but go thicker on anything you will touch'],
+          ['Layer lines', 'You can see them up close', 'Very hard to see'],
+          ['Mess and safety', 'Easy. Give it fresh air. PLA plastic gives off less fumes than ABS or nylon', 'Liquid resin can irritate skin and lungs. Gloves, eye protection and good airflow every time, then a wash and a UV cure'],
+          ['Rough price to start', 'Bambu Lab A1 mini: $219, on sale for $199 until January 5, 2027', 'About $410 to $465 with the wash station, resin and safety gear'],
+          ['For a beginner', 'Start here', 'Later, if small detail really matters to you'],
+        ],
+      },
+      {
+        id: 'noprinter',
+        title: 'No printer? Send the STL to someone',
+        caption: 'One reviewer\'s real quotes for the same small plastic part, November 16, 2026, shipped inside the US.',
+        cols: ['Total', 'What they got'],
+        rows: [
+          ['JLC3DP', '$9.02', 'Resin, made in China, 8 to 10 business days of shipping'],
+          ['Treatstock', '$11.98', 'PLA plastic from one of its print shops, 5 to 7 days'],
+          ['Craftcloud', '$23.84', 'PLA plastic, compares many print shops at once'],
+        ],
+        points: [
+          'The quotes below are for a plain part 6 cm wide that uses about 28 grams. A figure can cost more, so upload your STL and see the price before you decide.',
+          'JLC3DP also prints in full color, from about $5. That needs a file with color in it, not an STL.',
+          'Many public libraries have a 3D printer and will print your file for a small fee or for free. Look up yours.',
+          'For one or two prints a year, paying a service is cheaper than buying a printer.',
+        ],
+      },
+      {
+        id: 'formats',
+        title: 'STL and the other file types',
+        caption: 'Which file to save for which job.',
+        cols: ['What it keeps', 'Use it for'],
+        rows: [
+          ['STL', 'Shape only', 'Printing in one color, and sharing with anyone'],
+          ['3MF', 'Shape, real size, colors and print settings', 'Printing in color, or keeping your setup. The better choice when your slicer offers it'],
+          ['OBJ', 'Shape, plus colors in extra files', 'Moving models between 3D programs'],
+          ['STEP', 'Exact curves instead of triangles', 'Machine parts you want to edit later. Not for characters'],
+          ['GLB', 'Shape, textures, skeleton and animation', 'Godot. Keep this one as your game file and make the STL from a copy'],
+        ],
+      },
+      {
+        id: 'claude',
+        title: 'Let Claude design something printable',
+        text: 'Claude has a new beta feature called 3D Builds. You describe an object, and it makes a model you can change, test and download as STL, 3MF or STEP.',
+        points: [
+          'It is for real objects: a stand for a ship, a dice tray, a wall hook, a box with a lid. It needs a Pro, Max or Ultra plan.',
+          'For printing, download the 3MF. It keeps the colors and the print settings.',
+          'You can also drop in an STL and ask for changes, like adding a base.',
+          'It will not make weapons, props included, or copy characters somebody else owns.',
+          'For our own characters, Blender is still the right tool. 3D Builds could make the stand.',
+        ],
+      },
+      {
+        id: 'coin',
+        title: 'Practice file: print a coin',
+        text: 'A real STL to try the whole path with. Download it, open it in a slicer and press Slice. You can do that without owning a printer.',
+        pics: [
+          { src: 'assets/media/stl-files/coin.webp', alt: 'A gold plastic coin with a raised star in the middle and a ring of small beads around the edge', narrow: true, note: '4 cm wide, flat on the back, no supports needed. The slicer says about 13 minutes and 4 grams of plastic.', file: { src: 'assets/media/stl-files/practice-coin.stl', label: 'Download the coin', size: 'STL, 557 KB' } },
+        ],
+      },
+      {
+        id: 'trouble',
+        title: 'When something looks wrong',
+        caption: 'The usual problems, and where to fix them.',
+        cols: ['What it means', 'Fix'],
+        rows: [
+          ['The model is tiny or huge', 'The size trap', 'Type the right size in the slicer, or export again with Scale at 1000'],
+          ['"Not manifold" or "open edges"', 'There is a hole, so the slicer cannot tell inside from outside', 'Use the slicer\'s repair button, or Voxel Remesh in Blender'],
+          ['Parts vanish after slicing', 'They are thinner than the printer can draw', 'Make them thicker, or print bigger'],
+          ['Spaghetti in the air', 'Something was printed with nothing under it', 'Turn on supports, or turn the model'],
+          ['It comes loose from the bed', 'Too little touching the bed', 'Add a base, or turn on Brim in the slicer'],
+          ['Round parts look blocky', 'Too few triangles', 'Export again with more detail. The slicer cannot add it back'],
+        ],
+      },
+    ],
+    takeawaysTitle: 'If you only remember five things',
+    takeaways: [
+      'STL is shape only. No color, no size unit.',
+      'Always check the size in the slicer before you print.',
+      'A game model must become one solid piece first.',
+      'Look through the layers. It is free, and it saves hours.',
+      'Downloaded models have rules. Free to print for yourself does not always mean you may sell the print. The same goes for our own characters if they started from somebody else\'s model.',
+    ],
+    methodTitle: 'How this was checked',
+    method: [
+      'The ship was prepared by script in Blender 5.3.1 and sliced in PrusaSlicer with a 0.4 mm nozzle, 0.2 mm layers, 15% infill and tree supports. Another printer or slicer will give other times.',
+      'Nothing was printed. The slicer says the ship and the coin will work, but a first real print often needs a change or two.',
+      'Printer prices, print quotes and safety advice come from the pages linked above, read on 2026-12-23. Prices change, so look again before you buy.',
+    ],
+    links: [
+      {
+        title: 'Learn more',
+        items: [
+          { label: 'STL history, Library of Congress', href: 'https://loc.gov/preservation/digital/formats/fdd/fdd000504.shtml' },
+          { label: 'STL or 3MF', href: 'https://www.snapmaker.com/blog/3mf-vs-stl/' },
+          { label: 'How thin can walls be', href: 'https://formlabs.com/blog/minimum-wall-thickness-3d-printing/' },
+          { label: 'Slicers compared', href: 'https://makezine.com/article/digital-fabrication/3d-printing-workshop/slices-are-ready-todays-menu-of-piping-hot-3d-print-slicer-software' },
+        ],
+      },
+      {
+        title: 'Blender and Claude',
+        items: [
+          { label: 'Blender', href: 'https://www.blender.org/' },
+          { label: '3D Print Toolbox for Blender', href: 'https://extensions.blender.org/add-ons/print3d-toolbox/' },
+          { label: 'Get started with 3D Builds', href: 'https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds' },
+        ],
+      },
+      {
+        title: 'Prices',
+        items: [
+          { label: 'Print service quotes', href: 'https://3dprintpick.com/3d-printing-service' },
+          { label: 'Print services compared', href: 'https://3dprinting.com/3d-printing-service/' },
+          { label: 'Bambu Lab holiday prices', href: 'https://gypsyi.com/news/bambu-lab-official-christmas-sale-2026-printers-from-199-through-january-5' },
+          { label: 'Printers for small figures', href: 'https://beginner3dprinter.com/3d-printer-for-miniatures/' },
+        ],
+      },
+      {
+        title: 'Safety and rules',
+        items: [
+          { label: '3D printer safety, University of Illinois', href: 'https://www.drs.illinois.edu/Page/SafetyLibrary/3DPrinterSafety' },
+          { label: 'Selling prints: the legal side', href: 'https://all3dp.com/1/things-to-3d-print-and-sell-a-legal-guide/' },
+        ],
+      },
     ],
   },
   {

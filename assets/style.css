@@ -357,6 +357,8 @@ a.chip:hover { background: #54492B; }
 .look--narrow { max-width: 560px; }
 .look figcaption { margin-top: 10px; max-width: 60ch; }
 .look figcaption a { display: inline; color: var(--gold); }
+.look .look-file { margin-top: 14px; }
+.look .look-file .chip { display: inline-block; border-radius: 999px; }
 .look video { display: block; width: 100%; aspect-ratio: 2; border-radius: var(--radius); background: var(--ink-2); }
 .looks + .prose, .table + .prose, .tool-cards + .prose { margin-top: 24px; }
 .prose + .table { margin-top: 24px; }
