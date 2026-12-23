@@ -1,7 +1,7 @@
 // Builds one read from library.js. Which page comes from the link: ?i=suno-vs-elevenlabs
 // It knows two layouts, and a read can mix them:
 //   pairs                       two tracks side by side with players, then a facts table
-//   topLinks, sections, links   a guide: links first, then pictures, lists and tables
+//   topLinks, sections, links   a guide: links first, then pictures, clips, scores, lists and tables
 
 import { LIBRARY } from './library.js';
 import { $, esc, initSite, setTitle, fileURL, fromRoot, isPlaceholder, homeURL, tagsHTML } from './site.js';
@@ -66,11 +66,15 @@ function pairBlock(pair) {
     </section>`;
 }
 
+// A picture, or a silent looping clip when it has `video` (src is then the still shown first).
 function picture(pic) {
+  const media = pic.video
+    ? `<video src="${esc(fromRoot(pic.video))}" poster="${esc(fromRoot(pic.src))}" aria-label="${esc(pic.alt)}" muted loop playsinline controls preload="none"></video>`
+    : `<a href="${esc(fromRoot(pic.src))}" target="_blank" rel="noopener"><img src="${esc(fromRoot(pic.src))}" alt="${esc(pic.alt)}" loading="lazy"></a>`;
   return `
     <figure class="look${pic.narrow ? ' look--narrow' : ''}">
       ${pic.who ? `<h3 class="track-who">${esc(pic.who)}</h3>` : ''}
-      <a href="${esc(fromRoot(pic.src))}" target="_blank" rel="noopener"><img src="${esc(fromRoot(pic.src))}" alt="${esc(pic.alt)}" loading="lazy"></a>
+      ${media}
       ${pic.note || pic.link ? `<figcaption class="small">${esc(pic.note || '')}${pic.link ? ` <a href="${esc(pic.link.href)}" target="_blank" rel="noopener">${esc(pic.link.label)}</a>` : ''}</figcaption>` : ''}
     </figure>`;
 }
@@ -84,6 +88,28 @@ function sectionTable(s) {
       </table>`;
 }
 
+// Dots out of 5, always with the number next to them.
+function scoreTable(s) {
+  const dots = (n) => `<span class="score"><span class="dots" aria-hidden="true">${'<i></i>'.repeat(n)}${'<i class="off"></i>'.repeat(5 - n)}</span> ${n}</span>`;
+  return `
+      <table class="table table--facts table--stack table--wide table--scores">
+        <caption>${esc(s.caption)}</caption>
+        <thead><tr><td></td>${s.scores.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+        <tbody>${s.scores.rows.map(([name, how, ...n]) => `<tr><th scope="row">${esc(name)} <span class="how">${esc(how)}</span></th>${s.scores.cols.map((c, i) => `<td data-col="${esc(c)}">${dots(n[i])}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>`;
+}
+
+function cardsBlock(s) {
+  return `
+      <div class="tool-cards">${s.cards.map((c) => `
+        <article class="tool-card">
+          <h3 class="track-who">${esc(c.who)}</h3>
+          <p class="how">${esc(c.how)}</p>
+          <dl>${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        </article>`).join('')}
+      </div>`;
+}
+
 function sectionBlock(s) {
   const list = s.steps ? 'ol' : 'ul';
   return `
@@ -91,6 +117,8 @@ function sectionBlock(s) {
       <h2 id="h-${esc(s.id)}">${esc(s.title)}</h2>
       ${s.text ? `<p class="look-text">${esc(s.text)}</p>` : ''}
       ${s.pics ? `<div class="looks${s.small ? ' looks--small' : ''}">${s.pics.map(picture).join('')}</div>` : ''}
+      ${s.scores ? scoreTable(s) : ''}
+      ${s.cards ? cardsBlock(s) : ''}
       ${s.points ? `<div class="prose"><${list}>${s.points.map((t) => `<li>${esc(t)}</li>`).join('')}</${list}></div>` : ''}
       ${s.rows ? sectionTable(s) : ''}
     </section>`;
@@ -108,6 +136,27 @@ function topLinksBlock(groups) {
         ${chips(g.items)}
       </div>`).join('')}
     </nav>`;
+}
+
+// Jump links for a long guide. Set jump: true on the read to show them.
+function jumpBlock(sections) {
+  return `
+    <nav class="jump" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>${sections.map((s) => `<li><a href="#h-${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol>
+    </nav>`;
+}
+
+// Clips play by themselves only while they are on screen, and not at all for people who
+// asked their device for less motion. The controls are always there.
+function playOnScreen(clips) {
+  if (!clips.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const seen = new IntersectionObserver((list) => list.forEach((e) => {
+    if (e.isIntersecting) e.target.play().catch(() => {});
+    else e.target.pause();
+  }), { threshold: 0.4 });
+  clips.forEach((c) => seen.observe(c));
 }
 
 function linksBlock(groups) {
@@ -147,11 +196,14 @@ function render(p) {
       <p>${esc(p.about[0])}</p>
       ${intro}
     </section>
+    ${p.jump ? jumpBlock(p.sections) : ''}
     ${(p.sections || []).map(sectionBlock).join('')}
     ${(p.pairs || []).map(pairBlock).join('')}
     ${take}
     ${p.links ? linksBlock(p.links) : ''}
     ${method}`;
+
+  playOnScreen([...root.querySelectorAll('.look video')]);
 
   // Only one track plays at a time.
   const players = [...root.querySelectorAll('audio')];

@@ -38,9 +38,14 @@
 //   sections  shown in this order. Each has id and title, plus any mix of:
 //             text      one paragraph
 //             pics      [{ who, src, alt, note, link }]. small: true on the section puts four in a
-//                       row instead of two, narrow: true on a picture keeps it smaller
+//                       row instead of two, narrow: true on a picture keeps it smaller. Add
+//                       video: 'assets/....mp4' for a silent looping clip (src is its still)
+//             scores    { cols, rows } dots out of 5. Each row is [name, 'Tested' or 'Read',
+//                       then one number from 1 to 5 per column]. Uses the section's caption
+//             cards     [{ who, how, facts: [[label, text]] }] one box per tool
 //             points    a list. steps: true on the section numbers it
 //             cols, rows, caption   a table. Each row is [label, then one cell per column]
+//   jump      true shows an "On this page" list for a long guide
 //   links     more link buttons near the end, same shape as topLinks
 //   takeawaysTitle, methodTitle   change those two headings
 //
@@ -390,29 +395,21 @@ export const LIBRARY = [
     id: 'human-makers',
     tags: ['read'],
     title: 'The 3D toolbox',
-    kind: '3D resources guide',
-    tagline: 'Where to get 3D people, faces that move, free props and lighting for a Blender and Godot game. Prices, rules and pictures.',
+    kind: '3D tools, compared',
+    tagline: '3D people, faces, moves and props, compared: what an AI can do with each tool, how much freedom you get, and how well it moves.',
     tile: 'assets/media/human-makers/tile.webp',
     updated: '2026-12-23',
+    jump: true,
     topLinks: [
       {
-        title: 'Free assets',
-        items: [
-          { label: 'Poly Haven', href: 'https://polyhaven.com/' },
-        ],
-      },
-      {
-        title: 'Modeling apps',
+        title: 'Start here, all free',
         items: [
           { label: 'Blender', href: 'https://www.blender.org/' },
+          { label: 'Rocketbox people', href: 'https://github.com/microsoft/Microsoft-Rocketbox' },
+          { label: 'Quaternius characters', href: 'https://quaternius.com/packs/universalbasecharacters.html' },
+          { label: 'Quaternius moves', href: 'https://quaternius.com/packs/universalanimationlibrary.html' },
+          { label: 'Poly Haven', href: 'https://polyhaven.com/' },
           { label: 'Blockbench', href: 'https://www.blockbench.net/' },
-        ],
-      },
-      {
-        title: 'AI model makers',
-        items: [
-          { label: 'Meshy', href: 'https://www.meshy.ai/' },
-          { label: 'Hunyuan 3D', href: 'https://3d.hunyuan.tencent.com/' },
         ],
       },
       {
@@ -421,37 +418,388 @@ export const LIBRARY = [
           { label: 'Blender Human Base Meshes', href: 'https://www.blender.org/download/demo-files/' },
           { label: 'MPFB', href: 'https://extensions.blender.org/add-ons/mpfb/' },
           { label: 'VRoid Studio', href: 'https://vroid.com/en/studio' },
-          { label: 'CharMorph', href: 'https://github.com/Upliner/CharMorph' },
           { label: 'MetaHuman', href: 'https://www.metahuman.com/' },
-          { label: 'Daz Studio', href: 'https://www.daz3d.com/' },
+          { label: 'CharMorph', href: 'https://github.com/Upliner/CharMorph' },
+          { label: 'Humanizer for Godot', href: 'https://github.com/NitroxNova/humanizer' },
         ],
       },
       {
         title: 'Paid people makers',
         items: [
           { label: 'Human Generator', href: 'https://humgen3d.com/' },
+          { label: 'Character Creator 5', href: 'https://www.reallusion.com/character-creator/' },
           { label: 'Easy Characters', href: 'https://superhivemarket.com/products/easy-characters' },
+          { label: 'Realistic Male & Female Bundle', href: 'https://superhivemarket.com/products/realistic-male--female-character-creator-bundle--rigged--280-blendshapes--arkit-52--blender-add-on' },
+          { label: 'Daz', href: 'https://www.daz3d.com/' },
           { label: 'Eden', href: 'https://superhivemarket.com/products/eden-ultimate-charcters-studio-plus-wrap' },
           { label: 'Stylized Male Creator', href: 'https://superhivemarket.com/products/customisable-stylized-male-basemesh--rigged-with-90-blendshapes' },
           { label: 'Stylized Female Creator', href: 'https://superhivemarket.com/products/stylized-female-basemesh--rigged-character-with-90-blendshapes' },
-          { label: 'Character Creator 5', href: 'https://www.reallusion.com/character-creator/' },
         ],
       },
       {
-        title: 'Face helpers',
+        title: 'Moves and motion capture',
+        items: [
+          { label: 'Mixamo', href: 'https://www.mixamo.com/' },
+          { label: 'Mesh2Motion', href: 'https://mesh2motion.org/' },
+          { label: 'KinemIQ for Godot', href: 'https://godotengine.org/asset-library/asset/5608' },
+          { label: 'Cascadeur', href: 'https://cascadeur.com/' },
+          { label: 'Rokoko Vision', href: 'https://www.rokoko.com/products/vision' },
+          { label: 'DeepMotion', href: 'https://www.deepmotion.com/' },
+          { label: 'Kimodo', href: 'https://github.com/nv-tlabs/kimodo' },
+          { label: 'AccuRIG 2', href: 'https://actorcore.reallusion.com/auto-rig' },
+        ],
+      },
+      {
+        title: 'AI model makers',
+        items: [
+          { label: 'Tripo', href: 'https://www.tripo3d.ai/' },
+          { label: 'Meshy', href: 'https://www.meshy.ai/' },
+          { label: 'Rodin', href: 'https://hyper3d.ai/' },
+          { label: 'Hunyuan 3D', href: 'https://3d.hunyuan.tencent.com/' },
+          { label: 'TRELLIS.2', href: 'https://github.com/microsoft/TRELLIS.2' },
+        ],
+      },
+      {
+        title: 'Face helpers and AI hookups',
         items: [
           { label: 'Faceit', href: 'https://superhivemarket.com/products/faceit' },
           { label: 'KeenTools FaceBuilder', href: 'https://keentools.io/products/facebuilder-for-blender' },
+          { label: 'Claude connector for Blender', href: 'https://claude.com/connectors/blender' },
+          { label: 'MCP for Blender (community)', href: 'https://github.com/ahujasid/blender-mcp' },
         ],
       },
     ],
     about: [
-      'Short version: for one special hero, start from the free stylized head in Blender\'s Human Base Meshes, sculpt it from drawings of the face at several angles, then give it a few face shapes so it can move. For everyone in the background, use MPFB. For surfaces and lighting, use Poly Haven. All of that is free.',
+      'Short version: no single tool wins. The strongest free mix is Blender for the hero you care about, Rocketbox for realistic people in the background, and one shared set of moves played on all of them. An AI helper is strongest where a tool can be run by code, and weakest where somebody has to drag sliders and judge a face by eye.',
     ],
     intro: [
-      'What was really tested: MPFB, VRoid sample people and Poly Haven lighting, all run by an AI assistant in Blender 5.3.1 or Godot 4.8. Everything else was read about, on the maker\'s own page where possible. Nothing paid was bought.',
+      'Tested means an AI assistant ran it for this page in Blender 5.3.1 or Godot 4.8, and the pictures and clips come from that. Read means it was only read about, on the maker\'s own page where possible. Nothing paid was bought.',
     ],
     sections: [
+      {
+        id: 'winners',
+        title: 'Who wins at what',
+        caption: 'Opinions, based on the tests and reading on this page.',
+        cols: ['Pick', 'Why', 'Second choice'],
+        rows: [
+          ['An AI can do the most with it', 'Blender', 'Every button is also a line of code, so the AI can build, look at a picture of it, fix it and repeat.', 'MPFB, which is run the same way'],
+          ['Creative freedom', 'Blender, sculpting from a free base head', 'No sliders to run out of. Aliens, robots and goldfish are all possible.', 'Character Creator 5, for people'],
+          ['Best body moves', 'Rocketbox', 'Over 400 free, natural looking clips, and they play on other tools\' characters too.', 'Quaternius moves, for a snappy game feel'],
+          ['Best moving face', 'MetaHuman', 'Hundreds of face shapes made for close-ups.', 'Rocketbox for free. Faceit for a hero you sculpted'],
+          ['Most realistic', 'MetaHuman', 'Made for film-like close-ups.', 'Human Generator, which stays inside Blender'],
+          ['Runs lightest in a game', 'Rocketbox', 'Under 10,000 triangles each, clothes and hair included.', 'Quaternius'],
+          ['Anime', 'VRoid Studio', 'Free, and the face shapes are already in the file.', 'Sculpt it in Blender'],
+          ['Props and creatures', 'Poly Haven, then Tripo or Meshy', 'Look for a free one first. Generate only what you cannot find.', 'Build it in Blender'],
+        ],
+      },
+      {
+        id: 'scores',
+        title: 'The scorecard',
+        text: 'Five dots is best. Each score is for the tool as it comes, before you add anything. These are opinions to help you choose, not measurements. The ones marked Read could move a dot or two once somebody really uses them.',
+        caption: 'Speed in a game means how light the finished person is.',
+        scores: {
+          cols: ['AI control', 'Creative freedom', 'Face movement', 'Body moves', 'Realism', 'Speed in a game'],
+          rows: [
+            ['Blender + Human Base Meshes', 'Tested', 5, 5, 1, 1, 3, 3],
+            ['MPFB', 'Tested', 5, 3, 3, 3, 2, 3],
+            ['Rocketbox', 'Tested', 4, 2, 4, 5, 4, 5],
+            ['Quaternius', 'Tested', 4, 3, 1, 4, 1, 5],
+            ['VRoid Studio', 'Tested', 1, 3, 4, 2, 1, 3],
+            ['MetaHuman', 'Read', 3, 3, 5, 4, 5, 1],
+            ['Human Generator', 'Read', 4, 3, 4, 2, 5, 3],
+            ['Character Creator 5', 'Read', 2, 4, 5, 4, 4, 3],
+            ['Easy Characters', 'Read', 3, 3, 2, 3, 4, 2],
+            ['Realistic Male & Female Bundle', 'Read', 3, 3, 4, 1, 4, 3],
+            ['Daz', 'Read', 2, 3, 4, 3, 5, 1],
+            ['CharMorph', 'Read', 3, 3, 3, 2, 3, 3],
+            ['Tripo and Meshy', 'Read', 5, 3, 1, 3, 3, 2],
+          ],
+        },
+        points: [
+          'Nobody gets five everywhere. The most realistic ones are the heaviest and the hardest for an AI to run. The lightest ones give you the least to change.',
+          'Blender scores 1 on faces and moves only because it hands you a still, grey head. Everything after that is up to you, which is also why it gets 5 on freedom.',
+        ],
+      },
+      {
+        id: 'rocketbox',
+        title: 'The big new find: Rocketbox',
+        text: 'Microsoft gives away 115 finished people with clothes, jobs, skeletons and moving faces, plus over 400 moves. The clip shows four of them in Godot 4.8 having a drink, talking, sitting and knocking on a door. Perfect for a place where characters hang out, or a realistic horror game.',
+        pics: [
+          { src: 'assets/media/human-makers/rocketbox-life.webp', video: 'assets/media/human-makers/rocketbox-life.mp4', alt: 'Four realistic people in Godot: a woman drinking, a nurse talking with her hands, a man sitting on a box, and a guard knocking on a door', note: 'The sitting clip, the door and the seat were lined up by hand. She has no cup because the moves come without props.' },
+        ],
+        points: [
+          'The people: office staff, police, medics, builders, chefs, soldiers, sports players, casual adults and a few children.',
+          'The license is MIT. You can sell a game with them. Keep the license text with your game.',
+          'The catch: these are fixed people. You can recolor clothes and swap textures, but there are no sliders for a new face. The art is also years old, so it holds up in a game view, not in a film close-up.',
+          'Two people in one scene can be the same model. Players notice twins, so change the clothes color at least.',
+        ],
+      },
+      {
+        id: 'rocketbox-faces',
+        title: 'Rocketbox faces up close',
+        text: 'Every one of the four tried here has 175 face shapes, including the full set phones use for face tracking and a set of mouth shapes for speech. Blinking and talking work well. Moods are subtle.',
+        small: true,
+        pics: [
+          { who: 'Resting', src: 'assets/media/human-makers/face-rocketbox-rest.webp', alt: 'A realistic young man with short dark hair and a blue shirt, looking to the side' },
+          { who: 'Blink', src: 'assets/media/human-makers/face-rocketbox-blink.webp', alt: 'The same man with his eyes closed' },
+          { who: 'Saying "ah"', src: 'assets/media/human-makers/face-rocketbox-talk.webp', alt: 'The same man with his mouth open' },
+          { who: 'Angry', src: 'assets/media/human-makers/face-rocketbox-angry.webp', alt: 'The same man with lowered brows and a slight frown' },
+        ],
+      },
+      {
+        id: 'heads',
+        title: 'Three free starting heads, all in grey',
+        text: 'Same light, same camera, no paint and no hair. Grey is the honest way to compare, because nothing can hide behind the skin.',
+        pics: [
+          { who: 'Blender\'s pack', src: 'assets/media/human-makers/head-blenderpack.webp', alt: 'A smooth grey stylized head with big eyes and big ears', note: 'The smoothest shape, but this stylized head reads as a cartoon kid. The pack has realistic heads too. No hair, clothes or skeleton.' },
+          { who: 'Quaternius', src: 'assets/media/human-makers/head-quaternius.webp', alt: 'A grey head with sharp brows, amber eyes and simple flat shapes', note: 'The most attitude out of the box, with hair and a skeleton ready. The least detail: you can see the flat edges.' },
+          { who: 'MPFB', src: 'assets/media/human-makers/head-mpfb.webp', alt: 'A plain natural grey adult head', note: 'A proper adult face that can blink and smile. It is also plain. Expect to sculpt on top if it is your hero.' },
+        ],
+      },
+      {
+        id: 'hands',
+        title: 'And their hands',
+        text: 'Hands give a cheap character away faster than the face does.',
+        pics: [
+          { who: 'Blender\'s pack', src: 'assets/media/human-makers/hand-blenderpack.webp', alt: 'A smooth rounded grey hand', note: 'Best of the three. Soft and round, with no hard edges.' },
+          { who: 'Quaternius', src: 'assets/media/human-makers/hand-quaternius.webp', alt: 'A grey hand with long fingers and square tips', note: 'Square fingertips. Fine from a distance, rough up close.' },
+          { who: 'MPFB', src: 'assets/media/human-makers/hand-mpfb.webp', alt: 'A natural grey hand with faint fingernails', note: 'Natural, with fingernails already there.' },
+        ],
+      },
+      {
+        id: 'ai',
+        title: 'Where an AI helper shines',
+        text: 'This picture is the best argument for tools an AI can run by code. One short script made 12 different people in MPFB, picking age, body, height, skin, hair and clothes by itself. It took 28 seconds, not counting the picture.',
+        pics: [
+          { src: 'assets/media/human-makers/mpfb-crowd.webp', alt: 'Twelve different MPFB people standing in two rows in a grey studio', note: 'Made in one go with nothing fixed by hand. The free starter clothes run out fast, so the outfits repeat. The first try had overalls with torn black patches, so that outfit was left out.' },
+        ],
+        points: [
+          'Best at: anything repeated. Making a crowd, renaming bones, moving one dance onto ten people, exporting, checking every character in every move.',
+          'Good at: building from a clear drawing, if it can take a picture of its own work and fix what looks wrong. Give it front, side and three-quarter drawings.',
+          'Weak at: taste and likeness. It can say an eye is closed. It is much worse at saying a face has charm. That call stays with you.',
+          'Stuck at: apps that only have sliders and buttons. An AI can click through those, but it is slow and breaks easily.',
+          'Claude has an official connector for Blender. It lets the AI work in the Blender window while you watch. For this page Blender ran with no window, from scripts, which is better for big batches.',
+        ],
+      },
+      {
+        id: 'tools',
+        title: 'Tool by tool: AI, freedom and moves',
+        text: 'What to hand to the AI, how far you can push the look, and how well the result moves.',
+        cards: [
+          {
+            who: 'Blender + Human Base Meshes', how: 'Free. Tested',
+            facts: [
+              ['How an AI shines', 'Total control through code. It can sculpt in small steps, paint, build the skeleton, add face shapes and export. Ask for a picture after each step.'],
+              ['Creative freedom', 'Unlimited. This is the only pick for a character nobody has seen before.'],
+              ['Moves', 'None included. Add a skeleton with Quaternius bone names and hundreds of moves fit.'],
+              ['Weak spot', 'The slowest route. A good hero takes many rounds.'],
+            ],
+          },
+          {
+            who: 'MPFB', how: 'Free. Tested',
+            facts: [
+              ['How an AI shines', 'Writes a person as a list of settings, so it can make one or a hundred. The best tool here for quick, different extras.'],
+              ['Creative freedom', 'Wide for normal humans. Weak for style: they all share the same plain look.'],
+              ['Moves', 'Takes moves from other tools well once they are matched to its bones. The face can blink, smile and talk.'],
+              ['Weak spot', 'Hair like a helmet and dated clothes. Safe, not impressive.'],
+            ],
+          },
+          {
+            who: 'Rocketbox', how: 'Free. Tested',
+            facts: [
+              ['How an AI shines', 'Picks people for a scene, converts them for Godot, recolors clothes and matches moves in bulk.'],
+              ['Creative freedom', 'Low. You choose from 115 people, you do not design one.'],
+              ['Moves', 'The best free set here: drinking, sitting, talking, dancing, being drunk, holding an umbrella.'],
+              ['Weak spot', 'Older art. Last updated in 2022.'],
+            ],
+          },
+          {
+            who: 'Quaternius', how: 'Free basics, paid extras. Tested',
+            facts: [
+              ['How an AI shines', 'Clean files and one shared skeleton, so mixing bodies, outfits and moves by script is easy.'],
+              ['Creative freedom', 'Medium. Great as a base to sculpt over, and it already has style.'],
+              ['Moves', 'Snappy game moves: run, jump, punch, roll, sword. They fit the characters with no matching at all.'],
+              ['Weak spot', 'Little detail and no moving face until you add one.'],
+            ],
+          },
+          {
+            who: 'VRoid Studio', how: 'Free. Sample person tested',
+            facts: [
+              ['How an AI shines', 'Hardly at all while you design. It helps afterwards, with the Godot side and the face shapes.'],
+              ['Creative freedom', 'High inside anime: hair is drawn stroke by stroke, and clothes can be painted. Zero outside anime.'],
+              ['Moves', 'Lively face shapes built in. Body moves come from elsewhere, and they fit.'],
+              ['Weak spot', 'You do the designing by hand.'],
+            ],
+          },
+          {
+            who: 'MetaHuman', how: 'Free under $1 million a year. Read',
+            facts: [
+              ['How an AI shines', 'It can be run by Python code, but only inside Unreal on a signed-in PC. Unreal is a big install to look after.'],
+              ['Creative freedom', 'Lots of control, always inside believable humans.'],
+              ['Moves', 'The best face on this list. Bodies use Unreal\'s moves and tools.'],
+              ['Weak spot', 'Very heavy, and made for Unreal. A community project shows them in Godot after extra work. Read the license, and note that they cannot be used to train AI.'],
+            ],
+          },
+          {
+            who: 'Human Generator', how: '$68, or $128 for games. Read',
+            facts: [
+              ['How an AI shines', 'Its docs describe Python control for most of what it does. That makes it the easiest realistic maker for an AI, on paper.'],
+              ['Creative freedom', 'Good for realistic people. Same limits as any slider tool.'],
+              ['Moves', 'A 52 shape face rig that can take iPhone face recordings. Poses included, moves come from elsewhere.'],
+              ['Weak spot', 'Its best feature is real strand hair, and that becomes flat cards in a game.'],
+            ],
+          },
+          {
+            who: 'Character Creator 5', how: '$299. Read',
+            facts: [
+              ['How an AI shines', 'Has AI inside: a picture becomes a model, then gets wrapped onto a body that can move. An outside helper has less to grab.'],
+              ['Creative freedom', 'The widest of the people makers, from realistic to cartoon.'],
+              ['Moves', 'Strong faces and bodies, with a big paid library behind it.'],
+              ['Weak spot', 'Price, extra licenses for some items, Windows only, no official Godot support. The trial cannot export FBX.'],
+            ],
+          },
+          {
+            who: 'Easy Characters', how: '$69.30 on sale. Read',
+            facts: [
+              ['How an AI shines', 'Unproven. It lives in Blender, so code can probably reach it, but the store page does not mention scripts.'],
+              ['Creative freedom', '127 clothing pieces and 122 face controls. Looks great in pictures.'],
+              ['Moves', '20 ready moves and 115 poses. The full face rig is promised, not out.'],
+              ['Weak spot', 'Built for pretty Blender pictures: real strand hair, no triangle count given, and no mention of Godot.'],
+            ],
+          },
+          {
+            who: 'Realistic Male & Female Bundle', how: '$119.99, or $239.99 commercial. Read',
+            facts: [
+              ['How an AI shines', 'Saves people as small text files and makes background people in batches. Both suit an AI well.'],
+              ['Creative freedom', 'Over 280 shape sliders, but only 4 outfits.'],
+              ['Moves', 'Full 52 shape face. Body moves come from elsewhere.'],
+              ['Weak spot', 'Its page lists Blender up to 5.1.'],
+            ],
+          },
+          {
+            who: 'Daz', how: 'Free app, Premier $18.98 a month. Read',
+            facts: [
+              ['How an AI shines', 'Little. It is a store and an app you click through.'],
+              ['Creative freedom', 'A giant shop of realistic people and clothes, if you keep paying.'],
+              ['Moves', 'Good inside Daz. Bringing them to Godot was not checked.'],
+              ['Weak spot', 'Every item in a game needs its own Interactive License. Skip it for games.'],
+            ],
+          },
+          {
+            who: 'Claude\'s 3D Builds', how: 'Part of Claude. Read',
+            facts: [
+              ['How an AI shines', 'You describe an object and the AI builds it, with real measurements.'],
+              ['Creative freedom', 'High for objects: gadgets, parts, things to 3D print.'],
+              ['Moves', 'Not made for that. No skeleton and no face.'],
+              ['Weak spot', 'Wrong tool for game characters. Right tool for a printed trophy of one.'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'freedom',
+        title: 'Creative freedom, from most to least',
+        steps: true,
+        points: [
+          'Sculpting in Blender. Anything you can draw.',
+          'AI model makers. Anything you can describe, but you do not control the details, and two tries never match.',
+          'Character Creator 5 and VRoid Studio. Big range, inside their own style.',
+          'MetaHuman, Human Generator, the Realistic Bundle, Easy Characters and MPFB. Any human you like, but always a normal human.',
+          'Quaternius. A few strong bodies to dress up or sculpt over.',
+          'Rocketbox. Pick a finished person off the shelf.',
+        ],
+      },
+      {
+        id: 'dance',
+        title: 'Better animation: the move matters more than the maker',
+        text: 'One dance, played on three people from three different tools in Godot 4.8. All 52 matched bones lined up on each one. So you do not have to pick a people maker for its moves. Pick the look, then borrow the moves.',
+        pics: [
+          { src: 'assets/media/human-makers/same-dance.webp', video: 'assets/media/human-makers/same-dance.mp4', alt: 'A realistic man, a plain game style man and an anime woman doing the same dance side by side', note: 'Left to right: Rocketbox, MPFB, VRoid. The dance is from Rocketbox. The MPFB skin was darkened a little so all three suit the same light.' },
+        ],
+      },
+      {
+        id: 'mocap',
+        title: 'Natural moves or game moves',
+        text: 'The same man four times. First and third: natural, everyday moves from Rocketbox. Second and fourth: punchy game moves from Quaternius.',
+        pics: [
+          { src: 'assets/media/human-makers/natural-vs-game.webp', video: 'assets/media/human-makers/natural-vs-game.mp4', alt: 'The same man four times: two walks on the left, two dances on the right', note: 'Left to right: Rocketbox walk, Quaternius walk, Rocketbox dance, Quaternius dance.' },
+        ],
+        points: [
+          'The natural ones have small shifts of weight, like a real person. Use them for realistic games, horror, and people hanging out. They look recorded from real people, but Microsoft does not say how they were made.',
+          'The game ones are bigger and easier to read from far away. Use them for action, platformers and stylized heroes.',
+          'Do not mix them on one character. The switch from one kind to the other looks odd.',
+          'The most common ugly thing is clothes and hands poking through the body. No tool on this page fixes that for you. Check every outfit in every move.',
+        ],
+      },
+      {
+        id: 'motion-tools',
+        title: 'Where to get moves',
+        caption: 'Checked on 2026-12-23. Only the first two were tested.',
+        cols: ['Price', 'What you get', 'Good for', 'Watch out'],
+        rows: [
+          ['Rocketbox', 'Free, MIT', 'Over 400 natural moves', 'Everyday life', 'Bones must be matched to your character first'],
+          ['Quaternius', 'Free, CC0. Paid versions have more', 'Game moves on one shared skeleton', 'Action and stylized games', 'The free pack is the smaller one'],
+          ['Mixamo', 'Free with an Adobe account', 'A huge set of moves, plus automatic skeletons', 'Filling gaps fast', 'Humans only. You may not share the raw files, so keep them out of a public repo'],
+          ['Mesh2Motion', 'Free, open source', 'Skeletons and moves in the browser, including dragons, birds, foxes and spiders', 'Creatures', 'Smaller library'],
+          ['KinemIQ', 'Free', '460 recorded moves through a Godot plugin', 'Godot games', 'Read its terms first'],
+          ['Cascadeur', 'Free to learn, from $8 a month paid yearly for games', 'You pose, its AI fills in believable movement and weight', 'Your own fights, falls and signature moves', 'The free one is non-commercial and has no FBX export'],
+          ['Rokoko Vision', 'Free for one camera', 'Turns a video of you into moves', 'Acting out a scene yourself', 'One camera guesses at depth. Expect cleanup'],
+          ['DeepMotion', 'From $9 a month paid yearly', 'Video into moves', 'The same job, more options', 'The free plan is non-commercial'],
+          ['Kimodo', 'Free, from NVIDIA', 'Type a sentence, get a move', 'An AI helper making new moves by script', 'Needs a strong NVIDIA card. Read which model you may use in a paid game'],
+          ['AccuRIG 2', 'Free, Windows', 'Puts a skeleton with fingers into your model', 'Your own sculpt or an AI model', 'Skeleton only, no face'],
+        ],
+      },
+      {
+        id: 'realistic',
+        title: 'The realistic ones, head to head',
+        caption: 'Rocketbox was tested. The others were read about on 2026-12-23.',
+        cols: ['MetaHuman', 'Human Generator', 'Character Creator 5', 'Rocketbox'],
+        rows: [
+          ['AI editing control', 'Python inside Unreal only', 'Python inside Blender', 'Its own AI features, little for an outside helper', 'Plain files, so any script works'],
+          ['Speed in a game', 'Heavy. Needs its lighter versions', 'Medium. Makes lighter versions and flat hair for you', 'Medium. Has tools to make it lighter', 'Very light'],
+          ['Creative freedom', 'Any believable human', 'Any believable human', 'Realistic to cartoon', 'Pick from 115'],
+          ['Animation', 'Best face there is', '52 face shapes, moves from elsewhere', 'Strong face and body', '175 face shapes and over 400 moves'],
+          ['Getting it into Godot', 'Community project, extra work', 'Has a Godot export setting', 'By hand through FBX', 'Tested, works'],
+          ['Cost for a game you sell', 'Free under $1 million a year', '$128 once', '$299 plus licenses for some items', 'Free'],
+          ['Best for', 'A few faces in close-up', 'A realistic cast made in Blender', 'A studio style workflow', 'Everyone in the background'],
+        ],
+        points: [
+          'MetaHuman or Human Generator for a Godot game? Human Generator. It stays in Blender, an AI can run it by code, and its export knows about Godot. MetaHuman wins only if the face fills the screen, or if you build in Unreal.',
+          'Try Rocketbox before paying for either. It may already be enough.',
+        ],
+      },
+      {
+        id: 'weight',
+        title: 'How heavy is each person',
+        text: 'Less is faster. A crowd of 20 Rocketbox people is about 170,000 triangles. The same crowd in dressed MPFB people is about 659,000.',
+        caption: 'The first four were counted from the real files. MetaHuman is from its published numbers.',
+        cols: ['Triangles', 'Bones', 'Face shapes'],
+        rows: [
+          ['Rocketbox people, dressed (four counted)', '7,364 to 9,515', '80', '175'],
+          ['Quaternius mannequin, no clothes', '13,743', '53', 'None'],
+          ['VRoid sample people, dressed', '25,000 to 28,000', '101 to 125', 'About 40 on the one tested'],
+          ['MPFB man, dressed', '32,966', '53', 'As many as you add'],
+          ['MetaHuman, best quality', '24,000 points in the head alone', '713 in the face rig', '669'],
+        ],
+      },
+      {
+        id: 'ai-models',
+        title: 'AI model makers: a picture or a sentence into 3D',
+        text: 'Great for props, creatures and side characters. Not for a hero: the hidden sides are guesses, and none of them gives you a face that can talk.',
+        caption: 'Read on 2026-12-23. None of these were tested here.',
+        cols: ['Price', 'Shines at', 'Skeleton', 'Watch out'],
+        rows: [
+          ['Tripo', '$20 a month for 3,000 credits. Free: 200 a month', 'Light models: a low-poly mode from 500 to 20,000 triangles', 'Yes, 8 body types including animals', 'Free models are public and non-commercial'],
+          ['Meshy', '$20 a month, about 1,000 credits. Free: 100 a month', 'The easiest start. Has a Godot plugin and over 600 moves', 'Yes, body only', 'A textured model costs 30 to 35 credits. Free models need a credit to Meshy'],
+          ['Rodin', '$30 a month, or $24 paid yearly', 'Fine detail on one special object', 'None found', 'Detailed also means heavy'],
+          ['Hunyuan 3D', 'Paid website, or free open versions', 'Running it on your own PC', 'On the paid site', 'The open license leaves out the EU, the UK and South Korea. Results need cleaning in Blender. Only trust the official site'],
+          ['TRELLIS.2', 'Free, MIT', 'Best license of the lot', 'No', 'Needs an NVIDIA card with 24 GB of memory'],
+        ],
+        points: [
+          'How an AI helper shines here: Tripo and Meshy can both be run by code. The helper can order ten barrels, shrink them, fix the size and drop them in Godot. You choose the ones that look right.',
+          'Use one tool and one style sentence for a whole set, or your props will not look like they belong together.',
+        ],
+      },
       {
         id: 'stuck',
         title: 'Stuck on a face? Do it in this order',
@@ -490,17 +838,20 @@ export const LIBRARY = [
       },
       {
         id: 'makers',
-        title: 'Every people maker, side by side',
+        title: 'Every people maker: price and rules',
         caption: 'Checked on 2026-12-23. Prices and rules change, so read their pages before you buy.',
         cols: ['Price', 'Look', 'Face movement', 'In a game you sell', 'Works with'],
         rows: [
           ['Blender Human Base Meshes', 'Free', 'Realistic and stylized heads and bodies, no hair or clothes', 'You add the shapes', 'Yes, public domain', 'Blender 4.2 or newer'],
           ['MPFB', 'Free', 'Natural, a bit plain', 'Yes. Tested in Godot', 'Yes', 'Blender 4.2 or newer. Tested in 5.3.1'],
+          ['Rocketbox', 'Free', 'Realistic, a bit dated', 'Yes, 175 shapes. Tested in Godot', 'Yes, MIT license. Keep the license text with it', 'FBX files. Tested in Blender 5.3.1'],
+          ['Quaternius base characters', 'Free basics, paid extras', 'Clean, stylized, low detail', 'You add the shapes', 'Yes, CC0 for these. Some of its newer packs have a different license', 'Any engine. Made for Godot, Unity and Unreal'],
           ['VRoid Studio', 'Free', 'Anime', 'Yes, built in. Tested in Godot', 'Yes for people you make. Some sample people have their own rules', 'Its own app. A free add-on opens the files in Blender'],
           ['CharMorph', 'Free', 'Natural', 'Yes, through a Blender face rig', 'Depends on the character. Vitruvian is public domain, Antonia and Reom need credit', 'Blender 3.3 or newer. Last code update 2024, so 5.3 is a maybe'],
-          ['MetaHuman', 'Free under $1 million a year', 'Very realistic', 'Yes, very detailed', 'Yes, other engines are allowed since 2025', 'Made in Unreal. Getting it into Blender takes an unofficial add-on'],
-          ['Daz Studio', 'Free app, paid content', 'Realistic', 'Yes in Daz. Moving it to Godot not checked', 'Only items you buy an extra Interactive License for', 'Its own app'],
-          ['Human Generator', '$68, or $128 for games', 'Realistic', 'Has expressions. In a game not checked', 'Only with the $128 license', 'Store lists Blender 3.6 to 5.2'],
+          ['MetaHuman', 'Free under $1 million a year', 'Very realistic', 'Yes, very detailed', 'Yes. Other engines are allowed, but its license pages do not all say the same, so read them first', 'Made in Unreal. Getting it into Blender takes an unofficial add-on'],
+          ['Daz Studio', 'Free app, paid content. Premier is $18.98 a month', 'Realistic', 'Yes in Daz. Moving it to Godot not checked', 'Only items you buy an extra Interactive License for', 'Its own app'],
+          ['Human Generator', '$68, or $128 for games', 'Realistic', 'Yes, 52 shapes and iPhone recording. Not tested', 'Only with the $128 license', 'Store lists Blender 3.6 to 5.2'],
+          ['Realistic Male & Female Bundle', '$119.99, or $239.99 commercial', 'Realistic', 'Yes, 52 shapes', 'Get the $239.99 license', 'Blender 3.6 to 5.1. Its page lists Godot'],
           ['Eden', '$59', 'Stylized', 'Its page does not say', 'Its page does not say. Ask first', 'Blender 5.0 to 5.3'],
           ['Easy Characters', '$69.30 on sale, normally $99', 'Clean and realistic', '18 expressions. Full face rig promised, not out yet', 'Store page says what you make is yours', 'Blender 5.2 or newer'],
           ['Stylized Male or Female Creator', '$99.99 each, or $199.99 commercial', 'Stylized', 'Yes, over 90 face shapes', 'Get the $199.99 license', 'Tested by the maker in Blender 5.2'],
@@ -528,26 +879,6 @@ export const LIBRARY = [
         ],
       },
       {
-        id: 'meshy',
-        title: 'Meshy: a picture or a sentence into a 3D model',
-        points: [
-          'Free plan: 100 credits a month, 10 downloads, and only untextured models from its Lite version. You can sell a game with them if you credit Meshy.',
-          'Pro is $20 a month. You own what you make and can keep it private. A model with textures costs 30 to 35 credits, so Pro (about 1,000 credits) is roughly 28 to 33 tries a month.',
-          'It adds a body skeleton with walk and run moves, but no face rig. So a Meshy hero cannot blink or talk until you build that yourself.',
-          'Best for props, creatures and side characters. It has a Godot plugin.',
-        ],
-      },
-      {
-        id: 'hunyuan',
-        title: 'Hunyuan 3D: the same idea, from Tencent',
-        points: [
-          'You can use it on their website, or run the open versions on your own PC. Version 2.0 needs about 6 GB of graphics memory for the shape and 16 GB with textures.',
-          'Read the license before a release: the open versions do not cover the EU, the UK or South Korea. That is a real problem for a game sold everywhere.',
-          'Models come out very heavy, need cleaning up in Blender, and have no face rig.',
-          'The official site is 3d.hunyuan.tencent.com. Other sites with Hunyuan in the name are not run by Tencent.',
-        ],
-      },
-      {
         id: 'apps',
         title: 'Blender and Blockbench: the ones you build in',
         points: [
@@ -562,14 +893,6 @@ export const LIBRARY = [
         pics: [
           { who: 'Human Generator', src: 'assets/media/human-makers/humgen-face.webp', alt: 'A realistic young man with a thick black fringe, small smile and detailed skin, shown inside Blender', note: 'Their own demo picture, cropped from a screenshot of the Human Generator home page. The orange line and the video button are part of it.', link: { label: 'See it on humgen3d.com', href: 'https://humgen3d.com/' } },
           { who: 'MPFB', src: 'assets/media/human-makers/mpfb-face.webp', alt: 'A young man made in MPFB with smooth black molded hair, softer skin and simple lighting', note: 'Made for this page to match: same kind of person, framing and background. The hair was tinted black. Nothing was sculpted or repainted by hand.' },
-        ],
-      },
-      {
-        id: 'people',
-        title: 'Five free MPFB people',
-        text: 'All five are MPFB, changed with settings only: age, body, height, skin, hair and clothes. The clothes and hair are from the free starter set.',
-        pics: [
-          { src: 'assets/media/human-makers/mpfb-people.webp', alt: 'Five different MPFB people standing in a row: different ages, heights, skin tones, hair and clothes' },
         ],
       },
       {
@@ -613,15 +936,19 @@ export const LIBRARY = [
     ],
     takeawaysTitle: 'What to use for what',
     takeaways: [
-      'One stylized hero: Human Base Meshes, your own sculpt, a handful of shape keys. Add Faceit only if you need lip sync.',
+      'One stylized hero: draw it from several sides, sculpt it in Blender from a base head or a Quaternius body, add a handful of face shapes, then use Quaternius game moves.',
+      'A realistic horror game: Rocketbox people with their own moves and Poly Haven lighting. All free. Pay for Human Generator only if the faces are not good enough.',
+      'A hangout where characters walk, drink, eat and sit: your own heroes with the Rocketbox moves matched to them.',
+      'A street full of different people: Rocketbox first, MPFB when you need somebody who is not in the pack.',
       'An anime hero: VRoid Studio.',
-      'A street full of people: MPFB.',
-      'A realistic cast: Human Generator with the $128 license, or MetaHuman if you can live with Unreal in the middle.',
-      'Props and creatures: Poly Haven first, then Meshy if you cannot find it.',
-      'Aliens, robots and goldfish: none of the people makers. Sculpt those in Blender.',
+      'Creatures: sculpt or generate the body, then try Mesh2Motion for the moves.',
+      'Skip for now: Daz (a license per item), CharMorph (no code update since 2024) and MB-Lab (abandoned).',
     ],
     methodTitle: 'How this was tested',
     method: [
+      'The moves were matched bone by bone with a Blender script, then exported as .glb and played in Godot 4.8. Four Rocketbox people, one MPFB man and one VRoid sample were tried. The clips are straight from Godot, with no retouching.',
+      'The grey heads and hands were made in Blender with one camera and one light. Quaternius and Blender\'s pack were not tried with face movement.',
+      'The scores are opinions from an AI assistant. They come from running the tested tools and from reading about the others.',
       'MPFB was run from its public source code (version 2.0.18) in Blender 5.3.1. The version on the Blender extensions site may be a little older.',
       'The clothes, hair and skins are the MakeHuman starter assets, which are CC0. The copies used here have smaller textures than the official download, so the real ones can look a bit sharper up close.',
       'One thing to know before you export MPFB to a game: bake the body shape first (the "bake shapekeys" button), and add face shapes after that. Skip it and the body snaps back to its default size while the clothes stay put, with the eyes floating above the head. That happened here on the first try.',
@@ -636,6 +963,7 @@ export const LIBRARY = [
           { label: 'Poly Haven', href: 'https://polyhaven.com/license' },
           { label: 'Human Generator', href: 'https://humgen3d.com/docs/faq/license-faq' },
           { label: 'MPFB', href: 'https://static.makehumancommunity.org/about/license.html' },
+          { label: 'Rocketbox', href: 'https://github.com/microsoft/Microsoft-Rocketbox/blob/master/LICENSE.md' },
           { label: 'Daz Interactive License', href: 'https://www.daz3d.com/interactive-license-info' },
         ],
       },
@@ -647,6 +975,7 @@ export const LIBRARY = [
           { label: 'Meshy for Godot', href: 'https://www.meshy.ai/integrations/godot' },
           { label: 'VRM for Blender', href: 'https://github.com/saturday06/VRM-Addon-for-Blender' },
           { label: 'VRM for Godot', href: 'https://github.com/V-Sekai/godot-vrm' },
+          { label: 'MetaHuman in Godot (community)', href: 'https://github.com/ibrews/MetaHumanGodot' },
           { label: 'MetaHuman for Blender (unofficial)', href: 'https://github.com/kvriel/MetaHumanForBlender' },
         ],
       },
