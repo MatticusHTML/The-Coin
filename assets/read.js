@@ -13,6 +13,7 @@ const page = LIBRARY.find((d) => d.id === id && d.tags.includes('read'));
 const root = $('read');
 const onLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const audioLive = !isPlaceholder(fileURL(''));
+const PRICE_WORDS = { free: 'Free', half: 'Half free', paid: 'Paid' };
 
 if (!page) {
   setTitle('Page not found');
@@ -22,6 +23,16 @@ if (!page) {
     <p><a class="btn btn--red" href="${esc(homeURL())}">See everything</a></p>`;
 } else {
   render(page);
+}
+
+function priceTag(price) {
+  return `<span class="price price--${esc(price)}">${esc(PRICE_WORDS[price])}</span>`;
+}
+
+// The price tag of a tool, looked up by name in the read's `prices`. Empty for anything else.
+function tagFor(name) {
+  const price = Object.keys(PRICE_WORDS).find((k) => ((page.prices || {})[k] || []).includes(name));
+  return price ? ` ${priceTag(price)}` : '';
 }
 
 function trackCard(t) {
@@ -83,8 +94,8 @@ function sectionTable(s) {
   return `
       <table class="table table--facts table--stack${s.cols.length > 3 ? ' table--wide' : ''}">
         <caption>${esc(s.caption)}</caption>
-        <thead><tr><td></td>${s.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
-        <tbody>${s.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${s.cols.map((c, i) => `<td data-col="${esc(c)}">${esc(r[i + 1])}</td>`).join('')}</tr>`).join('')}</tbody>
+        <thead><tr><td></td>${s.cols.map((c) => `<th scope="col">${esc(c)}${tagFor(c)}</th>`).join('')}</tr></thead>
+        <tbody>${s.rows.map((r) => `<tr><th scope="row">${esc(r[0])}${tagFor(r[0])}</th>${s.cols.map((c, i) => `<td data-col="${esc(c)}">${esc(r[i + 1])}</td>`).join('')}</tr>`).join('')}</tbody>
       </table>`;
 }
 
@@ -95,7 +106,7 @@ function scoreTable(s) {
       <table class="table table--facts table--stack table--wide table--scores">
         <caption>${esc(s.caption)}</caption>
         <thead><tr><td></td>${s.scores.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
-        <tbody>${s.scores.rows.map(([name, how, ...n]) => `<tr><th scope="row">${esc(name)} <span class="how">${esc(how)}</span></th>${s.scores.cols.map((c, i) => `<td data-col="${esc(c)}">${dots(n[i])}</td>`).join('')}</tr>`).join('')}</tbody>
+        <tbody>${s.scores.rows.map(([name, how, ...n]) => `<tr><th scope="row">${esc(name)}${tagFor(name)} <span class="how">${esc(how)}</span></th>${s.scores.cols.map((c, i) => `<td data-col="${esc(c)}">${dots(n[i])}</td>`).join('')}</tr>`).join('')}</tbody>
       </table>`;
 }
 
@@ -103,7 +114,7 @@ function cardsBlock(s) {
   return `
       <div class="tool-cards">${s.cards.map((c) => `
         <article class="tool-card">
-          <h3 class="track-who">${esc(c.who)}</h3>
+          <h3 class="track-who">${esc(c.who)}${tagFor(c.who)}</h3>
           <p class="how">${esc(c.how)}</p>
           <dl>${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         </article>`).join('')}
@@ -159,6 +170,18 @@ function playOnScreen(clips) {
   clips.forEach((c) => seen.observe(c));
 }
 
+function priceLinksBlock(columns) {
+  return `
+    <nav class="top-links price-links" aria-label="Every tool, sorted by price">${columns.map((c) => `
+      <div>
+        <h2>${priceTag(c.price)}</h2>
+        <p class="small">${esc(c.text)}</p>${c.groups.map((g) => `
+        <h3>${esc(g.title)}</h3>
+        <ul>${g.items.map((l) => `<li><a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>${l.note ? ` <span class="small">${esc(l.note)}</span>` : ''}</li>`).join('')}</ul>`).join('')}
+      </div>`).join('')}
+    </nav>`;
+}
+
 function linksBlock(groups) {
   return `
     <section class="block" aria-labelledby="hLinks">
@@ -191,6 +214,7 @@ function render(p) {
     <p class="lead">${esc(p.tagline)}</p>
     <p class="tags">${tagsHTML(p)} <span class="small">${esc(p.kind)}, updated ${esc(p.updated)}</span></p>
     ${p.topLinks ? topLinksBlock(p.topLinks) : ''}
+    ${p.priceLinks ? priceLinksBlock(p.priceLinks) : ''}
     <section class="block prose" aria-labelledby="hRead">
       <h2 id="hRead">Read this first</h2>
       <p>${esc(p.about[0])}</p>

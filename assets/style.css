@@ -379,6 +379,16 @@ a.chip:hover { background: #54492B; }
 .tool-card dd { margin: 0; color: var(--dim); }
 .top-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 22px 40px; margin-top: 26px; padding: 22px 24px; border-radius: var(--radius); background: var(--ink-2); }
 .top-links h2 { font-size: 1rem; font-weight: 800; color: var(--gold); margin-bottom: 10px; }
+.price { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 800; line-height: 1.5; white-space: nowrap; vertical-align: .1em; }
+.price--free { background: var(--green); color: var(--ink); }
+.price--half { background: var(--gold); color: var(--ink); }
+.price--paid { background: var(--red-deep); color: #fff; }
+.price-links h2 .price { padding: 5px 16px; font-size: 1.15rem; }
+.price-links h3 { margin: 18px 0 6px; font-size: .95rem; font-weight: 800; color: var(--gold); }
+.price-links ul { margin: 0; padding: 0; list-style: none; }
+.price-links li { padding: 5px 0; line-height: 1.35; }
+.price-links li a { font-weight: 650; }
+.price-links li .small { display: block; }
 .table--wide { font-size: .9rem; }
 .table--wide tbody th { width: 15%; color: var(--light); font-weight: 700; }
 .link-groups { gap: 28px 56px; }

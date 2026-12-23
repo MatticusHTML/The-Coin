@@ -18,7 +18,7 @@ The Coin is Matticus's personal arcade website: a home screen of game tiles (eac
 - There is one site, The Coin. "The Coin +" is gone. The pages in `plus/` only forward old links, so keep them.
 - Every game and read is one entry in `assets/library.js`. Its `tags` (browser, pc, mobile, soon, read) decide the colored tag and the filter buttons. Most entries will be downloads, not browser games.
 - `index.html` is the home page, `game/?g=<id>` is a game's page (trailer, screenshots, downloads, versions), `read/?i=<id>` is a read.
-- A read can be a sound comparison (`pairs`, see Suno vs ElevenLabs) or a guide with links, pictures, silent clips, scorecards, tool boxes, lists and tables (`topLinks`, `sections`, `links`, `jump`, see The 3D toolbox). Both are built by `assets/read.js`.
+- A read can be a sound comparison (`pairs`, see Suno vs ElevenLabs) or a guide with links, pictures, silent clips, scorecards, tool boxes, lists and tables (`topLinks` or `priceLinks`, `prices`, `sections`, `links`, `jump`, see The 3D toolbox). Both are built by `assets/read.js`. In The 3D toolbox every tool needs a price tag (Free, Half free, Paid): add it to `priceLinks` and `prices`, and keep free ones first.
 - The picture viewer on a game's page (`mountGallery` in `assets/game.js`) has buttons, arrow keys, swipe and a large view. The arrow keys must keep leaving the video, text fields and the login window alone.
 - `assets/config.js` holds the name, logo, coin, the password notice words, and `SHOW_JAR` (the coin jar is hidden, not deleted).
 - Neon Racers and Grid Defenders are "Coming soon" pages (tag `soon`, `status`). Matticus said no exe, zip or download of either one anywhere: not on the site, in the repo or in the bucket. No Wishlist button either.

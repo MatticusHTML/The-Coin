@@ -35,6 +35,10 @@
 //   updated, about, intro, method, takeaways, and `pairs` (see Suno vs ElevenLabs)
 //   For a guide with pictures and tables use these instead of pairs (see The 3D toolbox):
 //   topLinks  link buttons right under the title: [{ title, items: [{ label, href }] }]
+//   priceLinks  use it instead of topLinks to sort the links by cost:
+//             [{ price: 'free' | 'half' | 'paid', text, groups: [{ title, items: [{ label, href, note }] }] }]
+//   prices    { free: [], half: [], paid: [] } tool names, spelled as in the tables. Each one
+//             then gets its price tag in every table, scorecard and tool box
 //   sections  shown in this order. Each has id and title, plus any mix of:
 //             text      one paragraph
 //             pics      [{ who, src, alt, note, link }]. small: true on the section puts four in a
@@ -400,79 +404,133 @@ export const LIBRARY = [
     tile: 'assets/media/human-makers/tile.webp',
     updated: '2026-12-23',
     jump: true,
-    topLinks: [
+    priceLinks: [
       {
-        title: 'Start here, all free',
-        items: [
-          { label: 'Blender', href: 'https://www.blender.org/' },
-          { label: 'Rocketbox people', href: 'https://github.com/microsoft/Microsoft-Rocketbox' },
-          { label: 'Quaternius characters', href: 'https://quaternius.com/packs/universalbasecharacters.html' },
-          { label: 'Quaternius moves', href: 'https://quaternius.com/packs/universalanimationlibrary.html' },
-          { label: 'Poly Haven', href: 'https://polyhaven.com/' },
-          { label: 'Blockbench', href: 'https://www.blockbench.net/' },
+        price: 'free',
+        text: 'Costs nothing, also in a game you sell.',
+        groups: [
+          {
+            title: 'Build in it',
+            items: [
+              { label: 'Blender', href: 'https://www.blender.org/' },
+              { label: 'Blockbench', href: 'https://www.blockbench.net/' },
+            ],
+          },
+          {
+            title: 'People',
+            items: [
+              { label: 'Rocketbox people', href: 'https://github.com/microsoft/Microsoft-Rocketbox', note: '400+ moves included' },
+              { label: 'MPFB', href: 'https://extensions.blender.org/add-ons/mpfb/' },
+              { label: 'Blender Human Base Meshes', href: 'https://www.blender.org/download/demo-files/' },
+              { label: 'VRoid Studio', href: 'https://vroid.com/en/studio', note: 'anime' },
+              { label: 'MetaHuman', href: 'https://www.metahuman.com/', note: 'until you earn $1 million a year' },
+              { label: 'CharMorph', href: 'https://github.com/Upliner/CharMorph', note: 'some characters need credit' },
+              { label: 'Humanizer for Godot', href: 'https://github.com/NitroxNova/humanizer' },
+            ],
+          },
+          {
+            title: 'Moves',
+            items: [
+              { label: 'Mixamo', href: 'https://www.mixamo.com/', note: 'needs a free Adobe account' },
+              { label: 'Mesh2Motion', href: 'https://mesh2motion.org/', note: 'animals too' },
+              { label: 'Kimodo', href: 'https://github.com/nv-tlabs/kimodo', note: 'runs on your own PC' },
+              { label: 'AccuRIG 2', href: 'https://actorcore.reallusion.com/auto-rig', note: 'adds a skeleton' },
+            ],
+          },
+          {
+            title: 'Props and lighting',
+            items: [
+              { label: 'Poly Haven', href: 'https://polyhaven.com/', note: 'only its Blender add-on costs money' },
+            ],
+          },
+          {
+            title: 'AI model makers',
+            items: [
+              { label: 'TRELLIS.2', href: 'https://github.com/microsoft/TRELLIS.2', note: 'needs a very strong graphics card' },
+            ],
+          },
+          {
+            title: 'AI hookups',
+            items: [
+              { label: 'Claude connector for Blender', href: 'https://claude.com/connectors/blender', note: 'works on any Claude plan' },
+              { label: 'MCP for Blender', href: 'https://github.com/ahujasid/blender-mcp', note: 'made by the community' },
+            ],
+          },
         ],
       },
       {
-        title: 'Free people makers',
-        items: [
-          { label: 'Blender Human Base Meshes', href: 'https://www.blender.org/download/demo-files/' },
-          { label: 'MPFB', href: 'https://extensions.blender.org/add-ons/mpfb/' },
-          { label: 'VRoid Studio', href: 'https://vroid.com/en/studio' },
-          { label: 'MetaHuman', href: 'https://www.metahuman.com/' },
-          { label: 'CharMorph', href: 'https://github.com/Upliner/CharMorph' },
-          { label: 'Humanizer for Godot', href: 'https://github.com/NitroxNova/humanizer' },
+        price: 'half',
+        text: 'A free version with limits. You pay for more.',
+        groups: [
+          {
+            title: 'People',
+            items: [
+              { label: 'Quaternius characters', href: 'https://quaternius.com/packs/universalbasecharacters.html', note: 'starter pack free, full pack paid' },
+            ],
+          },
+          {
+            title: 'Moves',
+            items: [
+              { label: 'Quaternius moves', href: 'https://quaternius.com/packs/universalanimationlibrary.html', note: 'starter pack free, full pack paid' },
+              { label: 'KinemIQ for Godot', href: 'https://godotengine.org/asset-library/asset/5608', note: 'free exports are limited each month' },
+              { label: 'Cascadeur', href: 'https://cascadeur.com/', note: 'free to learn, from $8 a month for a game' },
+              { label: 'Rokoko Vision', href: 'https://www.rokoko.com/products/vision', note: '30 seconds a month free, then $12 a month' },
+              { label: 'DeepMotion', href: 'https://www.deepmotion.com/', note: 'free to try, from $9 a month for a game' },
+            ],
+          },
+          {
+            title: 'AI model makers',
+            items: [
+              { label: 'Meshy', href: 'https://www.meshy.ai/', note: 'free if you credit them, $20 a month to own it' },
+              { label: 'Tripo', href: 'https://www.tripo3d.ai/', note: 'free to try, $20 a month for a game' },
+              { label: 'Hunyuan 3D', href: 'https://3d.hunyuan.tencent.com/', note: 'free on your own PC, website uses paid credits' },
+            ],
+          },
         ],
       },
       {
-        title: 'Paid people makers',
-        items: [
-          { label: 'Human Generator', href: 'https://humgen3d.com/' },
-          { label: 'Character Creator 5', href: 'https://www.reallusion.com/character-creator/' },
-          { label: 'Easy Characters', href: 'https://superhivemarket.com/products/easy-characters' },
-          { label: 'Realistic Male & Female Bundle', href: 'https://superhivemarket.com/products/realistic-male--female-character-creator-bundle--rigged--280-blendshapes--arkit-52--blender-add-on' },
-          { label: 'Daz', href: 'https://www.daz3d.com/' },
-          { label: 'Eden', href: 'https://superhivemarket.com/products/eden-ultimate-charcters-studio-plus-wrap' },
-          { label: 'Stylized Male Creator', href: 'https://superhivemarket.com/products/customisable-stylized-male-basemesh--rigged-with-90-blendshapes' },
-          { label: 'Stylized Female Creator', href: 'https://superhivemarket.com/products/stylized-female-basemesh--rigged-character-with-90-blendshapes' },
-        ],
-      },
-      {
-        title: 'Moves and motion capture',
-        items: [
-          { label: 'Mixamo', href: 'https://www.mixamo.com/' },
-          { label: 'Mesh2Motion', href: 'https://mesh2motion.org/' },
-          { label: 'KinemIQ for Godot', href: 'https://godotengine.org/asset-library/asset/5608' },
-          { label: 'Cascadeur', href: 'https://cascadeur.com/' },
-          { label: 'Rokoko Vision', href: 'https://www.rokoko.com/products/vision' },
-          { label: 'DeepMotion', href: 'https://www.deepmotion.com/' },
-          { label: 'Kimodo', href: 'https://github.com/nv-tlabs/kimodo' },
-          { label: 'AccuRIG 2', href: 'https://actorcore.reallusion.com/auto-rig' },
-        ],
-      },
-      {
-        title: 'AI model makers',
-        items: [
-          { label: 'Tripo', href: 'https://www.tripo3d.ai/' },
-          { label: 'Meshy', href: 'https://www.meshy.ai/' },
-          { label: 'Rodin', href: 'https://hyper3d.ai/' },
-          { label: 'Hunyuan 3D', href: 'https://3d.hunyuan.tencent.com/' },
-          { label: 'TRELLIS.2', href: 'https://github.com/microsoft/TRELLIS.2' },
-        ],
-      },
-      {
-        title: 'Face helpers and AI hookups',
-        items: [
-          { label: 'Faceit', href: 'https://superhivemarket.com/products/faceit' },
-          { label: 'KeenTools FaceBuilder', href: 'https://keentools.io/products/facebuilder-for-blender' },
-          { label: 'Claude connector for Blender', href: 'https://claude.com/connectors/blender' },
-          { label: 'MCP for Blender (community)', href: 'https://github.com/ahujasid/blender-mcp' },
+        price: 'paid',
+        text: 'Costs money before you can put it in a game.',
+        groups: [
+          {
+            title: 'People',
+            items: [
+              { label: 'Human Generator', href: 'https://humgen3d.com/', note: '$128 for games' },
+              { label: 'Easy Characters', href: 'https://superhivemarket.com/products/easy-characters', note: '$69.30 on sale' },
+              { label: 'Eden', href: 'https://superhivemarket.com/products/eden-ultimate-charcters-studio-plus-wrap', note: '$59' },
+              { label: 'Stylized Male Creator', href: 'https://superhivemarket.com/products/customisable-stylized-male-basemesh--rigged-with-90-blendshapes', note: '$199.99 for games' },
+              { label: 'Stylized Female Creator', href: 'https://superhivemarket.com/products/stylized-female-basemesh--rigged-character-with-90-blendshapes', note: '$199.99 for games' },
+              { label: 'Realistic Male & Female Bundle', href: 'https://superhivemarket.com/products/realistic-male--female-character-creator-bundle--rigged--280-blendshapes--arkit-52--blender-add-on', note: '$239.99 for games' },
+              { label: 'Character Creator 5', href: 'https://www.reallusion.com/character-creator/', note: '$299' },
+              { label: 'Daz', href: 'https://www.daz3d.com/', note: 'free app, but a paid license per item for games' },
+            ],
+          },
+          {
+            title: 'Faces',
+            items: [
+              { label: 'Faceit', href: 'https://superhivemarket.com/products/faceit', note: 'from $78' },
+              { label: 'KeenTools FaceBuilder', href: 'https://keentools.io/products/facebuilder-for-blender', note: '$19.99 a month, 15 days free' },
+            ],
+          },
+          {
+            title: 'AI model makers',
+            items: [
+              { label: 'Rodin', href: 'https://hyper3d.ai/', note: '$30 a month, free plan is mostly previews' },
+            ],
+          },
         ],
       },
     ],
+    prices: {
+      free: ['Blender', 'Blender + Human Base Meshes', 'Blender Human Base Meshes', 'MPFB', 'Rocketbox', 'VRoid Studio', 'MetaHuman', 'CharMorph', 'Mixamo', 'Mesh2Motion', 'Kimodo', 'AccuRIG 2', 'TRELLIS.2'],
+      half: ['Quaternius', 'Quaternius base characters', 'Tripo and Meshy', 'Tripo', 'Meshy', 'Hunyuan 3D', 'KinemIQ', 'Cascadeur', 'Rokoko Vision', 'DeepMotion'],
+      paid: ['Human Generator', 'Easy Characters', 'Eden', 'Stylized Male or Female Creator', 'Realistic Male & Female Bundle', 'Character Creator 5', 'Daz', 'Daz Studio', 'Faceit', 'KeenTools FaceBuilder', 'Rodin'],
+    },
     about: [
       'Short version: no single tool wins. The strongest free mix is Blender for the hero you care about, Rocketbox for realistic people in the background, and one shared set of moves played on all of them. An AI helper is strongest where a tool can be run by code, and weakest where somebody has to drag sliders and judge a face by eye.',
     ],
     intro: [
+      'Every tool wears a price tag: Free, Half free or Paid. The lists and tables put the free ones first. Prices were checked on 2026-12-23, so look again before you buy.',
       'Tested means an AI assistant ran it for this page in Blender 5.3.1 or Godot 4.8, and the pictures and clips come from that. Read means it was only read about, on the maker\'s own page where possible. Nothing paid was bought.',
     ],
     sections: [
@@ -503,16 +561,16 @@ export const LIBRARY = [
             ['Blender + Human Base Meshes', 'Tested', 5, 5, 1, 1, 3, 3],
             ['MPFB', 'Tested', 5, 3, 3, 3, 2, 3],
             ['Rocketbox', 'Tested', 4, 2, 4, 5, 4, 5],
-            ['Quaternius', 'Tested', 4, 3, 1, 4, 1, 5],
             ['VRoid Studio', 'Tested', 1, 3, 4, 2, 1, 3],
             ['MetaHuman', 'Read', 3, 3, 5, 4, 5, 1],
+            ['CharMorph', 'Read', 3, 3, 3, 2, 3, 3],
+            ['Quaternius', 'Tested', 4, 3, 1, 4, 1, 5],
+            ['Tripo and Meshy', 'Read', 5, 3, 1, 3, 3, 2],
             ['Human Generator', 'Read', 4, 3, 4, 2, 5, 3],
             ['Character Creator 5', 'Read', 2, 4, 5, 4, 4, 3],
             ['Easy Characters', 'Read', 3, 3, 2, 3, 4, 2],
             ['Realistic Male & Female Bundle', 'Read', 3, 3, 4, 1, 4, 3],
             ['Daz', 'Read', 2, 3, 4, 3, 5, 1],
-            ['CharMorph', 'Read', 3, 3, 3, 2, 3, 3],
-            ['Tripo and Meshy', 'Read', 5, 3, 1, 3, 3, 2],
           ],
         },
         points: [
@@ -587,7 +645,7 @@ export const LIBRARY = [
         text: 'What to hand to the AI, how far you can push the look, and how well the result moves.',
         cards: [
           {
-            who: 'Blender + Human Base Meshes', how: 'Free. Tested',
+            who: 'Blender + Human Base Meshes', how: 'Tested',
             facts: [
               ['How an AI shines', 'Total control through code. It can sculpt in small steps, paint, build the skeleton, add face shapes and export. Ask for a picture after each step.'],
               ['Creative freedom', 'Unlimited. This is the only pick for a character nobody has seen before.'],
@@ -596,7 +654,7 @@ export const LIBRARY = [
             ],
           },
           {
-            who: 'MPFB', how: 'Free. Tested',
+            who: 'MPFB', how: 'Tested',
             facts: [
               ['How an AI shines', 'Writes a person as a list of settings, so it can make one or a hundred. The best tool here for quick, different extras.'],
               ['Creative freedom', 'Wide for normal humans. Weak for style: they all share the same plain look.'],
@@ -605,7 +663,7 @@ export const LIBRARY = [
             ],
           },
           {
-            who: 'Rocketbox', how: 'Free. Tested',
+            who: 'Rocketbox', how: 'Tested',
             facts: [
               ['How an AI shines', 'Picks people for a scene, converts them for Godot, recolors clothes and matches moves in bulk.'],
               ['Creative freedom', 'Low. You choose from 115 people, you do not design one.'],
@@ -614,16 +672,7 @@ export const LIBRARY = [
             ],
           },
           {
-            who: 'Quaternius', how: 'Free basics, paid extras. Tested',
-            facts: [
-              ['How an AI shines', 'Clean files and one shared skeleton, so mixing bodies, outfits and moves by script is easy.'],
-              ['Creative freedom', 'Medium. Great as a base to sculpt over, and it already has style.'],
-              ['Moves', 'Snappy game moves: run, jump, punch, roll, sword. They fit the characters with no matching at all.'],
-              ['Weak spot', 'Little detail and no moving face until you add one.'],
-            ],
-          },
-          {
-            who: 'VRoid Studio', how: 'Free. Sample person tested',
+            who: 'VRoid Studio', how: 'Sample person tested',
             facts: [
               ['How an AI shines', 'Hardly at all while you design. It helps afterwards, with the Godot side and the face shapes.'],
               ['Creative freedom', 'High inside anime: hair is drawn stroke by stroke, and clothes can be painted. Zero outside anime.'],
@@ -638,6 +687,15 @@ export const LIBRARY = [
               ['Creative freedom', 'Lots of control, always inside believable humans.'],
               ['Moves', 'The best face on this list. Bodies use Unreal\'s moves and tools.'],
               ['Weak spot', 'Very heavy, and made for Unreal. A community project shows them in Godot after extra work. Read the license, and note that they cannot be used to train AI.'],
+            ],
+          },
+          {
+            who: 'Quaternius', how: 'Starter packs free, full packs paid. Tested',
+            facts: [
+              ['How an AI shines', 'Clean files and one shared skeleton, so mixing bodies, outfits and moves by script is easy.'],
+              ['Creative freedom', 'Medium. Great as a base to sculpt over, and it already has style.'],
+              ['Moves', 'Snappy game moves: run, jump, punch, roll, sword. They fit the characters with no matching at all.'],
+              ['Weak spot', 'Little detail and no moving face until you add one.'],
             ],
           },
           {
@@ -734,19 +792,19 @@ export const LIBRARY = [
       {
         id: 'motion-tools',
         title: 'Where to get moves',
-        caption: 'Checked on 2026-12-23. Only the first two were tested.',
+        caption: 'Checked on 2026-12-23. Rocketbox and Quaternius were tested, the rest were read about.',
         cols: ['Price', 'What you get', 'Good for', 'Watch out'],
         rows: [
           ['Rocketbox', 'Free, MIT', 'Over 400 natural moves', 'Everyday life', 'Bones must be matched to your character first'],
-          ['Quaternius', 'Free, CC0. Paid versions have more', 'Game moves on one shared skeleton', 'Action and stylized games', 'The free pack is the smaller one'],
           ['Mixamo', 'Free with an Adobe account', 'A huge set of moves, plus automatic skeletons', 'Filling gaps fast', 'Humans only. You may not share the raw files, so keep them out of a public repo'],
           ['Mesh2Motion', 'Free, open source', 'Skeletons and moves in the browser, including dragons, birds, foxes and spiders', 'Creatures', 'Smaller library'],
-          ['KinemIQ', 'Free', '460 recorded moves through a Godot plugin', 'Godot games', 'Read its terms first'],
-          ['Cascadeur', 'Free to learn, from $8 a month paid yearly for games', 'You pose, its AI fills in believable movement and weight', 'Your own fights, falls and signature moves', 'The free one is non-commercial and has no FBX export'],
-          ['Rokoko Vision', 'Free for one camera', 'Turns a video of you into moves', 'Acting out a scene yourself', 'One camera guesses at depth. Expect cleanup'],
-          ['DeepMotion', 'From $9 a month paid yearly', 'Video into moves', 'The same job, more options', 'The free plan is non-commercial'],
-          ['Kimodo', 'Free, from NVIDIA', 'Type a sentence, get a move', 'An AI helper making new moves by script', 'Needs a strong NVIDIA card. Read which model you may use in a paid game'],
+          ['Kimodo', 'Free, from NVIDIA', 'Type a sentence, get a move', 'An AI helper making new moves by script', 'Wants a 17 GB NVIDIA card, but has a slower setting that needs under 3 GB. Check the license of the model you pick'],
           ['AccuRIG 2', 'Free, Windows', 'Puts a skeleton with fingers into your model', 'Your own sculpt or an AI model', 'Skeleton only, no face'],
+          ['Quaternius', 'Free, CC0. Paid versions have more', 'Game moves on one shared skeleton', 'Action and stylized games', 'The free pack is the smaller one'],
+          ['KinemIQ', 'Free account with monthly limits, then from about $17 a month', '460 recorded moves through a Godot plugin', 'Godot games', 'Some clips ask you to credit the maker'],
+          ['Cascadeur', 'Free to learn, from $8 a month paid yearly for games', 'You pose, its AI fills in believable movement and weight', 'Your own fights, falls and signature moves', 'The free one is non-commercial and has no FBX export'],
+          ['Rokoko Vision', '30 seconds of video a month free. Then $12 a month, or $10 paid yearly', 'Turns a video of you into moves', 'Acting out a scene yourself', 'One camera guesses at depth. Expect cleanup'],
+          ['DeepMotion', 'From $9 a month paid yearly', 'Video into moves', 'The same job, more options', 'The free plan is non-commercial'],
         ],
       },
       {
@@ -789,11 +847,11 @@ export const LIBRARY = [
         caption: 'Read on 2026-12-23. None of these were tested here.',
         cols: ['Price', 'Shines at', 'Skeleton', 'Watch out'],
         rows: [
+          ['TRELLIS.2', 'Free, MIT', 'Best license of the lot', 'No', 'Needs an NVIDIA card with 24 GB of memory'],
           ['Tripo', '$20 a month for 3,000 credits. Free: 200 a month', 'Light models: a low-poly mode from 500 to 20,000 triangles', 'Yes, 8 body types including animals', 'Free models are public and non-commercial'],
           ['Meshy', '$20 a month, about 1,000 credits. Free: 100 a month', 'The easiest start. Has a Godot plugin and over 600 moves', 'Yes, body only', 'A textured model costs 30 to 35 credits. Free models need a credit to Meshy'],
-          ['Rodin', '$30 a month, or $24 paid yearly', 'Fine detail on one special object', 'None found', 'Detailed also means heavy'],
           ['Hunyuan 3D', 'Paid website, or free open versions', 'Running it on your own PC', 'On the paid site', 'The open license leaves out the EU, the UK and South Korea. Results need cleaning in Blender. Only trust the official site'],
-          ['TRELLIS.2', 'Free, MIT', 'Best license of the lot', 'No', 'Needs an NVIDIA card with 24 GB of memory'],
+          ['Rodin', '$30 a month, or $24 paid yearly. The free plan is mostly previews', 'Fine detail on one special object', 'None found', 'Detailed also means heavy'],
         ],
         points: [
           'How an AI helper shines here: Tripo and Meshy can both be run by code. The helper can order ten barrels, shrink them, fix the size and drop them in Godot. You choose the ones that look right.',
@@ -845,10 +903,10 @@ export const LIBRARY = [
           ['Blender Human Base Meshes', 'Free', 'Realistic and stylized heads and bodies, no hair or clothes', 'You add the shapes', 'Yes, public domain', 'Blender 4.2 or newer'],
           ['MPFB', 'Free', 'Natural, a bit plain', 'Yes. Tested in Godot', 'Yes', 'Blender 4.2 or newer. Tested in 5.3.1'],
           ['Rocketbox', 'Free', 'Realistic, a bit dated', 'Yes, 175 shapes. Tested in Godot', 'Yes, MIT license. Keep the license text with it', 'FBX files. Tested in Blender 5.3.1'],
-          ['Quaternius base characters', 'Free basics, paid extras', 'Clean, stylized, low detail', 'You add the shapes', 'Yes, CC0 for these. Some of its newer packs have a different license', 'Any engine. Made for Godot, Unity and Unreal'],
           ['VRoid Studio', 'Free', 'Anime', 'Yes, built in. Tested in Godot', 'Yes for people you make. Some sample people have their own rules', 'Its own app. A free add-on opens the files in Blender'],
           ['CharMorph', 'Free', 'Natural', 'Yes, through a Blender face rig', 'Depends on the character. Vitruvian is public domain, Antonia and Reom need credit', 'Blender 3.3 or newer. Last code update 2024, so 5.3 is a maybe'],
           ['MetaHuman', 'Free under $1 million a year', 'Very realistic', 'Yes, very detailed', 'Yes. Other engines are allowed, but its license pages do not all say the same, so read them first', 'Made in Unreal. Getting it into Blender takes an unofficial add-on'],
+          ['Quaternius base characters', 'Free basics, paid extras', 'Clean, stylized, low detail', 'You add the shapes', 'Yes, CC0 for these. Some of its newer packs have a different license', 'Any engine. Made for Godot, Unity and Unreal'],
           ['Daz Studio', 'Free app, paid content. Premier is $18.98 a month', 'Realistic', 'Yes in Daz. Moving it to Godot not checked', 'Only items you buy an extra Interactive License for', 'Its own app'],
           ['Human Generator', '$68, or $128 for games', 'Realistic', 'Yes, 52 shapes and iPhone recording. Not tested', 'Only with the $128 license', 'Store lists Blender 3.6 to 5.2'],
           ['Realistic Male & Female Bundle', '$119.99, or $239.99 commercial', 'Realistic', 'Yes, 52 shapes', 'Get the $239.99 license', 'Blender 3.6 to 5.1. Its page lists Godot'],
