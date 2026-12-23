@@ -33,11 +33,15 @@
 //
 // A READ (tags ['read']; its page is read/?i=<id>)
 //   updated, about, intro, method, takeaways, and `pairs` (see Suno vs ElevenLabs)
-//   For a picture comparison use these instead of pairs (see Human Generator vs MPFB):
-//   looks     picture groups: [{ id, title, text, small, pics: [{ who, src, alt, note, link }] }]
-//             small: true puts four in a row instead of two, narrow: true on a picture keeps it smaller
-//   facts     { title, caption, cols: [two names], rows: [[label, left, right]] }
-//   links     [{ title, items: [{ label, href, note }] }]
+//   For a guide with pictures and tables use these instead of pairs (see The 3D toolbox):
+//   topLinks  link buttons right under the title: [{ title, items: [{ label, href }] }]
+//   sections  shown in this order. Each has id and title, plus any mix of:
+//             text      one paragraph
+//             pics      [{ who, src, alt, note, link }]. small: true on the section puts four in a
+//                       row instead of two, narrow: true on a picture keeps it smaller
+//             points    a list. steps: true on the section numbers it
+//             cols, rows, caption   a table. Each row is [label, then one cell per column]
+//   links     more link buttons near the end, same shape as topLinks
 //   takeawaysTitle, methodTitle   change those two headings
 //
 // Picture and file paths are from the site root or the bucket root. Keep them relative
@@ -202,21 +206,175 @@ export const LIBRARY = [
   {
     id: 'human-makers',
     tags: ['read'],
-    title: 'Human Generator vs MPFB',
-    kind: 'Blender tools',
-    tagline: 'Two Blender add-ons that make 3D people. One costs $128 for games, the other is free. Here is the difference in pictures.',
+    title: 'The 3D toolbox',
+    kind: '3D resources guide',
+    tagline: 'Where to get 3D people, faces that move, free props and lighting for a Blender and Godot game. Prices, rules and pictures.',
     tile: 'assets/media/human-makers/tile.webp',
     updated: '2026-12-23',
+    topLinks: [
+      {
+        title: 'Free assets',
+        items: [
+          { label: 'Poly Haven', href: 'https://polyhaven.com/' },
+        ],
+      },
+      {
+        title: 'Modeling apps',
+        items: [
+          { label: 'Blender', href: 'https://www.blender.org/' },
+          { label: 'Blockbench', href: 'https://www.blockbench.net/' },
+        ],
+      },
+      {
+        title: 'AI model makers',
+        items: [
+          { label: 'Meshy', href: 'https://www.meshy.ai/' },
+          { label: 'Hunyuan 3D', href: 'https://3d.hunyuan.tencent.com/' },
+        ],
+      },
+      {
+        title: 'Free people makers',
+        items: [
+          { label: 'Blender Human Base Meshes', href: 'https://www.blender.org/download/demo-files/' },
+          { label: 'MPFB', href: 'https://extensions.blender.org/add-ons/mpfb/' },
+          { label: 'VRoid Studio', href: 'https://vroid.com/en/studio' },
+          { label: 'CharMorph', href: 'https://github.com/Upliner/CharMorph' },
+          { label: 'MetaHuman', href: 'https://www.metahuman.com/' },
+          { label: 'Daz Studio', href: 'https://www.daz3d.com/' },
+        ],
+      },
+      {
+        title: 'Paid people makers',
+        items: [
+          { label: 'Human Generator', href: 'https://humgen3d.com/' },
+          { label: 'Easy Characters', href: 'https://superhivemarket.com/products/easy-characters' },
+          { label: 'Eden', href: 'https://superhivemarket.com/products/eden-ultimate-charcters-studio-plus-wrap' },
+          { label: 'Stylized Male Creator', href: 'https://superhivemarket.com/products/customisable-stylized-male-basemesh--rigged-with-90-blendshapes' },
+          { label: 'Stylized Female Creator', href: 'https://superhivemarket.com/products/stylized-female-basemesh--rigged-character-with-90-blendshapes' },
+          { label: 'Character Creator 5', href: 'https://www.reallusion.com/character-creator/' },
+        ],
+      },
+      {
+        title: 'Face helpers',
+        items: [
+          { label: 'Faceit', href: 'https://superhivemarket.com/products/faceit' },
+          { label: 'KeenTools FaceBuilder', href: 'https://keentools.io/products/facebuilder-for-blender' },
+        ],
+      },
+    ],
     about: [
-      'Short version: Human Generator (also called HumGen3D) looks more real and does more of the work for you. MPFB is free, you can use its people in any game, and it already works in Godot 4.8. Try MPFB first, and pay for Human Generator when a game needs a big cast of realistic people.',
+      'Short version: for one special hero, start from the free stylized head in Blender\'s Human Base Meshes, sculpt it from drawings of the face at several angles, then give it a few face shapes so it can move. For everyone in the background, use MPFB. For surfaces and lighting, use Poly Haven. All of that is free.',
     ],
     intro: [
-      'Only MPFB was really tested here. An AI assistant ran it in Blender 5.3.1 and made every MPFB picture on this page. Human Generator was not bought or run, so its side comes from its own website, store page and docs.',
+      'What was really tested: MPFB, VRoid sample people and Poly Haven lighting, all run by an AI assistant in Blender 5.3.1 or Godot 4.8. Everything else was read about, on the maker\'s own page where possible. Nothing paid was bought.',
     ],
-    looks: [
+    sections: [
+      {
+        id: 'stuck',
+        title: 'Stuck on a face? Do it in this order',
+        steps: true,
+        points: [
+          'Draw or generate the same face from the front, the side and a three-quarter angle. One front picture is not enough: the nose, jaw and eye depth end up as guesses.',
+          'Start from a head that already works. Blender\'s Human Base Meshes are free, public domain, and come in realistic and stylized versions made for sculpting. That beats starting from a ball.',
+          'Get the shape right in plain grey before any paint. If it does not look like the character in grey, texture will not save it.',
+          'Make the face move with shape keys: blink, smile, mouth open, angry and brows up cover most game scenes. Export as .glb and Godot shows them as sliders called blend shapes.',
+          'Want full lip sync instead of five shapes? Faceit is the paid shortcut. It builds the 52 face shapes phones use for face tracking, and its page says it works on cartoon faces too.',
+        ],
+      },
+      {
+        id: 'moves',
+        title: 'A free face that moves in Godot',
+        text: 'Real Godot 4.8 screenshots of one MPFB man. Only the blend shapes change between pictures. The shapes come with MPFB, and a small script turned them into shape keys before the export.',
+        small: true,
+        pics: [
+          { who: 'Resting', src: 'assets/media/human-makers/face-mpfb-neutral.webp', alt: 'A young MPFB man with a resting face, turned slightly to the side' },
+          { who: 'Blink', src: 'assets/media/human-makers/face-mpfb-blink.webp', alt: 'The same man with both eyes closed' },
+          { who: 'Smile', src: 'assets/media/human-makers/face-mpfb-smile.webp', alt: 'The same man smiling with his mouth closed' },
+          { who: 'Mouth open', src: 'assets/media/human-makers/face-mpfb-open.webp', alt: 'The same man with his mouth wide open, teeth showing' },
+        ],
+      },
+      {
+        id: 'vroid',
+        title: 'If anime is fine: VRoid Studio',
+        text: 'A free character maker with sliders and paintable hair. These are Godot 4.8 screenshots of one of its public domain sample people. The face shapes were already inside the file, with nothing to set up.',
+        small: true,
+        pics: [
+          { who: 'Resting', src: 'assets/media/human-makers/face-vroid-neutral.webp', alt: 'An anime woman with a short crimson bob and dark blue eyes' },
+          { who: 'Blink', src: 'assets/media/human-makers/face-vroid-blink.webp', alt: 'The same woman with her eyes closed' },
+          { who: 'Laugh', src: 'assets/media/human-makers/face-vroid-laugh.webp', alt: 'The same woman laughing with her eyes shut' },
+          { who: 'Angry', src: 'assets/media/human-makers/face-vroid-angry.webp', alt: 'The same woman frowning with lowered brows' },
+        ],
+      },
+      {
+        id: 'makers',
+        title: 'Every people maker, side by side',
+        caption: 'Checked on 2026-12-23. Prices and rules change, so read their pages before you buy.',
+        cols: ['Price', 'Look', 'Face movement', 'In a game you sell', 'Works with'],
+        rows: [
+          ['Blender Human Base Meshes', 'Free', 'Realistic and stylized heads and bodies, no hair or clothes', 'You add the shapes', 'Yes, public domain', 'Blender 4.2 or newer'],
+          ['MPFB', 'Free', 'Natural, a bit plain', 'Yes. Tested in Godot', 'Yes', 'Blender 4.2 or newer. Tested in 5.3.1'],
+          ['VRoid Studio', 'Free', 'Anime', 'Yes, built in. Tested in Godot', 'Yes for people you make. Some sample people have their own rules', 'Its own app. A free add-on opens the files in Blender'],
+          ['CharMorph', 'Free', 'Natural', 'Yes, through a Blender face rig', 'Depends on the character. Vitruvian is public domain, Antonia and Reom need credit', 'Blender 3.3 or newer. Last code update 2024, so 5.3 is a maybe'],
+          ['MetaHuman', 'Free under $1 million a year', 'Very realistic', 'Yes, very detailed', 'Yes, other engines are allowed since 2025', 'Made in Unreal. Getting it into Blender takes an unofficial add-on'],
+          ['Daz Studio', 'Free app, paid content', 'Realistic', 'Yes in Daz. Moving it to Godot not checked', 'Only items you buy an extra Interactive License for', 'Its own app'],
+          ['Human Generator', '$68, or $128 for games', 'Realistic', 'Has expressions. In a game not checked', 'Only with the $128 license', 'Store lists Blender 3.6 to 5.2'],
+          ['Eden', '$59', 'Stylized', 'Its page does not say', 'Its page does not say. Ask first', 'Blender 5.0 to 5.3'],
+          ['Easy Characters', '$69.30 on sale, normally $99', 'Clean and realistic', '18 expressions. Full face rig promised, not out yet', 'Store page says what you make is yours', 'Blender 5.2 or newer'],
+          ['Stylized Male or Female Creator', '$99.99 each, or $199.99 commercial', 'Stylized', 'Yes, over 90 face shapes', 'Get the $199.99 license', 'Tested by the maker in Blender 5.2'],
+          ['Character Creator 5', '$299', 'Realistic to stylized', 'Yes', 'Read the export license first', 'Its own Windows app, free Blender plugin'],
+          ['KeenTools FaceBuilder', '$19.99 a month, 15 day free trial', 'A real person, from photos', 'Yes, 51 face shapes', 'Yes', 'Blender add-on, heads only'],
+          ['Faceit', 'From $78', 'Uses your own model', 'This is its whole job', 'Your model stays yours', 'Blender 3.0 to 5.3'],
+        ],
+      },
+      {
+        id: 'polyhaven',
+        title: 'Poly Haven: free lighting, surfaces and props',
+        text: 'The same MPFB man and the same camera four times. Only the Poly Haven sky changed. One HDRI (a photo of a whole place, all the way around) does the background, the light and the reflections at once.',
+        small: true,
+        pics: [
+          { who: 'Forest', src: 'assets/media/human-makers/light-forest.webp', alt: 'A man in a blue shirt in soft green forest light' },
+          { who: 'Sunset', src: 'assets/media/human-makers/light-sunset.webp', alt: 'The same man in cool dusk light with a pink sky' },
+          { who: 'Warehouse', src: 'assets/media/human-makers/light-warehouse.webp', alt: 'The same man in flat grey indoor light' },
+          { who: 'Photo studio', src: 'assets/media/human-makers/light-studio.webp', alt: 'The same man against black with one strong light from the side' },
+        ],
+        points: [
+          'About 2,500 HDRIs, textures and 3D models. Everything is CC0: use it in games you sell, change it, no credit needed, and it can sit in a public GitHub repo.',
+          'Great for ground, walls, metal, rocks and lighting. It has no people, and no space skies.',
+          'For a retro look, shrink the textures to 64 to 256 pixels.',
+          'Everything on the website is free by hand. The full Blender add-on costs $49 once or $5 a month. There is also a free Poly Haven Lite library on the Blender extensions site. Its limits were not checked.',
+        ],
+      },
+      {
+        id: 'meshy',
+        title: 'Meshy: a picture or a sentence into a 3D model',
+        points: [
+          'Free plan: 100 credits a month, 10 downloads, and only untextured models from its Lite version. You can sell a game with them if you credit Meshy.',
+          'Pro is $20 a month. You own what you make and can keep it private. A model with textures costs 30 to 35 credits, so Pro (about 1,000 credits) is roughly 28 to 33 tries a month.',
+          'It adds a body skeleton with walk and run moves, but no face rig. So a Meshy hero cannot blink or talk until you build that yourself.',
+          'Best for props, creatures and side characters. It has a Godot plugin.',
+        ],
+      },
+      {
+        id: 'hunyuan',
+        title: 'Hunyuan 3D: the same idea, from Tencent',
+        points: [
+          'You can use it on their website, or run the open versions on your own PC. Version 2.0 needs about 6 GB of graphics memory for the shape and 16 GB with textures.',
+          'Read the license before a release: the open versions do not cover the EU, the UK or South Korea. That is a real problem for a game sold everywhere.',
+          'Models come out very heavy, need cleaning up in Blender, and have no face rig.',
+          'The official site is 3d.hunyuan.tencent.com. Other sites with Hunyuan in the name are not run by Tencent.',
+        ],
+      },
+      {
+        id: 'apps',
+        title: 'Blender and Blockbench: the ones you build in',
+        points: [
+          'Blender is free and does all of it: sculpting, painting, skeletons, face shapes and the .glb export Godot likes. What you make is yours. Most things on this page end up in here.',
+          'Blockbench is free too, and much simpler. It is made for blocky, low-poly models with pixel textures, so it suits Nintendo 64 style props. It is not for smooth faces.',
+        ],
+      },
       {
         id: 'face',
-        title: 'The face',
+        title: 'Human Generator or MPFB: the face',
         text: 'Look at the hair first. Human Generator grows real strands. The hair MPFB comes with is a molded shape with a picture of hair on it, so it looks like a helmet up close. Skin is closer than you might expect.',
         pics: [
           { who: 'Human Generator', src: 'assets/media/human-makers/humgen-face.webp', alt: 'A realistic young man with a thick black fringe, small smile and detailed skin, shown inside Blender', note: 'Their own demo picture, cropped from a screenshot of the Human Generator home page. The orange line and the video button are part of it.', link: { label: 'See it on humgen3d.com', href: 'https://humgen3d.com/' } },
@@ -225,7 +383,7 @@ export const LIBRARY = [
       },
       {
         id: 'people',
-        title: 'Five free people',
+        title: 'Five free MPFB people',
         text: 'All five are MPFB, changed with settings only: age, body, height, skin, hair and clothes. The clothes and hair are from the free starter set.',
         pics: [
           { src: 'assets/media/human-makers/mpfb-people.webp', alt: 'Five different MPFB people standing in a row: different ages, heights, skin tones, hair and clothes' },
@@ -245,62 +403,83 @@ export const LIBRARY = [
       },
       {
         id: 'godot',
-        title: 'The same guy inside Godot 4.8',
+        title: 'An MPFB man inside Godot 4.8',
         text: 'This is a real Godot 4.8 screenshot, not a Blender picture. He came in as one .glb file with his clothes, textures and skeleton, and his arms and legs were posed by moving the bones in Godot.',
         pics: [
           { src: 'assets/media/human-makers/mpfb-godot.webp', alt: 'The MPFB man in a blue shirt and jeans, arms out, casting a shadow on the floor in Godot', narrow: true },
         ],
       },
+      {
+        id: 'versus',
+        title: 'Human Generator or MPFB: the details',
+        caption: 'Checked on 2026-12-23.',
+        cols: ['Human Generator', 'MPFB'],
+        rows: [
+          ['Price', '$68 personal or $128 commercial. One payment, one user.', 'Free'],
+          ['Use in a game', 'Only with the $128 license. The $68 one does not cover games.', 'Yes, also in a game you sell'],
+          ['Look', 'Realistic', 'Closer to a game character'],
+          ['Hair', 'Real strands. Its game export turns them into flat hair cards.', 'Molded shapes in the starter set. More styles in free packs.'],
+          ['Clothes, hair and poses', 'Included', 'Free packs you download separately. Some ask you to credit the maker.'],
+          ['Blender version', 'Store page lists 3.6 to 5.2. The game export needs 4.0 or newer.', '4.2 or newer. It ran in 5.3.1 for this page.'],
+          ['Getting into Godot', 'Its docs describe a one-file .glb export made for Godot. Not tested here.', 'Normal Blender .glb export. Tested, it works.'],
+          ['Skeleton', 'Its docs say it is renamed to fit the engine you pick', 'Several to choose from. The game one used here has 53 bones.'],
+          ['Putting the models on a public GitHub', 'Not allowed, even if you changed them', 'Fine for the CC0 (public domain) parts'],
+          ['Trying it first', 'Free trial by email, without the game export', 'It is free anyway'],
+        ],
+      },
     ],
-    facts: {
-      title: 'Side by side',
-      caption: 'Checked on 2026-12-23. Prices and rules change, so read their pages before you buy.',
-      cols: ['Human Generator', 'MPFB'],
-      rows: [
-        ['Price', '$68 personal or $128 commercial. One payment, one user.', 'Free'],
-        ['Use in a game', 'Only with the $128 license. The $68 one does not cover games.', 'Yes, also in a game you sell'],
-        ['Look', 'Realistic', 'Closer to a game character'],
-        ['Hair', 'Real strands. Its game export turns them into flat hair cards.', 'Molded shapes in the starter set. More styles in free packs.'],
-        ['Clothes, hair and poses', 'Included', 'Free packs you download separately. Some ask you to credit the maker.'],
-        ['Blender version', 'Store page lists 3.6 to 5.2. The game export needs 4.0 or newer.', '4.2 or newer. It ran in 5.3.1 for this page.'],
-        ['Getting into Godot', 'Its docs describe a one-file .glb export made for Godot. Not tested here.', 'Normal Blender .glb export. Tested, it works.'],
-        ['Skeleton', 'Its docs say it is renamed to fit the engine you pick', 'Several to choose from. The game one used here has 53 bones.'],
-        ['Putting the models on a public GitHub', 'Not allowed, even if you changed them', 'Fine for the CC0 (public domain) parts'],
-        ['Trying it first', 'Free trial by email, without the game export', 'It is free anyway'],
-      ],
-    },
-    takeawaysTitle: 'Which one to pick',
+    takeawaysTitle: 'What to use for what',
     takeaways: [
-      'Learning, prototypes, background people or a retro looking game: MPFB. It costs nothing and you can always switch later.',
-      'A realistic game with a big human cast: Human Generator, with the $128 license.',
-      'Aliens, robots and goldfish: neither one. They only make humans.',
-      'Already on Blender 5.3? Ask Human Generator if it is supported before you pay. The store page stopped at 5.2 when this was written.',
+      'One stylized hero: Human Base Meshes, your own sculpt, a handful of shape keys. Add Faceit only if you need lip sync.',
+      'An anime hero: VRoid Studio.',
+      'A street full of people: MPFB.',
+      'A realistic cast: Human Generator with the $128 license, or MetaHuman if you can live with Unreal in the middle.',
+      'Props and creatures: Poly Haven first, then Meshy if you cannot find it.',
+      'Aliens, robots and goldfish: none of the people makers. Sculpt those in Blender.',
     ],
     methodTitle: 'How this was tested',
     method: [
       'MPFB was run from its public source code (version 2.0.18) in Blender 5.3.1. The version on the Blender extensions site may be a little older.',
       'The clothes, hair and skins are the MakeHuman starter assets, which are CC0. The copies used here have smaller textures than the official download, so the real ones can look a bit sharper up close.',
-      'One thing to know before you export MPFB to a game: bake the body shape first (the "bake shapekeys" button). Skip it and the body snaps back to its default size while the clothes stay put, with the eyes floating above the head. That happened here on the first try.',
+      'One thing to know before you export MPFB to a game: bake the body shape first (the "bake shapekeys" button), and add face shapes after that. Skip it and the body snaps back to its default size while the clothes stay put, with the eyes floating above the head. That happened here on the first try.',
       'The finished man in Godot is 32,966 triangles with everything on, and 7,120 of those are teeth. That is fine for a main character and heavy for a crowd.',
+      'The VRoid person is Darkness Shibu, an official sample marked CC0. The .vrm file was renamed to .glb and dropped into Godot with no add-on. The face shapes work but lose their names that way. The free godot-vrm add-on is the proper route and was not tried.',
+      'The Poly Haven pictures use small 512 pixel copies of the skies, so the backgrounds are blurrier than the real files.',
     ],
     links: [
       {
+        title: 'Rules and licenses',
+        items: [
+          { label: 'Poly Haven', href: 'https://polyhaven.com/license' },
+          { label: 'Human Generator', href: 'https://humgen3d.com/docs/faq/license-faq' },
+          { label: 'MPFB', href: 'https://static.makehumancommunity.org/about/license.html' },
+          { label: 'Daz Interactive License', href: 'https://www.daz3d.com/interactive-license-info' },
+        ],
+      },
+      {
+        title: 'Add-ons and plugins',
+        items: [
+          { label: 'Poly Haven for Blender', href: 'https://polyhaven.com/plugins/blender' },
+          { label: 'Poly Haven Lite', href: 'https://extensions.blender.org/asset-libraries/poly-haven/' },
+          { label: 'Meshy for Godot', href: 'https://www.meshy.ai/integrations/godot' },
+          { label: 'VRM for Blender', href: 'https://github.com/saturday06/VRM-Addon-for-Blender' },
+          { label: 'VRM for Godot', href: 'https://github.com/V-Sekai/godot-vrm' },
+          { label: 'MetaHuman for Blender (unofficial)', href: 'https://github.com/kvriel/MetaHumanForBlender' },
+        ],
+      },
+      {
         title: 'Human Generator',
         items: [
-          { label: 'Website', href: 'https://humgen3d.com/' },
           { label: 'Prices', href: 'https://humgen3d.com/pricing' },
           { label: 'Store page with more pictures', href: 'https://superhivemarket.com/products/humgen3d' },
-          { label: 'What each license allows', href: 'https://humgen3d.com/docs/faq/license-faq' },
           { label: 'Game export docs', href: 'https://humgen3d.com/docs/process' },
         ],
       },
       {
         title: 'MPFB',
         items: [
-          { label: 'Get it for Blender', href: 'https://extensions.blender.org/add-ons/mpfb/' },
           { label: 'Free hair, clothes and skin packs', href: 'https://static.makehumancommunity.org/assets/assetpacks.html' },
           { label: 'Guides', href: 'https://static.makehumancommunity.org/mpfb/docs.html' },
-          { label: 'License', href: 'https://static.makehumancommunity.org/about/license.html' },
           { label: 'Source code', href: 'https://github.com/makehumancommunity/mpfb2' },
         ],
       },

@@ -357,6 +357,11 @@ a.chip:hover { background: #54492B; }
 .look--narrow { max-width: 560px; }
 .look figcaption { margin-top: 10px; max-width: 60ch; }
 .look figcaption a { display: inline; color: var(--gold); }
+.looks + .prose { margin-top: 24px; }
+.top-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 22px 40px; margin-top: 26px; padding: 22px 24px; border-radius: var(--radius); background: var(--ink-2); }
+.top-links h2 { font-size: 1rem; font-weight: 800; color: var(--gold); margin-bottom: 10px; }
+.table--wide { font-size: .9rem; }
+.table--wide tbody th { width: 15%; color: var(--light); font-weight: 700; }
 .link-groups { gap: 28px 56px; }
 .link-groups .track-who { margin-bottom: 12px; }
 @media (max-width: 760px) {

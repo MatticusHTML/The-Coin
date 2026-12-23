@@ -1,7 +1,7 @@
 // Builds one read from library.js. Which page comes from the link: ?i=suno-vs-elevenlabs
 // It knows two layouts, and a read can mix them:
-//   pairs                 two tracks side by side with players, then a facts table
-//   looks, facts, links   pictures side by side, one facts table, and links out
+//   pairs                       two tracks side by side with players, then a facts table
+//   topLinks, sections, links   a guide: links first, then pictures, lists and tables
 
 import { LIBRARY } from './library.js';
 import { $, esc, initSite, setTitle, fileURL, fromRoot, isPlaceholder, homeURL, tagsHTML } from './site.js';
@@ -75,35 +75,49 @@ function picture(pic) {
     </figure>`;
 }
 
-function lookBlock(look) {
+function sectionTable(s) {
   return `
-    <section class="block" aria-labelledby="h-${esc(look.id)}">
-      <h2 id="h-${esc(look.id)}">${esc(look.title)}</h2>
-      <p class="look-text">${esc(look.text)}</p>
-      <div class="looks${look.small ? ' looks--small' : ''}${look.pics.length === 1 ? ' looks--one' : ''}">${look.pics.map(picture).join('')}</div>
+      <table class="table table--facts table--stack${s.cols.length > 3 ? ' table--wide' : ''}">
+        <caption>${esc(s.caption)}</caption>
+        <thead><tr><td></td>${s.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+        <tbody>${s.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${s.cols.map((c, i) => `<td data-col="${esc(c)}">${esc(r[i + 1])}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>`;
+}
+
+function sectionBlock(s) {
+  const list = s.steps ? 'ol' : 'ul';
+  return `
+    <section class="block" aria-labelledby="h-${esc(s.id)}">
+      <h2 id="h-${esc(s.id)}">${esc(s.title)}</h2>
+      ${s.text ? `<p class="look-text">${esc(s.text)}</p>` : ''}
+      ${s.pics ? `<div class="looks${s.small ? ' looks--small' : ''}">${s.pics.map(picture).join('')}</div>` : ''}
+      ${s.points ? `<div class="prose"><${list}>${s.points.map((t) => `<li>${esc(t)}</li>`).join('')}</${list}></div>` : ''}
+      ${s.rows ? sectionTable(s) : ''}
     </section>`;
 }
 
-function factsBlock(f) {
+function chips(items) {
+  return `<div class="chips">${items.map((l) => `<a class="chip" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>`;
+}
+
+function topLinksBlock(groups) {
   return `
-    <section class="block" aria-labelledby="hFacts">
-      <h2 id="hFacts">${esc(f.title)}</h2>
-      <table class="table table--facts table--stack">
-        <caption>${esc(f.caption)}</caption>
-        <thead><tr><td></td>${f.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
-        <tbody>${f.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${f.cols.map((c, i) => `<td data-col="${esc(c)}">${esc(r[i + 1])}</td>`).join('')}</tr>`).join('')}</tbody>
-      </table>
-    </section>`;
+    <nav class="top-links" aria-label="Every site in this guide">${groups.map((g) => `
+      <div>
+        <h2>${esc(g.title)}</h2>
+        ${chips(g.items)}
+      </div>`).join('')}
+    </nav>`;
 }
 
 function linksBlock(groups) {
   return `
     <section class="block" aria-labelledby="hLinks">
-      <h2 id="hLinks">Links</h2>
+      <h2 id="hLinks">More links</h2>
       <div class="columns link-groups">${groups.map((g) => `
         <div>
           <h3 class="track-who">${esc(g.title)}</h3>
-          <div class="chips">${g.items.map((l) => `<a class="chip" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>
+          ${chips(g.items)}
         </div>`).join('')}</div>
     </section>`;
 }
@@ -127,14 +141,14 @@ function render(p) {
     <h1 class="page-title">${esc(p.title)}</h1>
     <p class="lead">${esc(p.tagline)}</p>
     <p class="tags">${tagsHTML(p)} <span class="small">${esc(p.kind)}, updated ${esc(p.updated)}</span></p>
+    ${p.topLinks ? topLinksBlock(p.topLinks) : ''}
     <section class="block prose" aria-labelledby="hRead">
       <h2 id="hRead">Read this first</h2>
       <p>${esc(p.about[0])}</p>
       ${intro}
     </section>
-    ${(p.looks || []).map(lookBlock).join('')}
+    ${(p.sections || []).map(sectionBlock).join('')}
     ${(p.pairs || []).map(pairBlock).join('')}
-    ${p.facts ? factsBlock(p.facts) : ''}
     ${take}
     ${p.links ? linksBlock(p.links) : ''}
     ${method}`;
