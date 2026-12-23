@@ -33,6 +33,12 @@
 //
 // A READ (tags ['read']; its page is read/?i=<id>)
 //   updated, about, intro, method, takeaways, and `pairs` (see Suno vs ElevenLabs)
+//   For a picture comparison use these instead of pairs (see Human Generator vs MPFB):
+//   looks     picture groups: [{ id, title, text, small, pics: [{ who, src, alt, note, link }] }]
+//             small: true puts four in a row instead of two
+//   facts     { title, caption, cols: [two names], rows: [[label, left, right]] }
+//   links     [{ title, items: [{ label, href, note }] }]
+//   takeawaysTitle, methodTitle   change those two headings
 //
 // Picture and file paths are from the site root or the bucket root. Keep them relative
 // (no leading slash).
@@ -191,6 +197,113 @@ export const LIBRARY = [
         ],
       },
       { version: '0.1.0', date: '2026-12-17', items: ['First playable version.'] },
+    ],
+  },
+  {
+    id: 'human-makers',
+    tags: ['read'],
+    title: 'Human Generator vs MPFB',
+    kind: 'Blender tools',
+    tagline: 'Two Blender add-ons that make 3D people. One costs $128 for games, the other is free. Here is the difference in pictures.',
+    tile: 'assets/media/human-makers/tile.webp',
+    updated: '2026-12-23',
+    about: [
+      'Short version: Human Generator (also called HumGen3D) looks more real and does more of the work for you. MPFB is free, you can use its people in any game, and it already works in Godot 4.8. Try MPFB first, and pay for Human Generator when a game needs a big cast of realistic people.',
+    ],
+    intro: [
+      'Only MPFB was really tested here. An AI assistant ran it in Blender 5.3.1 and made every MPFB picture on this page. Human Generator was not bought or run, so its side comes from its own website, store page and docs.',
+    ],
+    looks: [
+      {
+        id: 'face',
+        title: 'The face',
+        text: 'Look at the hair first. Human Generator grows real strands. The hair MPFB comes with is a molded shape with a picture of hair on it, so it looks like a helmet up close. Skin is closer than you might expect.',
+        pics: [
+          { who: 'Human Generator', src: 'assets/media/human-makers/humgen-face.webp', alt: 'A realistic young man with a thick black fringe, small smile and detailed skin, shown inside Blender', note: 'Their own demo picture, cropped from a screenshot of the Human Generator home page. The orange line and the video button are part of it.', link: { label: 'See it on humgen3d.com', href: 'https://humgen3d.com/' } },
+          { who: 'MPFB', src: 'assets/media/human-makers/mpfb-face.webp', alt: 'A young man made in MPFB with smooth black molded hair, softer skin and simple lighting', note: 'Made for this page to match: same kind of person, framing and background. The hair was tinted black. Nothing was sculpted or repainted by hand.' },
+        ],
+      },
+      {
+        id: 'people',
+        title: 'Five free people',
+        text: 'All five are MPFB, changed with settings only: age, body, height, skin, hair and clothes. The clothes and hair are from the free starter set.',
+        pics: [
+          { src: 'assets/media/human-makers/mpfb-people.webp', alt: 'Five different MPFB people standing in a row: different ages, heights, skin tones, hair and clothes' },
+        ],
+      },
+      {
+        id: 'steps',
+        title: 'How an MPFB person is built',
+        text: 'Each step is something you add on top of the last one, so you can swap the hair or the shirt later.',
+        small: true,
+        pics: [
+          { who: '1. Body', src: 'assets/media/human-makers/mpfb-step-1.webp', alt: 'A plain grey body with its mesh lines showing' },
+          { who: '2. Skin and eyes', src: 'assets/media/human-makers/mpfb-step-2.webp', alt: 'The same body with skin, blue eyes and eyebrows, still bald' },
+          { who: '3. Hair', src: 'assets/media/human-makers/mpfb-step-3.webp', alt: 'The same man with short slicked back dark hair' },
+          { who: '4. Clothes', src: 'assets/media/human-makers/mpfb-step-4.webp', alt: 'The same man wearing a blue long sleeve shirt' },
+        ],
+      },
+      {
+        id: 'godot',
+        title: 'The same guy inside Godot 4.8',
+        text: 'This is a real Godot 4.8 screenshot, not a Blender picture. He came in as one .glb file with his clothes, textures and skeleton, and his arms and legs were posed by moving the bones in Godot.',
+        pics: [
+          { src: 'assets/media/human-makers/mpfb-godot.webp', alt: 'The MPFB man in a blue shirt and jeans, arms out, casting a shadow on the floor in Godot', tall: true },
+        ],
+      },
+    ],
+    facts: {
+      title: 'Side by side',
+      caption: 'Checked on 2026-12-23. Prices and rules change, so read their pages before you buy.',
+      cols: ['Human Generator', 'MPFB'],
+      rows: [
+        ['Price', '$68 personal or $128 commercial. One payment, one user.', 'Free'],
+        ['Use in a game', 'Only with the $128 license. The $68 one does not cover games.', 'Yes, also in a game you sell'],
+        ['Look', 'Realistic', 'Closer to a game character'],
+        ['Hair', 'Real strands. Its game export turns them into flat hair cards.', 'Molded shapes in the starter set. More styles in free packs.'],
+        ['Clothes, hair and poses', 'Included', 'Free packs you download separately. Some ask you to credit the maker.'],
+        ['Blender version', 'Store page lists 3.6 to 5.2. The game export needs 4.0 or newer.', '4.2 or newer. It ran in 5.3.1 for this page.'],
+        ['Getting into Godot', 'Its docs describe a one-file .glb export made for Godot. Not tested here.', 'Normal Blender .glb export. Tested, it works.'],
+        ['Skeleton', 'Its docs say it is renamed to fit the engine you pick', 'Several to choose from. The game one used here has 53 bones.'],
+        ['Putting the models on a public GitHub', 'Not allowed, even if you changed them', 'Fine for the CC0 (public domain) parts'],
+        ['Trying it first', 'Free trial by email, without the game export', 'It is free anyway'],
+      ],
+    },
+    takeawaysTitle: 'Which one to pick',
+    takeaways: [
+      'Learning, prototypes, background people or a retro looking game: MPFB. It costs nothing and you can always switch later.',
+      'A realistic game with a big human cast: Human Generator, with the $128 license.',
+      'Aliens, robots and goldfish: neither one. They only make humans.',
+      'Already on Blender 5.3? Ask Human Generator if it is supported before you pay. The store page stopped at 5.2 when this was written.',
+    ],
+    methodTitle: 'How this was tested',
+    method: [
+      'MPFB was run from its public source code (version 2.0.18) in Blender 5.3.1. The version on the Blender extensions site may be a little older.',
+      'The clothes, hair and skins are the MakeHuman starter assets, which are CC0. The copies used here have smaller textures than the official download, so the real ones can look a bit sharper up close.',
+      'One thing to know before you export MPFB to a game: bake the body shape first (the "bake shapekeys" button). Skip it and the body snaps back to its default size while the clothes stay put, with the eyes floating above the head. That happened here on the first try.',
+      'The finished man in Godot is 32,966 triangles with everything on, and 7,120 of those are teeth. That is fine for a main character and heavy for a crowd.',
+    ],
+    links: [
+      {
+        title: 'Human Generator',
+        items: [
+          { label: 'Website', href: 'https://humgen3d.com/' },
+          { label: 'Prices', href: 'https://humgen3d.com/pricing' },
+          { label: 'Store page with more pictures', href: 'https://superhivemarket.com/products/humgen3d' },
+          { label: 'What each license allows', href: 'https://humgen3d.com/docs/faq/license-faq' },
+          { label: 'Game export docs', href: 'https://humgen3d.com/docs/process' },
+        ],
+      },
+      {
+        title: 'MPFB',
+        items: [
+          { label: 'Get it for Blender', href: 'https://extensions.blender.org/add-ons/mpfb/' },
+          { label: 'Free hair, clothes and skin packs', href: 'https://static.makehumancommunity.org/assets/assetpacks.html' },
+          { label: 'Guides', href: 'https://static.makehumancommunity.org/mpfb/docs.html' },
+          { label: 'License', href: 'https://static.makehumancommunity.org/about/license.html' },
+          { label: 'Source code', href: 'https://github.com/makehumancommunity/mpfb2' },
+        ],
+      },
     ],
   },
   {

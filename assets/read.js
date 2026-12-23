@@ -1,8 +1,10 @@
 // Builds one read from library.js. Which page comes from the link: ?i=suno-vs-elevenlabs
-// This builder knows the "pairs" layout (two tracks side by side with players, then a facts table).
+// It knows two layouts, and a read can mix them:
+//   pairs                 two tracks side by side with players, then a facts table
+//   looks, facts, links   pictures side by side, one facts table, and links out
 
 import { LIBRARY } from './library.js';
-import { $, esc, initSite, setTitle, fileURL, isPlaceholder, homeURL, tagsHTML } from './site.js';
+import { $, esc, initSite, setTitle, fileURL, fromRoot, isPlaceholder, homeURL, tagsHTML } from './site.js';
 
 initSite();
 
@@ -64,17 +66,59 @@ function pairBlock(pair) {
     </section>`;
 }
 
+function picture(pic) {
+  return `
+    <figure class="look${pic.tall ? ' look--tall' : ''}">
+      ${pic.who ? `<h3 class="track-who">${esc(pic.who)}</h3>` : ''}
+      <a href="${esc(fromRoot(pic.src))}" target="_blank" rel="noopener"><img src="${esc(fromRoot(pic.src))}" alt="${esc(pic.alt)}" loading="lazy"></a>
+      ${pic.note || pic.link ? `<figcaption class="small">${esc(pic.note || '')}${pic.link ? ` <a href="${esc(pic.link.href)}" target="_blank" rel="noopener">${esc(pic.link.label)}</a>` : ''}</figcaption>` : ''}
+    </figure>`;
+}
+
+function lookBlock(look) {
+  return `
+    <section class="block" aria-labelledby="h-${esc(look.id)}">
+      <h2 id="h-${esc(look.id)}">${esc(look.title)}</h2>
+      <p class="look-text">${esc(look.text)}</p>
+      <div class="looks${look.small ? ' looks--small' : ''}${look.pics.length === 1 ? ' looks--one' : ''}">${look.pics.map(picture).join('')}</div>
+    </section>`;
+}
+
+function factsBlock(f) {
+  return `
+    <section class="block" aria-labelledby="hFacts">
+      <h2 id="hFacts">${esc(f.title)}</h2>
+      <table class="table table--facts table--stack">
+        <caption>${esc(f.caption)}</caption>
+        <thead><tr><td></td>${f.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+        <tbody>${f.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${f.cols.map((c, i) => `<td data-col="${esc(c)}">${esc(r[i + 1])}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+    </section>`;
+}
+
+function linksBlock(groups) {
+  return `
+    <section class="block" aria-labelledby="hLinks">
+      <h2 id="hLinks">Links</h2>
+      <div class="columns link-groups">${groups.map((g) => `
+        <div>
+          <h3 class="track-who">${esc(g.title)}</h3>
+          <div class="chips">${g.items.map((l) => `<a class="chip" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>
+        </div>`).join('')}</div>
+    </section>`;
+}
+
 function render(p) {
   setTitle(p.title);
   const intro = (p.intro || []).map((t) => `<p>${esc(t)}</p>`).join('');
   const take = p.takeaways && p.takeaways.length ? `
     <section class="block prose" aria-labelledby="hTake">
-      <h2 id="hTake">What the numbers say</h2>
+      <h2 id="hTake">${esc(p.takeawaysTitle || 'What the numbers say')}</h2>
       <ul>${p.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
     </section>` : '';
   const method = p.method && p.method.length ? `
     <section class="block prose" aria-labelledby="hMethod">
-      <h2 id="hMethod">How it was measured</h2>
+      <h2 id="hMethod">${esc(p.methodTitle || 'How it was measured')}</h2>
       <ul>${p.method.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
     </section>` : '';
 
@@ -88,8 +132,11 @@ function render(p) {
       <p>${esc(p.about[0])}</p>
       ${intro}
     </section>
-    ${p.pairs.map(pairBlock).join('')}
+    ${(p.looks || []).map(lookBlock).join('')}
+    ${(p.pairs || []).map(pairBlock).join('')}
+    ${p.facts ? factsBlock(p.facts) : ''}
     ${take}
+    ${p.links ? linksBlock(p.links) : ''}
     ${method}`;
 
   // Only one track plays at a time.

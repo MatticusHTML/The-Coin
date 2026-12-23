@@ -345,6 +345,30 @@ a.chip:hover { background: #54492B; }
 .hear { margin-top: 20px; padding: 18px 20px; border-radius: var(--radius); background: var(--ink-2); }
 .hear--empty { border: 1px dashed var(--ink-line); }
 
+/* picture comparisons on a read */
+.look-text { max-width: 66ch; margin-bottom: 20px; }
+.looks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.looks--small { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.looks--small .track-who { font-size: 1rem; }
+.look { margin: 0; }
+.look .track-who { margin-bottom: 10px; }
+.look a { display: block; border-radius: var(--radius); }
+.look img { width: 100%; border-radius: var(--radius); background: var(--ink-2); }
+.look--tall { max-width: 460px; }
+.look figcaption { margin-top: 10px; max-width: 60ch; }
+.look figcaption a { display: inline; color: var(--gold); }
+.link-groups { gap: 28px 56px; }
+.link-groups .track-who { margin-bottom: 12px; }
+@media (max-width: 760px) {
+  .looks--small { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .table--stack thead { display: none; }
+  .table--stack tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--ink-line); }
+  .table--stack tbody th, .table--stack td { display: block; width: auto; padding: 0; border: 0; }
+  .table--stack tbody th { margin-bottom: 6px; color: var(--light); font-weight: 750; }
+  .table--stack td + td { margin-top: 8px; }
+  .table--stack td::before { content: attr(data-col) ': '; color: var(--gold); font-weight: 700; }
+}
+
 /* ---------- pop-ups ---------- */
 
 dialog { padding: 0; border: 0; border-radius: 18px; background: var(--ink-2); color: var(--light); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
