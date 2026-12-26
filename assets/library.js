@@ -215,6 +215,760 @@ export const LIBRARY = [
     ],
   },
   {
+    id: 'make-a-character',
+    tags: ['read'],
+    title: 'Make your own game character',
+    kind: 'Beginner guide',
+    tagline: 'From nothing to a person who walks around your own 3D world and talks to you. Every program is free, and no experience is needed.',
+    tile: 'assets/media/make-a-character/tile.webp',
+    updated: '2026-12-26',
+    about: [
+      'You make two things here. An NPC (non-player character), who stands in your world and says something when you walk up. And a PC (player character), who you steer yourself with the keyboard and mouse.',
+    ],
+    intro: [
+      'The guide is split up by program. Each part has its own color, starts with the download buttons it needs, and has a bar at the top that always tells you which program you should be looking at.',
+      'Follow it in order the first time and use the same file names, because the two scripts look for them. You can stop after any part and pick it up later.',
+      'In the pictures, a gold ring marks what to click. Click a picture to see it large.',
+    ],
+    hero: { video: 'assets/media/make-a-character/walk-up.mp4', shape: '8 / 5', src: 'assets/media/make-a-character/walk-up.webp', alt: 'A man in a black hoodie walks up to another man on a grey floor. The words You should not be up here appear above the second man, who starts talking with his hands.', note: 'What you have at the end, running in Godot. The same person plays both roles here. The close-up at the end is an extra camera, the rest is exactly this guide.' },
+    planTitle: 'The plan',
+    parts: [
+      {
+        id: 'ready',
+        program: 'No program yet',
+        color: 'light',
+        title: 'Get ready',
+        text: 'Five minutes of setup that saves you an hour of searching for files later.',
+        sections: [
+          {
+            id: 'need',
+            title: 'What you need',
+            blocks: [
+              { points: [
+                'A Windows, Mac or Linux computer. A phone or tablet will not work for this.',
+                'Google Chrome or Microsoft Edge, because the character editor runs inside the browser.',
+                'About 2 GB of free space, to be comfortable.',
+                'A mouse. You can do it on a laptop touchpad, but looking around in 3D is much nicer with a mouse wheel.',
+              ] },
+              { get: [
+                { label: 'Get Chrome', href: 'https://www.google.com/chrome/' },
+              ] },
+            ],
+          },
+          {
+            id: 'folder',
+            title: 'Make one folder for everything',
+            blocks: [
+              { steps: [
+                'Make a folder on your desktop called `My First Character`.',
+                'Put every file you download in this guide in there. When a step says "your folder", it means this one.',
+              ] },
+            ],
+          },
+          {
+            id: 'words',
+            title: 'Seven words you will keep seeing',
+            blocks: [
+              { caption: 'You do not have to learn these. Come back when one shows up.', cols: ['What it means'], rows: [
+                ['NPC', 'Non-player character. Everyone in a game that the computer controls.'],
+                ['PC', 'Player character. The one you control. (Yes, it is also the word for your computer.)'],
+                ['Mesh', 'The shape of a 3D thing, like the skin of a balloon. Your person is a few meshes: body, hair, hoodie, shoes.'],
+                ['Skeleton', 'Invisible bones inside the mesh. Move a bone and the mesh follows.'],
+                ['Animation', 'A recording of bones moving, such as walking. It can be played on any skeleton that matches.'],
+                ['GLB', 'The file type we use for 3D people. One file holds the shape, the skeleton and the colors.'],
+                ['Node and scene', 'In Godot everything is a node (a light, a person, a floor). A scene is a group of nodes saved as one file.'],
+              ] },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'humanoit',
+        program: 'Humanoit',
+        price: 'free',
+        color: 'pink',
+        title: 'Make the person',
+        text: 'Humanoit is a character editor that runs in your browser. You start with a finished human and change the body, face, hair and clothes with sliders.',
+        get: [
+          { label: 'Open Humanoit', href: 'https://humanoit.dev/' },
+          { label: 'Its source code and help', href: 'https://github.com/azakhary/humanoit' },
+        ],
+        getNote: 'Nothing to install. The first time it downloads about 80 MB of body parts, so give it a minute. Written with version 1.3.',
+        sections: [
+          {
+            id: 'h-open',
+            title: 'Open it and pick a starting body',
+            blocks: [
+              { steps: [
+                'Open Humanoit in Chrome or Edge and wait for the start screen.',
+                'Click **Explore Templates**.',
+                'Pick **Evan** for a man or **Petite** for a woman, and click **Open**.',
+              ] },
+              { pics: [
+                { narrow: true, src: 'assets/media/make-a-character/h-start.webp', alt: 'Humanoit start screen with Explore Templates and Evan ringed in gold', note: 'New Project also works, but it always starts with Petite.' },
+              ] },
+              { text: 'This is the whole editor. On the far left are the tabs, from top to bottom: Presets, Body, Face, Eyes, Hair, Hands, Feet, Style, Clothing, Pose, Dynamics, Animation. Next to them are the sliders for the tab you picked. In the middle is your person.' },
+              { pics: [
+                { src: 'assets/media/make-a-character/h-evan.webp', alt: 'The Humanoit editor with the Body tab open and Evan standing in a plain white undersuit', note: 'Evan, 181 cm, before any changes. The white suit is underwear, clothes come later.' },
+              ] },
+              { tip: 'Drag in the middle to turn the person, and use the mouse wheel to zoom. Undo is Ctrl+Z, or the bent arrow at the top. You cannot break anything, so try sliders.' },
+            ],
+          },
+          {
+            id: 'h-body',
+            title: 'Shape the body',
+            blocks: [
+              { steps: [
+                'Click the **Body** tab, then **Params**.',
+                'Open **Global**. The four sliders that matter most are there: **Masculine/Feminine**, **Muscularity**, **Fat** and **Height**.',
+                'Move them a little at a time and turn the person around after each change.',
+              ] },
+              { caption: 'A recipe that gives a normal looking man. It is the person in the pictures.', cols: ['Set it to', 'What it does'], rows: [
+                ['Masculine/Feminine', '-1.70', 'Minus is more masculine, plus is more feminine.'],
+                ['Muscularity', '0.80', 'A bit fit. 2 is a bodybuilder.'],
+                ['Fat', '-0.90', 'Lean. Around 0 is average.'],
+                ['Height', '183', 'In centimeters.'],
+              ] },
+              { tip: 'Stay away from the ends of the sliders. Real people live in the middle, and extreme numbers are the main reason a body looks strange.' },
+            ],
+          },
+          {
+            id: 'h-face',
+            title: 'Change the face',
+            blocks: [
+              { steps: [
+                'Click the **Face** tab, then **Transform**. The camera jumps to the head and dots appear on it.',
+                'Leave **Symmetry** ticked, so both sides change together.',
+                'Drag a dot, or pick a part in the list (Nose for example) and use the **Position** and **Scale** sliders.',
+                'For the eyes, brows and lashes there is more in the **Eyes** and **Hair** tabs.',
+              ] },
+              { pics: [
+                { src: 'assets/media/make-a-character/h-face.webp', alt: 'The Face tab with Transform ringed in gold and white dots on the face of the character', note: 'The nose made 12% bigger with Scale. Small changes like this are enough to turn Evan into someone else.' },
+              ] },
+            ],
+          },
+          {
+            id: 'h-hair',
+            title: 'Give him hair',
+            blocks: [
+              { steps: [
+                'Click the **Hair** tab, then **Hairstyle** and **Library**.',
+                'Open the list under **Procedural hairstyles**, choose a cut and click **Apply cut**.',
+                'Click **Edit hairstyle** if you want to change its length.',
+              ] },
+              { points: [
+                '**Bob, made shorter** (length around 62) looks best on a man. It is the cut in the pictures.',
+                '**Waves, Curls, Layered lob, Ponytail and Braid** are the ones to try for a woman.',
+                '**Crew cut, Buzz cut and Slicked back** have a hard edge at the forehead. A beanie from the Clothing tab hides it.',
+                'A **beard** shows in Humanoit but is left out of the game file, unless you set Facial hair output to Bake onto skin.',
+              ] },
+            ],
+          },
+          {
+            id: 'h-clothes',
+            title: 'Put clothes on',
+            blocks: [
+              { steps: [
+                'Click the **Clothing** tab, then **Library**.',
+                'Scroll past the full outfits to the single pieces, and click the plus on the one you want. It lands on your person.',
+                'Go back to **Library** for each new piece. Add a top, trousers and shoes.',
+              ] },
+              { pics: [
+                { src: 'assets/media/make-a-character/h-clothes.webp', alt: 'The Clothing tab with Library ringed in gold, showing outfits and single garments', note: 'The outfits at the top replace everything he is wearing. The single pieces below stack on top of each other.' },
+              ] },
+              { text: 'Which piece you pick matters more than any slider. Most of the wardrobe was made with a woman in mind, so on a man these are the hits and misses:' },
+              { small: true, pics: [
+                { who: 'Works', src: 'assets/media/make-a-character/c-gmSlouch.webp', alt: 'Man in a dark chunky knit sweater and cargo jeans', note: 'Slouch knit. The Washed hoodie is just as safe.' },
+                { who: 'Works', src: 'assets/media/make-a-character/c-layer.webp', alt: 'Man in a leather jacket over a band shirt', note: 'Onyx moto jacket. Always put a tee under it.' },
+                { who: 'Too short', src: 'assets/media/make-a-character/c-gmTour.webp', alt: 'Man in a band shirt that ends above his belly', note: 'Tour tee. It is a crop top, even at Length 115.' },
+                { who: 'Falls off', src: 'assets/media/make-a-character/c-gmPlum.webp', alt: 'Man with an open flannel shirt sliding off both shoulders', note: 'Plum flannel slides off the shoulders.' },
+              ] },
+              { tip: 'Skip Draft classic trousers for now. Without an extra cloth program they come out flat and stiff. Cargo jeans look right straight away.' },
+            ],
+          },
+          {
+            id: 'h-sliders',
+            title: 'Make the clothes fit better with sliders',
+            blocks: [
+              { steps: [
+                'In the **Clothing** tab go to **Outfit** and click a piece in the **Layers** list.',
+                'Choose **Fit**. Leave the list above it on **Whole**, or pick one area such as Sleeves or Hood.',
+                'Move **Ease** (how loose it is) and **Length** (how long it is).',
+                'Turn the person around and look at the waist, the neck and the ankles. **Reset garment** puts it back.',
+              ] },
+              { pics: [
+                { src: 'assets/media/make-a-character/h-hoodie.webp', alt: 'The Outfit tab with the Ease and Length sliders ringed in gold and a man wearing a black hoodie', note: 'Ease and Length, the two sliders you will use the most.' },
+              ] },
+              { small: true, pics: [
+                { who: 'Jeans, Ease -8', src: 'assets/media/make-a-character/c-jm8.webp', alt: 'Man in slightly narrower cargo jeans', note: 'As tight as they go.' },
+                { who: 'Jeans, Ease 36', src: 'assets/media/make-a-character/c-j36.webp', alt: 'Man in very wide cargo jeans', note: 'Clearly baggier.' },
+                { who: 'Hoodie, Ease -5', src: 'assets/media/make-a-character/c-hm5.webp', alt: 'Man in a black hoodie', note: 'Now compare it with the next one.' },
+                { who: 'Hoodie, Ease 16', src: 'assets/media/make-a-character/c-h16.webp', alt: 'Man in a black hoodie that is only a little wider', note: 'You have to look for the difference.' },
+              ] },
+              { points: [
+                'Be realistic about it: the sliders fine-tune a piece, they do not turn it into a different one. If it looks wrong, try another piece first.',
+                '**Length** does more than Ease. Around 108 to 115 closes a gap between a top and the trousers. Trousers at 80 show the whole shoe.',
+                'Clothes follow the body. Change the weight or muscles afterwards and the clothes come along.',
+                'These sliders only work on Humanoit\'s own clothes. Clothes you import yourself get no fit sliders.',
+              ] },
+            ],
+          },
+          {
+            id: 'h-export',
+            title: 'Save it, then export it for the game',
+            blocks: [
+              { steps: [
+                'Click the **save** icon at the top. This is the version you can keep editing later.',
+                'Click the orange **Export** button.',
+                'Find **Game bone names** and change it from Mixamo to **Godot Humanoid**. This is the one setting people miss, and it saves a lot of work in Godot.',
+                'Leave the rest alone and click **Game-ready GLB**.',
+                'You now see the terms for using the character. Read them, and agree if you are fine with them. The download starts after that.',
+                'Rename the file to `guard.glb` and move it to your folder.',
+              ] },
+              { pics: [
+                { narrow: true, src: 'assets/media/make-a-character/h-export.webp', alt: 'The export window with Game bone names set to Godot Humanoid and Game-ready GLB, both ringed in gold', note: 'Game-ready GLB has a skeleton that can move. Rigged model is frozen in the pose you see on screen.' },
+                { who: 'The finished person', narrow: true, src: 'assets/media/make-a-character/h-done.webp', alt: 'Finished man with brown hair, black hoodie, cargo jeans and black and white sneakers', note: 'Evan with the recipe above, a short Bob, Washed hoodie, Cargo jeans and Canvas high-tops.' },
+              ] },
+              { tip: 'The file is big, about 90 MB for one dressed person. That is fine for a few people in a scene. For a whole crowd, use the simple people in the asset library in part 6.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'moves',
+        program: 'Quaternius (a download)',
+        price: 'half',
+        color: 'green',
+        title: 'Get the moves',
+        text: 'Your person has bones but does not know how to stand, walk or talk. Quaternius gives away a pack of ready-made animations, and the free version has all we need.',
+        get: [
+          { label: 'Get the animations', href: 'https://quaternius.itch.io/universal-animation-library' },
+        ],
+        getNote: 'Universal Animation Library, the Standard version. Free, 15 MB, and free to use in anything you make, no credit needed. The paid versions have more moves. You do not need them.',
+        sections: [
+          {
+            id: 'm-download',
+            title: 'Download and unzip',
+            blocks: [
+              { steps: [
+                'Open the page and click **Download Now**.',
+                'It asks for a price. Click **No thanks, just take me to the downloads**.',
+                'Download the file with **Standard** in its name.',
+                'Right click the zip and choose **Extract All** (on a Mac, double click it).',
+                'Open the folder `Unreal-Godot` inside and find `UAL1_Standard.glb`. Copy that file to your folder. You can ignore everything else.',
+              ] },
+              { text: 'You should now have two files in your folder: `guard.glb` (the person) and `UAL1_Standard.glb` (the moves).' },
+              { points: [
+                'What is in it: stand, talk, walk, jog, sprint, jump, crouch, sit, dance, push, punch, roll, swim, drive, pick something up, use a sword or a pistol, and fall over.',
+              ] },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'godot',
+        program: 'Godot',
+        price: 'free',
+        color: 'blue',
+        title: 'Build the world and the NPC',
+        text: 'Godot is the program that makes it a game. It is completely free, also if you sell what you make.',
+        get: [
+          { label: 'Download Godot', href: 'https://godotengine.org/download/' },
+          { label: 'Official beginner lessons', href: 'https://docs.godotengine.org/en/stable/getting_started/introduction/index.html' },
+        ],
+        getNote: 'Take the normal version, not the one that says .NET. Written with Godot 4.8. In another version some buttons may sit somewhere else.',
+        sections: [
+          {
+            id: 'g-project',
+            title: 'Install it and make a project',
+            blocks: [
+              { steps: [
+                'Download Godot and unzip it. There is no installer: the file inside is the program. Move it somewhere you can find it and double click it.',
+                'Click **Create**.',
+                'Type a name, such as `My First NPC`, and choose where to keep it.',
+                'Leave it on **Forward+** and click **Create**.',
+              ] },
+              { pics: [
+                { narrow: true, src: 'assets/media/make-a-character/g-create.webp', alt: 'The Create New Project window in Godot with the name My First NPC and Forward+ chosen', note: 'Your project path will look different. If Godot will not start or shows a black window on an old computer, choose Compatibility here.' },
+              ] },
+            ],
+          },
+          {
+            id: 'g-window',
+            title: 'Know your way around the window',
+            blocks: [
+              { pics: [
+                { src: 'assets/media/make-a-character/g-window.webp', alt: 'The Godot editor with a scene list top left, files bottom left, a 3D view in the middle and the Inspector on the right', note: 'It looks like a cockpit. You only need four areas.' },
+              ] },
+              { caption: 'The four areas', cols: ['Where', 'What it is for'], rows: [
+                ['Scene', 'Top left', 'The list of everything in your world.'],
+                ['FileSystem', 'Bottom left', 'The files in your project.'],
+                ['The 3D view', 'Middle', 'Your world. Hold the middle mouse button to turn, use the wheel to zoom, and press F to jump to what you selected.'],
+                ['Inspector', 'Right', 'All settings of the thing you clicked.'],
+              ] },
+              { tip: 'Four things you will do all the time: the plus button above the Scene list adds something. F2 renames it. Ctrl+S saves. Ctrl+Z undoes.' },
+            ],
+          },
+          {
+            id: 'g-floor',
+            title: 'Make a floor and a sky',
+            blocks: [
+              { steps: [
+                'In the Scene list, click **3D Scene**. Press F2 and name it `Level`.',
+                'Click the **plus** above the list. Search for `CSGBox3D` (a simple box) and click **Create**. Rename it `Floor`.',
+              ] },
+              { pics: [
+                { narrow: true, src: 'assets/media/make-a-character/g-addnode.webp', alt: 'The Create New Node window with CSGBox3D typed in the search field, and the Create button ringed in gold', note: 'You add every new thing this way: plus, search, Create.' },
+              ] },
+              { steps: [
+                'In the Inspector set **Size** to x `20`, y `0.2`, z `20`, and tick **Use Collision**. Without that tick you fall through it.',
+                'Open **Transform** and set **Position** y to `-0.1`, so the top of the floor is exactly at zero.',
+                'Next to **Material**, click the small arrow and choose **New StandardMaterial3D**. Click it, open **Albedo** and pick a grey. A white floor is blinding.',
+                'Above the 3D view, next to the sun and globe icons, click the small arrow. Click **Add Sun to Scene**. Click the arrow again and click **Add Environment to Scene**. That is your sky.',
+              ] },
+              { pics: [
+                { src: 'assets/media/make-a-character/g-sun.webp', alt: 'The sun and sky pop-up in Godot with the arrow, Add Sun to Scene and Add Environment to Scene ringed in gold' },
+              ] },
+              { steps: [
+                'Click **DirectionalLight3D** (the sun) in the list. Under Transform set **Rotation** x to `-45` and y to `30`, so it shines on your person\'s face.',
+                'Press Ctrl+S and save it as `level.tscn`.',
+              ] },
+            ],
+          },
+          {
+            id: 'g-person',
+            title: 'Bring in the person',
+            blocks: [
+              { steps: [
+                'In FileSystem, right click `res://`, choose **Create New** and then **Folder**. Make one called `people` and one called `moves`.',
+                'Drag `guard.glb` from your folder on the desktop onto the `people` folder in Godot, and wait for the loading bar. Lots of pictures appear next to it. Those are his skin and clothes, leave them there.',
+                'Double click `guard.glb`. A window opens with your person in it.',
+                'In the list on the left, click **Skeleton3D**. You see his bones.',
+                'On the right, under **Retarget**, click the arrow next to **Bone Map** and choose **New BoneMap**. Click the BoneMap to open it.',
+                'Click the arrow next to **Profile** and choose **New SkeletonProfileHumanoid**.',
+              ] },
+              { pics: [
+                { src: 'assets/media/make-a-character/g-bones.webp', alt: 'The Advanced Import window with Skeleton3D ringed in gold, the skeleton drawn over the man, and a body drawing with green dots on the right', note: 'All dots green means Godot found every bone. That is the Godot Humanoid setting from the export paying off.' },
+                { src: 'assets/media/make-a-character/g-profile.webp', alt: 'The Profile menu with SkeletonProfileHumanoid ringed in gold', note: 'Look twice here. The plain SkeletonProfile above it is the wrong one and leaves you with an empty black box.' },
+              ] },
+              { tip: 'Do not click Reimport yet. The next section happens in the same window.' },
+            ],
+          },
+          {
+            id: 'g-arms',
+            title: 'Fix the arms before they go wrong',
+            blocks: [
+              { text: 'Your person was saved with his arms hanging down. Godot expects them straight out to the sides. If you skip this, his arms fold into his own body.' },
+              { pics: [
+                { who: 'Without this step', src: 'assets/media/make-a-character/arms-bad.webp', alt: 'Man in a hoodie whose arms disappear into his chest, with only a bit of hand sticking out' },
+                { who: 'With this step', src: 'assets/media/make-a-character/arms-good.webp', alt: 'The same man talking with both hands in front of him' },
+              ] },
+              { steps: [
+                'Still in that window with **Skeleton3D** selected, scroll down on the right to **Rest Fixer**, and below it **Fix Silhouette**.',
+                'Tick **Enable**.',
+                'Click the button next to **Filter** and set **Size** to `4`. Fill in these four names, exactly like this: `LeftFoot`, `RightFoot`, `LeftToes`, `RightToes`. That leaves the feet alone. Otherwise his toes point up.',
+                'Now click **Reimport**.',
+              ] },
+              { pics: [
+                { src: 'assets/media/make-a-character/g-arms.webp', alt: 'The Fix Silhouette settings ringed in gold, with Enable ticked and four bone names in the Filter list' },
+              ] },
+            ],
+          },
+          {
+            id: 'g-moves',
+            title: 'Bring in the moves',
+            blocks: [
+              { steps: [
+                'Drag `UAL1_Standard.glb` onto the `moves` folder in Godot.',
+                'Click it once. At the top left, next to Scene, click the **Import** tab.',
+                'Change **Import As** from Scene to **Animation Library** and click **Reimport**. If Godot asks whether that is fine, click **OK**.',
+              ] },
+              { pics: [
+                { narrow: true, src: 'assets/media/make-a-character/g-importas.webp', alt: 'The Import tab with the Import As menu open and Animation Library ringed in gold' },
+              ] },
+              { steps: [
+                'Double click `UAL1_Standard.glb`. You see a yellow dummy.',
+                'Give it the same bone map as your person: **Skeleton3D**, then **New BoneMap**, then **New SkeletonProfileHumanoid**. All dots should be green again.',
+                'Click **Reimport**. The dummy does not need the arm fix.',
+              ] },
+              { tip: 'Why the bone map twice? The dummy and your person use different names for their bones. The map gives both the same names, so a walk recorded for one works on the other.' },
+            ],
+          },
+          {
+            id: 'g-alive',
+            title: 'Make him move',
+            blocks: [
+              { steps: [
+                'In FileSystem, right click `guard.glb` and choose **New Inherited Scene**. This is your own copy that you can add things to.',
+                'Click the top name in the Scene list, press F2 and call it `Guard`.',
+              ] },
+              { pics: [
+                { narrow: true, src: 'assets/media/make-a-character/g-inherit.webp', alt: 'The right click menu on guard.glb with New Inherited Scene ringed in gold' },
+              ] },
+              { steps: [
+                'With Guard selected, click the **plus** and add an `AnimationPlayer`. A panel opens at the bottom.',
+                'In that panel click **Animation**, then **Manage Animations...**, then **Load Library**. Choose `UAL1_Standard.glb` in the `moves` folder, and click **OK**.',
+              ] },
+              { pics: [
+                { narrow: true, src: 'assets/media/make-a-character/g-library.webp', alt: 'The Edit Animation Libraries window with Load Library ringed in gold' },
+              ] },
+              { steps: [
+                'Click the empty list in the panel and pick **UAL1_Standard/Idle**. Press the play button. He breathes!',
+                'Click the small **autoplay** icon right next to that list, so he starts doing this by himself in the game.',
+                'Try some others. Then go back to Idle and press Ctrl+S. Save it as `guard.tscn` in the main folder, not in `people`.',
+              ] },
+            ],
+          },
+          {
+            id: 'g-npc',
+            title: 'Turn him into an NPC',
+            blocks: [
+              { text: 'An NPC is your person plus three things: something solid so you cannot walk through him, an invisible bubble that notices you, and the words above his head.' },
+              { steps: [
+                'In the menu at the top choose **Scene**, then **New Scene**. Click **Other Node**, search `StaticBody3D`, and click **Create**. Rename it `NPC`.',
+                'Click the **chain** icon next to the plus and choose `guard.tscn`. Your person is now inside the NPC, with the name `Guard`.',
+                'Select **NPC** and add a `CollisionShape3D`. In the Inspector click the arrow next to **Shape** and pick **New CapsuleShape3D**. Click the capsule and set **Radius** to `0.3` and **Height** to `1.8`. Then set **Position** y to `0.9`.',
+              ] },
+              { pics: [
+                { narrow: true, src: 'assets/media/make-a-character/g-shape.webp', alt: 'The Shape menu of a CollisionShape3D with CapsuleShape3D ringed in gold', note: 'The capsule is what you bump into. SphereShape3D, for the bubble, is in the same menu.' },
+              ] },
+              { steps: [
+                'Select **NPC** again and add an `Area3D`. Rename it `TalkZone`.',
+                'With **TalkZone** selected add another `CollisionShape3D`. Give this one a **New SphereShape3D** with **Radius** `2.5`. That is the bubble: 2.5 meters around him.',
+                'Select **NPC** again and add a `Label3D`. Set **Position** y to `2.1`. Type `Hello` in **Text**. Under **Flags** set **Billboard** to **Enabled**, so the words always face you.',
+                'Check your list against the picture. The names and what sits inside what have to match. Drag things in the list if they do not.',
+                'Press Ctrl+S and save it as `npc.tscn`.',
+              ] },
+              { pics: [
+                { src: 'assets/media/make-a-character/g-npc.webp', alt: 'The finished NPC scene: NPC with Guard, CollisionShape3D, TalkZone with its own CollisionShape3D, and Label3D. The man stands in a large thin bubble with Hello above his head', note: 'He stands with his arms out here because nothing is playing. In the game he uses the Idle you picked.' },
+              ] },
+            ],
+          },
+          {
+            id: 'g-script',
+            title: 'Your first script: make him talk',
+            blocks: [
+              { steps: [
+                'Select **NPC** and click the **scroll with a plus** above the Scene list. Leave everything as it is and click **Create**.',
+                'Delete what is in there and put this in. Typing it yourself teaches you more than copying it.',
+              ] },
+              { name: 'npc.gd', code: `extends StaticBody3D
+
+# What this person says. You can change it in the Inspector.
+@export var line := "You shouldn't be up here."
+
+func _ready():
+	$Label3D.text = line
+	$Label3D.hide()
+	$TalkZone.body_entered.connect(_on_body_entered)
+	$TalkZone.body_exited.connect(_on_body_exited)
+
+# Somebody walked into the bubble.
+func _on_body_entered(body):
+	if body.is_in_group("player"):
+		$Label3D.show()
+		$Guard/AnimationPlayer.play("UAL1_Standard/Idle_Talking", 0.3)
+
+# Somebody walked away again.
+func _on_body_exited(body):
+	if body.is_in_group("player"):
+		$Label3D.hide()
+		$Guard/AnimationPlayer.play("UAL1_Standard/Idle", 0.3)` },
+              { steps: [
+                'Press Ctrl+S.',
+                'Click **3D** at the top to get back to your world. Select **NPC**: the Inspector now has a box called **Line**. Change what he says there, no code needed.',
+              ] },
+              { text: 'What it says in plain words: when the game starts, hide the text. When the player steps into the bubble, show it and play the talking animation. When the player leaves, hide it and go back to standing.' },
+              { tip: 'The spaces at the start of a line matter in Godot. They are made with the Tab key, and they show which lines belong together.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'player',
+        program: 'Godot',
+        price: 'free',
+        color: 'blue',
+        title: 'Make the character you play',
+        text: 'Same person, different job. An NPC stands still and waits. A PC listens to your keyboard and carries a camera behind them. It works with any person you make in Humanoit.',
+        get: [
+          { label: 'Download Godot', href: 'https://godotengine.org/download/' },
+        ],
+        getNote: 'The same Godot and the same project as part 4.',
+        sections: [
+          {
+            id: 'p-scene',
+            title: 'Build the player',
+            blocks: [
+              { steps: [
+                'Choose **Scene**, **New Scene**, **Other Node**, and this time search `CharacterBody3D`. That is a body made for walking around. Rename it `Player`.',
+                'Click the **chain** icon and add `guard.tscn`. Keep the name `Guard`. Set its **Rotation** y to `180`, so he starts with his back to you.',
+                'Select **Player** and add a `CollisionShape3D` with a **New CapsuleShape3D**: Radius `0.3`, Height `1.8`, Position y `0.9`. Same as the NPC.',
+                'Select **Player** and add a `Node3D`. Rename it `CameraArm` and set Position y to `1.5`. The camera swings around this point.',
+                'With **CameraArm** selected add a `Camera3D`. Set Position x to `0.5` and z to `3`, and **Fov** to `50`. Now it looks over his shoulder.',
+              ] },
+            ],
+          },
+          {
+            id: 'p-group',
+            title: 'Tell the game who the player is',
+            blocks: [
+              { steps: [
+                'Select **Player**. On the right, next to Inspector and Signals, click the small arrows until you see the **Groups** tab, and open it.',
+                'Click the **plus**, type `player` in small letters, and click **OK**.',
+                'Press Ctrl+S and save it as `player.tscn`.',
+              ] },
+              { pics: [
+                { narrow: true, src: 'assets/media/make-a-character/g-group.webp', alt: 'The Groups tab ringed in gold with the group player ticked', note: 'This is how the NPC knows it is you in his bubble, and not a chair.' },
+              ] },
+            ],
+          },
+          {
+            id: 'p-script',
+            title: 'The script that makes you walk',
+            blocks: [
+              { steps: [
+                'Select **Player**, click the **scroll with a plus** and then **Create**.',
+                'Replace what is in there with this, and press Ctrl+S.',
+              ] },
+              { name: 'player.gd', code: `extends CharacterBody3D
+
+@export var walk_speed := 1.6
+@export var run_speed := 4.0
+@export var mouse_speed := 0.003
+
+func _ready():
+	# Hide the mouse pointer so moving the mouse turns the camera.
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _unhandled_input(event):
+	if event is InputEventMouseMotion:
+		$CameraArm.rotation.y -= event.relative.x * mouse_speed
+		$CameraArm.rotation.x -= event.relative.y * mouse_speed
+		$CameraArm.rotation.x = clamp($CameraArm.rotation.x, -1.0, 0.3)
+	# Esc gives you the mouse pointer back.
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _physics_process(delta):
+	# 1. Which keys are down?
+	var keys := Vector3.ZERO
+	if Input.is_physical_key_pressed(KEY_W): keys.z -= 1
+	if Input.is_physical_key_pressed(KEY_S): keys.z += 1
+	if Input.is_physical_key_pressed(KEY_A): keys.x -= 1
+	if Input.is_physical_key_pressed(KEY_D): keys.x += 1
+	var running := Input.is_physical_key_pressed(KEY_SHIFT)
+
+	# 2. Walk that way, as seen from the camera.
+	var direction := keys.normalized().rotated(Vector3.UP, $CameraArm.rotation.y)
+	var speed := run_speed if running else walk_speed
+	velocity.x = direction.x * speed
+	velocity.z = direction.z * speed
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	move_and_slide()
+
+	# 3. Play the animation that fits.
+	var moves := $Guard/AnimationPlayer
+	if direction == Vector3.ZERO:
+		moves.play("UAL1_Standard/Idle", 0.2)
+	else:
+		var facing := atan2(direction.x, direction.z)
+		$Guard.rotation.y = lerp_angle($Guard.rotation.y, facing, 10 * delta)
+		if running:
+			moves.play("UAL1_Standard/Jog_Fwd", 0.2)
+		else:
+			moves.play("UAL1_Standard/Walk", 0.2)` },
+              { text: 'It does three things, many times a second: look at which keys are down, walk that way, and play the animation that fits. The numbers at the top are yours to play with. `walk_speed` is in meters per second.' },
+            ],
+          },
+          {
+            id: 'p-play',
+            title: 'Put it all together and press Play',
+            blocks: [
+              { steps: [
+                'Click the **level** tab above the 3D view, or double click `level.tscn`.',
+                'Select **Level**, click the **chain** icon and add `npc.tscn`. Set its Position z to `-3`.',
+                'Select **Level** again and add `player.tscn` the same way. Set its Position z to `3`.',
+                'Press Ctrl+S, then the **play** button at the top right (or F5). The first time Godot asks for a main scene. Click **Select Current**.',
+                'Walk with **W A S D**, look around with the mouse, hold **Shift** to run. **Esc** gives you your mouse back.',
+              ] },
+              { pics: [
+                { src: 'assets/media/make-a-character/g-level.webp', alt: 'The level scene with WorldEnvironment, DirectionalLight3D, Floor, NPC and Player in the list' },
+              ] },
+              { text: 'Walk up to him. If he starts talking, you just made a game with two characters in it.' },
+            ],
+          },
+          {
+            id: 'p-next',
+            title: 'What to try next',
+            blocks: [
+              { points: [
+                '**A different player.** Make a second person in Humanoit and repeat "Bring in the person", "Fix the arms" and "Make him move" with the new file. Then use that scene in the player instead. Keep the node name `Guard`, or change it in the script too.',
+                '**More NPCs.** Drag `npc.tscn` into the level a few times and give each one another Line.',
+                '**Another mood.** Pick `Sitting_Idle` or `Dance` instead of Idle, in the panel and in the script.',
+                '**A real room.** Swap the grey floor for walls and furniture from the asset library below.',
+              ] },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'assets',
+        program: 'Websites',
+        color: 'gold',
+        title: 'The asset library',
+        text: 'Free stuff to fill your world with, so you do not have to make everything yourself. Free ones come first in every list. Half free means there is a good free part, with paid extras next to it.',
+        sections: [
+          {
+            id: 'a-list',
+            title: 'Where to get people, clothes, hair, moves and props',
+            blocks: [
+              { library: [
+                { title: 'People', items: [
+                  { label: 'Humanoit', price: 'free', href: 'https://humanoit.dev/', note: 'Realistic. The editor from part 2, make as many as you like.' },
+                  { label: 'Microsoft Rocketbox', price: 'free', href: 'https://github.com/microsoft/Microsoft-Rocketbox', note: '115 ready-made people, from nurses to businessmen, light enough for a crowd. They look a bit older.' },
+                  { label: 'Kenney', price: 'free', href: 'https://kenney.nl/assets', note: 'Simple, blocky and cheerful. The easiest start for a cartoon game.' },
+                  { label: 'MetaHuman', price: 'free', href: 'https://www.metahuman.com/', note: 'The most realistic, free until you earn $1 million a year. Made inside Unreal, so not a beginner route into Godot.' },
+                  { label: 'Quaternius characters', price: 'half', href: 'https://quaternius.com/packs/universalbasecharacters.html', note: 'Clean cartoon bodies, made for the same animations you used here.' },
+                  { label: 'KayKit', price: 'half', href: 'https://kaylousberg.itch.io/', note: 'Chunky knights, mages and skeletons that already move.' },
+                ] },
+                { title: 'Clothes', items: [
+                  { label: 'MakeHuman clothes packs', price: 'free', href: 'https://static.makehumancommunity.org/assets/assetpacks.html', note: 'Shirts, trousers, suits and shoes. Need Blender to use them.' },
+                  { label: 'Sketchfab', price: 'half', href: 'https://sketchfab.com/', note: 'Search for a jacket and tick Downloadable. Rules differ per model, and most free ones want a credit line.' },
+                  { label: 'Fab', price: 'half', href: 'https://www.fab.com/', note: 'Epic\'s store. Set the price filter to free, and look for FBX or GLB in the file list.' },
+                  { label: 'Quaternius outfits', price: 'half', href: 'https://quaternius.com/packs/modularcharacteroutfitsfantasy.html', note: 'Fantasy clothes that fit the Quaternius bodies.' },
+                ] },
+                { title: 'Hair', items: [
+                  { label: 'Humanoit', price: 'free', href: 'https://humanoit.dev/', note: 'The cuts from part 2. By far the least work.' },
+                  { label: 'MakeHuman hair packs', price: 'free', href: 'https://static.makehumancommunity.org/assets/assetpacks.html', note: 'On the same page as the clothes. Need Blender.' },
+                  { label: 'Fab', price: 'half', href: 'https://www.fab.com/', note: 'Search for hair cards. Quality is high, but fitting it to a head is a job for later.' },
+                ] },
+                { title: 'Moves', items: [
+                  { label: 'Mixamo', price: 'free', href: 'https://www.mixamo.com/', note: 'Thousands of moves with a preview. Needs a free Adobe account. Use them in your game, but do not share the loose files.' },
+                  { label: 'Mesh2Motion', price: 'free', href: 'https://mesh2motion.org/', note: 'Also for animals and monsters.' },
+                  { label: 'Free Character Animations', price: 'free', href: 'https://rancidmilk.itch.io/free-character-animations', note: 'Over 2,000 recordings of real people. Do not sell them on their own.' },
+                  { label: 'Universal Animation Library 1', price: 'half', href: 'https://quaternius.itch.io/universal-animation-library', note: 'The one from part 3.' },
+                  { label: 'Universal Animation Library 2', price: 'half', href: 'https://quaternius.itch.io/universal-animation-library-2', note: '42 more free moves: carrying, farming, climbing, a zombie walk. Goes in the same way as the first.' },
+                ] },
+                { title: 'Props, furniture and buildings', items: [
+                  { label: 'Poly Haven', price: 'free', href: 'https://polyhaven.com/models', note: 'Realistic furniture, plants and tools. No credit needed.' },
+                  { label: 'Kenney', price: 'free', href: 'https://kenney.nl/assets', note: 'Whole kits: city, furniture, food, space, castles. No credit needed.' },
+                  { label: 'Poly Pizza', price: 'free', href: 'https://poly.pizza/', note: 'Search engine for simple models. The page shows if you need to credit someone.' },
+                  { label: 'Google Scanned Objects', price: 'free', href: 'https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/', note: 'About 1,000 real things scanned in 3D: shoes, toys, mugs, bags. Credit Google.' },
+                  { label: 'Quaternius', price: 'half', href: 'https://quaternius.com/', note: 'Big matching kits: villages, spaceships, nature, dungeons.' },
+                  { label: 'itch.io free 3D assets', price: 'half', href: 'https://itch.io/game-assets/free/tag-3d', note: 'Huge and mixed. Good for finding a style you like.' },
+                ] },
+                { title: 'Textures and skies', items: [
+                  { label: 'ambientCG', price: 'free', href: 'https://ambientcg.com/', note: 'Realistic floors, walls, wood and metal. No credit needed.' },
+                  { label: 'Poly Haven', price: 'free', href: 'https://polyhaven.com/', note: 'Textures, plus skies that light your whole level.' },
+                  { label: 'Screaming Brain Studios', price: 'free', href: 'https://screamingbrainstudios.itch.io/', note: 'Loads of retro and stylized textures. No credit needed.' },
+                  { label: 'cgbookcase', price: 'free', href: 'https://www.cgbookcase.com/', note: 'About 580 realistic textures. No credit needed.' },
+                ] },
+              ] },
+            ],
+          },
+          {
+            id: 'a-license',
+            title: 'May I use this? The license words',
+            blocks: [
+              { caption: 'Every download has a license. Check it before you publish a game.', cols: ['What you can do'], rows: [
+                ['CC0', 'Anything, also sell it. No credit needed. The easiest kind.'],
+                ['CC BY', 'Anything, also sell it, but you must name the maker in your credits.'],
+                ['CC BY-NC', 'NC means non-commercial. Fine for a hobby, not for a game you sell.'],
+                ['CC BY-SA', 'If you change it and share it, you have to share it under the same license.'],
+                ['Royalty free', 'Use it in your game without paying again. Usually you may not pass on the loose file.'],
+              ] },
+              { tip: 'Keep a text file in your project with the name, link and license of everything you download. Doing it later is awful.', title: 'Do this from day one.' },
+              { points: [
+                'Your Humanoit person: the editor itself is open source, but the body, face and skeleton come from Epic and fall under the terms you agreed to at the export. Read those again before you sell a game, and do not put the character file up for others to download.',
+              ] },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'blender',
+        program: 'Blender',
+        price: 'free',
+        color: 'orange',
+        title: 'Optional: when a file will not open',
+        text: 'You do not need Blender for your first character. It becomes useful when you download something that is not a GLB. Then it works as a translator.',
+        get: [
+          { label: 'Download Blender', href: 'https://www.blender.org/download/' },
+        ],
+        sections: [
+          {
+            id: 'b-convert',
+            title: 'Turn an FBX or OBJ into a GLB',
+            blocks: [
+              { steps: [
+                'Open Blender. Click the grey cube and press Delete.',
+                'Choose **File**, **Import**, then the type of your file (FBX or Wavefront OBJ), and pick it.',
+                'Everything grey? Press Z and choose **Material Preview** to see the colors.',
+                'Choose **File**, **Export**, **glTF 2.0**. Leave the format on **glTF Binary (.glb)** and click **Export glTF 2.0**.',
+                'Drag the new GLB into your Godot project, in a folder of its own.',
+              ] },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'help',
+        program: 'Everything',
+        color: 'light',
+        title: 'When something looks wrong',
+        text: 'Almost everybody runs into one of these. None of them means you have to start over.',
+        sections: [
+          {
+            id: 'x-fixes',
+            title: 'Find your problem',
+            blocks: [
+              { caption: 'What you see, and what fixes it', cols: ['Why', 'Fix'], rows: [
+                ['His arms are inside his body', 'Fix Silhouette is off', 'Do "Fix the arms" again and click Reimport.'],
+                ['His toes point up', 'The Filter list is empty or misspelled', 'Fill in LeftFoot, RightFoot, LeftToes, RightToes, with the capitals.'],
+                ['Black box where the green dots should be', 'SkeletonProfile was picked', 'Choose SkeletonProfileHumanoid.'],
+                ['Lots of red dots', 'Godot did not recognize the bone names', 'Export again from Humanoit with Game bone names on Godot Humanoid.'],
+                ['He stands with his arms out in the game', 'No animation is playing', 'Open guard.tscn, choose Idle and click the autoplay icon.'],
+                ['You fall through the floor', 'The floor is not solid', 'Tick Use Collision on Floor.'],
+                ['You walk up and nothing happens', 'The NPC does not know who you are', 'Check that Player is in the group player, in small letters.'],
+                ['Red text: node not found', 'A name does not match the script', 'Compare your Scene list with the pictures: Guard, TalkZone, Label3D, CameraArm.'],
+                ['Red text: animation not found', 'The library has another name', 'It should say UAL1_Standard in the list. Check that you used the file with that name.'],
+                ['Your mouse is gone', 'The game is holding it', 'Press Esc. F8 stops the game.'],
+                ['The game is slow', 'These are heavy, realistic people', 'Use fewer of them, or a simple style from the asset library.'],
+              ] },
+              { tip: 'Still stuck? Read the first red line in the Output panel at the bottom of Godot. The last lines are often just a result of the first one.' },
+            ],
+          },
+        ],
+      },
+    ],
+    links: [
+      {
+        title: 'Keep learning',
+        items: [
+          { label: 'Your first 3D game, by Godot', href: 'https://docs.godotengine.org/en/stable/getting_started/first_3d_game/index.html' },
+          { label: 'Retargeting in the Godot manual', href: 'https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html' },
+        ],
+      },
+      {
+        title: 'Also on this site',
+        items: [
+          { label: 'The 3D toolbox: every tool compared', href: '?i=human-makers' },
+          { label: 'STL files and 3D printing', href: '?i=stl-files' },
+        ],
+      },
+    ],
+    methodTitle: 'How this was checked',
+    method: [
+      'The Humanoit steps were clicked through in version 1.3, up to the terms you see at the export. The Godot steps were done in Godot 4.8 from an empty project, and every picture comes from those two.',
+      'The NPC and player scenes were put together as files, then opened and run in Godot. The menus used to build them were checked, but not every click was.',
+      'The person in the Godot pictures was exported with Humanoit 1.2, one version earlier. If an export from 1.3 behaves differently, that has not been seen yet.',
+      'Both scripts were run in the finished game: walking, running, stopping, the words showing and hiding, and the switch between animations all worked.',
+      'The Blender part and the things in the asset library were not tested for this guide. Prices and licenses were looked up on December 26, 2026 or in the weeks before.',
+    ],
+  },
+  {
     id: 'stl-files',
     tags: ['read'],
     title: 'STL files and 3D printing',

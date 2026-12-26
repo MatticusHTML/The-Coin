@@ -1,7 +1,9 @@
 // Builds one read from library.js. Which page comes from the link: ?i=suno-vs-elevenlabs
-// It knows two layouts, and a read can mix them:
+// It knows three layouts, and a read can mix them:
 //   pairs                       two tracks side by side with players, then a facts table
 //   topLinks, sections, links   a guide: links first, then pictures, clips, scores, lists and tables
+//   parts                       a step by step guide split up by program. Every part has its own color, its
+//                               own download buttons, and a bar that stays on screen and names the program
 
 import { LIBRARY } from './library.js';
 import { $, esc, initSite, setTitle, fileURL, fromRoot, isPlaceholder, homeURL, tagsHTML } from './site.js';
@@ -159,6 +161,110 @@ function jumpBlock(sections) {
     </nav>`;
 }
 
+// ---------- step by step guides (parts) ----------
+
+// Text in a part can mark **things to click** and `names to type`. Everything else is escaped.
+function rich(text) {
+  return esc(text)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`(.+?)`/g, '<code>$1</code>');
+}
+
+function getButtons(items) {
+  return `<div class="get">${items.map((l) => `<a class="btn btn--part" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>`;
+}
+
+function codeBlock(b) {
+  return `
+      <figure class="code">
+        <figcaption><code>${esc(b.name)}</code><button class="btn btn--copy" type="button" data-copy>Copy</button></figcaption>
+        <pre tabindex="0"><code>${esc(b.code)}</code></pre>
+      </figure>`;
+}
+
+// Free, half free and paid things in one list, each with its tag and what it is good for.
+function libraryBlock(groups) {
+  return `
+      <div class="library">${groups.map((g) => `
+        <section>
+          <h4>${esc(g.title)}</h4>
+          <ul>${g.items.map((l) => `<li><a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a> ${priceTag(l.price)}<span class="small">${esc(l.note)}</span></li>`).join('')}</ul>
+        </section>`).join('')}
+      </div>`;
+}
+
+// One part is a list of blocks, shown in the order they are written. Step numbers keep counting
+// inside a section, also when a picture sits between two groups of steps.
+function partSection(s) {
+  let next = 1;
+  const block = (b) => {
+    if (b.steps) {
+      const start = next;
+      next += b.steps.length;
+      return `<ol class="steps" start="${start}" style="counter-reset: step ${start - 1}">${b.steps.map((t) => `<li>${rich(t)}</li>`).join('')}</ol>`;
+    }
+    if (b.text) return `<p class="part-text">${rich(b.text)}</p>`;
+    if (b.points) return `<ul class="part-points">${b.points.map((t) => `<li>${rich(t)}</li>`).join('')}</ul>`;
+    if (b.tip) return `<p class="tip"><strong>${esc(b.title || 'Good to know:')}</strong> ${rich(b.tip)}</p>`;
+    if (b.pics) return `<div class="looks${b.small ? ' looks--small' : ''}">${b.pics.map(picture).join('')}</div>`;
+    if (b.code) return codeBlock(b);
+    if (b.get) return getButtons(b.get);
+    if (b.library) return libraryBlock(b.library);
+    if (b.rows) return sectionTable(b);
+    return '';
+  };
+  return `
+      <section class="part-section" aria-labelledby="h-${esc(s.id)}">
+        <h3 id="h-${esc(s.id)}">${esc(s.title)}</h3>
+        ${s.blocks.map(block).join('')}
+      </section>`;
+}
+
+function partBlock(p, i) {
+  return `
+    <section class="part part--${esc(p.color)}" id="part-${esc(p.id)}" aria-labelledby="h-part-${esc(p.id)}">
+      <div class="part-bar"><span>Part ${i + 1}</span> <b>${esc(p.program)}</b> <a href="#plan">All parts</a></div>
+      <h2 id="h-part-${esc(p.id)}">${esc(p.title)}</h2>
+      <p class="part-text">${rich(p.text)}</p>
+      ${p.get ? getButtons(p.get) : ''}
+      ${p.getNote ? `<p class="small">${esc(p.getNote)}</p>` : ''}
+      ${p.sections.map(partSection).join('')}
+    </section>`;
+}
+
+// The map of the guide: which program each part happens in, and where to get it.
+function planBlock(p) {
+  return `
+    <nav class="block plan" id="plan" aria-labelledby="hPlan">
+      <h2 id="hPlan">${esc(p.planTitle)}</h2>
+      <ol>${p.parts.map((part, i) => `
+        <li class="part--${esc(part.color)}">
+          <span class="plan-n">${i + 1}</span>
+          <div>
+            <h3><a href="#part-${esc(part.id)}">${esc(part.title)}</a></h3>
+            <p><b class="plan-program">${esc(part.program)}</b>${part.price ? ` ${priceTag(part.price)}` : ''}</p>
+            <ul>${part.sections.map((s) => `<li><a href="#h-${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ul>
+          </div>
+        </li>`).join('')}
+      </ol>
+    </nav>`;
+}
+
+function wireCopy(button) {
+  button.addEventListener('click', async () => {
+    const pre = button.closest('.code').querySelector('pre');
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      // No clipboard access: select the code, so Ctrl+C does it.
+      window.getSelection().selectAllChildren(pre);
+      button.textContent = 'Press Ctrl+C';
+    }
+    setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+  });
+}
+
 // Clips play by themselves only while they are on screen, and not at all for people who
 // asked their device for less motion. The controls are always there.
 function playOnScreen(clips) {
@@ -224,15 +330,25 @@ function render(p) {
       <h2 id="hRead">Read this first</h2>
       <p>${esc(p.about[0])}</p>
       ${intro}
+      ${p.hero ? `<div class="looks hero-look">${picture(p.hero)}</div>` : ''}
     </section>
     ${p.jump ? jumpBlock(p.sections) : ''}
+    ${p.parts ? planBlock(p) : ''}
+    ${(p.parts || []).map(partBlock).join('')}
     ${(p.sections || []).map(sectionBlock).join('')}
     ${(p.pairs || []).map(pairBlock).join('')}
     ${take}
     ${p.links ? linksBlock(p.links) : ''}
     ${method}`;
 
+  root.querySelectorAll('[data-copy]').forEach(wireCopy);
   playOnScreen([...root.querySelectorAll('.look video')]);
+
+  // The page is built after it loads, so a link to one part has to be followed by hand.
+  if (p.parts && window.location.hash) {
+    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (target) target.scrollIntoView();
+  }
 
   // Only one track plays at a time.
   const players = [...root.querySelectorAll('audio')];
